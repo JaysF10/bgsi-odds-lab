@@ -1,0 +1,78 @@
+[
+  {
+    "id": "infinity-elixir",
+    "name": "Infinity Elixir",
+    "luckMultiplier": 2,
+    "_secretLuckMultiplier": 2,
+    "shinyChanceMultiplier": 2,
+    "mythicChanceMultiplier": 2,
+    "hatchSpeedMultiplier": 2
+  },
+  {
+    "id": "secret-elixir",
+    "name": "Secret Elixir",
+    "secretLuckMultiplier": 2,
+    "mythicChanceMultiplier": 0.2,
+    "overwriteMythicChanceMultiplier": true
+  },
+  {
+    "id": "super-secret-elixir",
+    "name": "Super Secret Elixir",
+    "secretLuckMultiplier": 2,
+    "mythicChanceMultiplier": 0.5,
+    "overwriteMythicChanceMultiplier": true
+  },
+  {
+    "id": "star-elixir",
+    "name": "Star Elixir",
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
+    "luck": 1,
+    "shinyChance": 1,
+    "mythicChance": 1
+  },
+  {
+    "id": "fall-elixir-iv",
+    "name": "Fall Elixir IV",
+    "eggs": ["thanksgiving-egg"],
+    "luck": 2,
+    "shinyChance": 0.5,
+    "mythicChance": 0.5
+  },
+  {
+    "id": "ultra-infinity-elixir",
+    "name": "Ultra Infinity Elixir",
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
+    "infinityLuckMultiplier": 1.5
+  },
+  {
+    "id": "super-infinity-elixir",
+    "name": "Super Infinity Elixir",
+    "infinityLuckMultiplier": 2
+  },
+  {
+    "id": "super-legendary-elixir",
+    "name": "Super Legendary Elixir",
+    "superLegendaryChanceMultiplier": 2
+  },
+  {
+    "id": "super-xl-elixir",
+    "name": "Super XL Elixir",
+    "rawXLChanceMultiplier": 1.5
+  },
+  {
+    "id": "rift-elixir-iv",
+    "name": "Rift Elixir IV",
+    "eggs": ["dark-rift-egg", "corrupt-dark-rift-egg", "doodle-egg"],
+    "luck": 2.5,
+    "shinyChance": 1.5,
+    "mythicChance": 1.5
+  },
+  {
+    "id": "aurora-elixir-iv",
+    "name": "Aurora Elixir IV",
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
+    "luck": 2,
+    "shinyChance": 0.5,
+    "mythicChance": 0.5
+  }
+]
