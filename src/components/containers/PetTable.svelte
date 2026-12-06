@@ -680,17 +680,20 @@
     background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(56, 189, 248, 0.4));
     box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
   }
-  .header-left-tools {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    z-index: 5;
-  }
+  .pet-table thead tr {
+    position: relative !important;
+}
 
+.header-left-tools {
+  position: absolute !important;
+  left: 16px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.55rem !important;
+  z-index: 5 !important;
+}
   .egg-pool-badge {
     background: rgba(18, 11, 41, 0.85);
     color: #e9d5ff;
