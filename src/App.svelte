@@ -20,8 +20,8 @@
   let settings;
 
   $: hasIgnoreSecretPets = selectedEggId === "infinity-egg";
-  $: hatchingNote =
-"Tip: For Shrine Blessing and Dreamer Blessing, enter your current shrine level (up to 50 max) instead of the percentage.";
+    $: hatchingNote = `Tip: For Shrine Blessing and Dreamer Blessing, enter your current shrine level (up to 50 max) instead of the percentage. ${
+    settings?.timesDisplayMode === "range"
       ? "There is a 50% chance to hatch the pet before the range starts and 90% before it ends."
       : settings?.timesDisplayMode === "median"
         ? "There is a 50% chance to hatch the pet before or by the listed median time."
