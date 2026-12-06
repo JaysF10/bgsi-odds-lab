@@ -684,6 +684,10 @@
     position: relative !important;
 }
 
+.pet-table thead th:last-child,
+.th-content {
+  position: static !important;
+}
 .header-left-tools {
   position: absolute !important;
   left: 16px !important;
