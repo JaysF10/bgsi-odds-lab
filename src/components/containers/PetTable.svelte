@@ -641,14 +641,15 @@
   .settings-btn {
     white-space: nowrap;
     width: auto;
+    margin-right: 0.5rem;
     background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.25));
     color: #ffffff;
     border: 1.5px solid rgba(168, 85, 247, 0.65);
     border-radius: 999px;
-    padding: 0.4rem 0.95rem;
-    font-size: 0.82rem;
+    padding: 0.28rem 0.65rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     cursor: pointer;
     transition: all 0.2s ease;
     box-shadow: 0 0 14px rgba(168, 85, 247, 0.4), inset 0 0 8px rgba(56, 189, 248, 0.25);
