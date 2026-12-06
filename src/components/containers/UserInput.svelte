@@ -2228,33 +2228,61 @@
     font-weight: 700;
     letter-spacing: 0.02em;
   }
-  .section-separator {
-    background: rgba(168, 85, 247, 0.14);
-    border: 1px solid rgba(168, 85, 247, 0.35);
-    border-radius: 999px;
-    padding: 0.35rem 0.85rem;
-    margin: 0.75rem 0 0.4rem;
+    .menu-header {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(56, 189, 248, 0.14));
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    border-radius: 14px;
+    padding: 0.7rem 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
   }
+
+  .menu-title {
+    background: linear-gradient(90deg, #ffffff, #e9d5ff, #7dd3fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.03em;
+  }
+
+  .section-separator {
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.12));
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 0.45rem 0.9rem;
+    margin: 1rem 0 0.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+
   .section-separator::before,
   .section-separator::after {
     display: none;
   }
+
   .section-separator > span {
-    color: #e9d5ff;
+    color: #f3e8ff;
     text-transform: uppercase;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
   }
+
   .menu-row {
-    background: rgba(13, 11, 30, 0.55);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: 12px;
-    padding: 0.45rem 0.65rem;
-    transition: border-color 0.2s ease, transform 0.15s ease;
+    background: linear-gradient(145deg, rgba(20, 14, 48, 0.78), rgba(12, 9, 32, 0.88));
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-left: 3px solid rgba(168, 85, 247, 0.7);
+    border-radius: 14px;
+    padding: 0.55rem 0.75rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: all 0.2s ease;
   }
+
   .menu-row:hover {
-    background: rgba(36, 20, 68, 0.75);
-    border-color: var(--accent);
+    background: linear-gradient(145deg, rgba(38, 22, 78, 0.88), rgba(20, 14, 52, 0.95));
+    border-color: #38bdf8;
+    border-left-color: #38bdf8;
+    transform: translateX(3px);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
     position: relative;
     z-index: 20;
   }
