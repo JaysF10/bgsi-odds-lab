@@ -995,7 +995,9 @@
   background: rgba(168, 85, 247, 0.12);
   padding: 0.6rem !important;
 }
-.pet-table thead { display: none;}
+.pet-table thead th:not(:last-child) { display: none; }
+.pet-table thead tr { justify-content: flex-end; background: transparent; border: none; padding: 0; margin-bottom: 0.4rem; }
+.pet-table thead th:last-child { flex: 0 0 auto; }
 .pet-table td:nth-child(2)::before { content: "NORMAL"; display: block; font-size: 0.65rem; font-weight: 700; color: var(--secondary-text); margin-bottom: 2px; }
 .pet-table td:nth-child(3)::before { content: "SHINY"; display: block; font-size: 0.65rem; font-weight: 700; color: #facc15; margin-bottom: 2px; }
 .pet-table td:nth-child(4)::before { content: "MYTHIC"; display: block; font-size: 0.65rem; font-weight: 700; color: #f472b6; margin-bottom: 2px; }
