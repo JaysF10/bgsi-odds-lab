@@ -12,12 +12,12 @@
   {
     "id": "shiny-special-event",
     "name": "✨ Shiny ✨",
-    "shinyChance": 1.25
+    "shinyChanceMultiplier": 1.25
   },
   {
     "id": "mythic-special-event",
     "name": "🔮 Mythic 🔮",
-    "mythicChance": 1.5
+    "mythicChanceMultiplier": 1.5
   },
   {
     "id": "celestial-special-event",
