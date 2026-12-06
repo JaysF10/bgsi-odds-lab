@@ -188,15 +188,16 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
 
   const isWorldOrInfinity = egg?.type === "world" || egg?.type === "infinity";
 
-    const effectiveSources = isWorldOrInfinity
+      const effectiveSources = isWorldOrInfinity
     ? sources
     : sources.filter((source) => {
         if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
           return false;
         }
 
-        return true;
+        return !source?.event || source.event === "none";
       });
+;
 
 
   const effectiveNumbers = isWorldOrInfinity
