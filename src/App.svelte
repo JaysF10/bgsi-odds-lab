@@ -283,9 +283,7 @@
   }
 
   @media (max-width: 950px) {
-    .main-container,
-    .app-container,
-    .content-wrapper {
+    .container {
       flex-direction: column !important;
       width: 100% !important;
       max-width: 100vw !important;
