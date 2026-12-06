@@ -282,18 +282,30 @@
     }
   }
 
-  @media (max-width: 600px) {
-    .right-pane {
-      flex: 1 0 auto;
-    }
+  @media (max-width: 950px) {
+    .main-container,
+    .app-container,
+    .content-wrapper {
+      flex-direction: column !important;
+      width: 100% !important;
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+}
 
-    .center-container {
-      padding: 0.5rem;
-    }
+.left-pane,
+.right-pane {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
 
-    .loading-card,
-    .error-card {
-      padding: 1.5rem;
-    }
-  }
+.center-container {
+  padding: 0.5rem;
+}
+
+.loading-card,
+.error-card {
+  padding: 1.5rem;
+}
 </style>
