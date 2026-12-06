@@ -501,7 +501,7 @@
       const savedData = getCookie("hatching-helper-user-input");
 
       if (savedData) {
-        calculationMode = savedData.calculationMode || "calculated";
+        calculationMode = "calculated";
         selectedOptions = {
           ...selectedOptions,
           ...savedData.selectedOptions,
