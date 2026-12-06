@@ -645,8 +645,33 @@
 
 <style>
   .pet-table-wrapper {
-
     position: relative;
+  }
+  .secrets-pill {
+    background: rgba(18, 11, 41, 0.85);
+    color: #e9d5ff;
+    border: 1.5px solid rgba(168, 85, 247, 0.55);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.25);
+  }
+
+  .secrets-pill:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+
+  .secrets-pill.active {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(56, 189, 248, 0.35));
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
   }
 
   .pet-table-container {
