@@ -192,7 +192,10 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
     ? sources
     : sources
         .filter((source) => {
-          if (source?.id?.includes("aurora")) {
+          if (
+            (source?.luck === 2 && source?.mythicChance === 0.5) ||
+            (source?.luck === 1 && source?.mythicChance === 0.25)
+          ) {
             return true;
           }
 
@@ -210,7 +213,10 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
           return !source?.event || source.event === "none";
         })
         .map((source) =>
-          source?.id?.includes("aurora") ? { ...source, luck: 0 } : source
+          (source?.luck === 2 && source?.mythicChance === 0.5) ||
+          (source?.luck === 1 && source?.mythicChance === 0.25)
+            ? { ...source, luck: 0 }
+            : source
         );
 
   const effectiveNumbers = isWorldOrInfinity
