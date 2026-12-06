@@ -2299,15 +2299,28 @@
       min-width: 0 !important;
     }
 
-    .menu-row select,
+        .menu-row select,
     .menu-row input[type="number"],
     .menu-row :global(.dropdown),
     .menu-row :global(button) {
-      width: 135px !important;
+      width: 155px !important;
       min-width: 0 !important;
-      max-width: 48% !important;
+      max-width: 52% !important;
       flex: 0 0 auto !important;
       font-size: 0.8rem !important;
+    }
+
+    .menu-row :global([role="listbox"]),
+    .menu-row :global(.dropdown-menu),
+    .menu-row :global(.options-list),
+    .menu-row :global(ul) {
+      background: #120b29 !important;
+      border: 1.5px solid #38bdf8 !important;
+      min-width: 210px !important;
+      right: 0 !important;
+      left: auto !important;
+      z-index: 999 !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85) !important;
     }
   }
 </style>
