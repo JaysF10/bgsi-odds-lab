@@ -320,8 +320,13 @@
     <table class="pet-table">
       <thead>
         <tr>
+          <th>pet</th>
+          <th>Normal</th>
+          <th>Shiny</th>
+          <th>Mythic</th>
           <th>
-            <div class="header-left-tools">
+            <div class="th-content">
+           <div class="header-left-tools">
               <span class="egg-pool-badge">
                 🥚 {formattedEggName} • {filteredPets.length}
               </span>
@@ -332,12 +337,6 @@
                 bind:value={searchQuery}
               />
             </div>
-           </th>
-          <th>Normal</th>
-          <th>Shiny</th>
-          <th>Mythic</th>
-          <th>
-            <div class="th-content">
               <span class="th-title">Shiny Mythic</span>
               <button
                 class="settings-btn"
