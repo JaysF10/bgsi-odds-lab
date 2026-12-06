@@ -327,7 +327,7 @@
                 bind:this={settingsButton}
                 on:click={toggleSettings}
               >
-                ⚙️
+                ⚙️ Settings
               </button>
             </div>
           </th>
