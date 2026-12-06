@@ -639,21 +639,19 @@
     position: relative;
 }
   .settings-btn {
-    white-space: nowrap;
-    width: auto;
-    position: relative;
-    right: 14px;
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.25));
-    color: #ffffff;
-    border: 1.5px solid rgba(168, 85, 247, 0.65);
-    border-radius: 999px;
-    padding: 0.28rem 0.65rem;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    white-space: nowrap !important;
+    width: auto !important;
+    right: 18px !important;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.25)) !important;
+    color: #ffffff !important;
+    border: 1.5px solid rgba(168, 85, 247, 0.65) !important;
+    border-radius: 999px !important;
+    padding: 0.25rem 0.65rem !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 0 14px rgba(168, 85, 247, 0.4), inset 0 0 8px rgba(56, 189, 248, 0.25);
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.4), inset 0 0 8px rgba(56, 189, 248, 0.25) !important;
   }
 
   .settings-btn:hover {
