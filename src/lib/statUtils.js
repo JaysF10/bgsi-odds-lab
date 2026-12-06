@@ -367,7 +367,10 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   if (sources.some((s) => s.id === "infinity-elixir")) {
     stats.secretLuck = stats.secretLuck * 2;
   }
-
+if (sources.some((s) => s.id?.includes("aurora"))) {
+  stats.luck = stats.luck /1.075718
+}
+  
   return stats;
 }
 
