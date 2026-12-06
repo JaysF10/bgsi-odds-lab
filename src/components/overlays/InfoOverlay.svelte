@@ -44,7 +44,7 @@
       transition:fly={{ y: 16, duration: 180 }}
     >
       <header class="header">
-        <h2 class="title">BGSI Hatching Helper</h2>
+        <h2 class="title">BGSI Odds Lab</h2>
 
         <button type="button" class="icon-btn" on:click={() => (open = false)}>
           ✕
@@ -77,9 +77,8 @@
         <div class="item">
           <h3>Attribution</h3>
           <ul>
-            <li>Created by ApexLite</li>
-            <li>Extra help from Emberdoor</li>
-            <li>UI Feedback from vtxp4nd4</li>
+            <li>Maintained &amp; updated by JaysF10</li>
+            <li>Original calculator engine by ApexLite</li>
           </ul>
         </div>
 
@@ -87,21 +86,7 @@
           <h3>Links</h3>
           <nav class="links-nav">
             <a
-              href="https://discord.gg/hmRJrchEgy"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Discord"
-              class="link-icon"
-            >
-              <SmartImage
-                base="assets/images/icons/discord"
-                alt="Discord"
-                size="24px"
-                decoding="async"
-              />
-            </a>
-            <a
-              href="https://github.com/ApexNite/bgsi-hatching-helper"
+              href="https://github.com/JaysF10/jays-bgsi-calculator"
               target="_blank"
               rel="noopener noreferrer"
               title="GitHub"
