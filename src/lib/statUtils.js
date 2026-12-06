@@ -190,9 +190,13 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
 
       const effectiveSources = isWorldOrInfinity
     ? sources
-    : sources.filter((source) => {
+        : sources.filter((source) => {
         if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
           return false;
+        }
+
+        if (source?.id?.endsWith("-special-event")) {
+          return true;
         }
 
         return !source?.event || source.event === "none";
