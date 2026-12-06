@@ -50,12 +50,12 @@
       </div>
     </div>
   {:else if $isDataLoaded}
-    <div class="container">
-      <div class="left-pane">
-    <div class="lab-header">
+<div class="lab-header">
       <h1>BGSI Odds Lab</h1>
       <p>Cosmic Edition • Forked from ApexNite/bgsi-hatching-helper</p>
     </div>
+    <div class="container">
+      <div class="left-pane">
         <UserInput
           bind:stats
           bind:debugStats
@@ -124,7 +124,8 @@
 <style>
   .container {
     display: flex;
-    gap: 0.5rem;
+    flex-direction: row-reverse;
+    gap: 0.75rem;
     align-items: stretch;
     width: 100%;
     margin: 0.5rem 0 0;
