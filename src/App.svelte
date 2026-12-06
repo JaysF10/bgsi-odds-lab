@@ -307,5 +307,6 @@
 .loading-card,
 .error-card {
   padding: 1.5rem;
+ }
 }
 </style>
