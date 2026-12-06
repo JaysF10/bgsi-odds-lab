@@ -21,7 +21,7 @@
     "id": "mythic-event",
     "name": "Mythic",
     "img": "assets/images/icons/mythic",
-    "mythicChanceMultiplier": 1.25
+    "mythicChance": 0.5
   },
   {
     "id": "shiny-event",
