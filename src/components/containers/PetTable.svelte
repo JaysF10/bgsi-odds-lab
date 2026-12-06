@@ -681,6 +681,51 @@
     background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(56, 189, 248, 0.4));
     box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
   }
+  .header-left-tools {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    z-index: 5;
+  }
+
+  .egg-pool-badge {
+    background: rgba(18, 11, 41, 0.85);
+    color: #e9d5ff;
+    border: 1.5px solid rgba(168, 85, 247, 0.55);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.25);
+  }
+
+  .pet-search-input {
+    background: rgba(18, 11, 41, 0.9);
+    color: #ffffff;
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.74rem;
+    width: 145px;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  .pet-search-input::placeholder {
+    color: rgba(216, 180, 254, 0.65);
+  }
+
+  .pet-search-input:focus {
+    border-color: #38bdf8;
+    width: 175px;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+  }
+
   .pet-table-container {
     max-width: 100%;
     overflow-x: auto;
