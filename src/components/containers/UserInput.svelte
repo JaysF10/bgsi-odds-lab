@@ -2222,4 +2222,48 @@
     font-weight: 500;
     white-space: nowrap;
   }
+  /* BGSI Odds Lab - Cosmic Controls Makeover */
+  .user-input {
+    background: linear-gradient(160deg, rgba(28, 16, 56, 0.9), rgba(14, 20, 44, 0.94));
+    backdrop-filter: blur(12px);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(139, 92, 246, 0.2);
+  }
+  .menu-title {
+    background: linear-gradient(90deg, #c084fc, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .section-separator {
+    background: rgba(168, 85, 247, 0.14);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    margin: 0.75rem 0 0.4rem;
+  }
+  .section-separator::before,
+  .section-separator::after {
+    display: none;
+  }
+  .section-separator > span {
+    color: #e9d5ff;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+  .menu-row {
+    background: rgba(13, 11, 30, 0.55);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 12px;
+    padding: 0.45rem 0.65rem;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+  .menu-row:hover {
+    background: rgba(36, 20, 68, 0.75);
+    border-color: var(--accent);
+    transform: translateX(-2px);
+  }
 </style>
