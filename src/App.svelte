@@ -20,12 +20,8 @@
   let settings;
 
   $: hasIgnoreSecretPets = selectedEggId === "infinity-egg";
-  $: hatchingNote = `${
-    settings?.autoHatchingTimes
-      ? "Hatching times use auto mode without key spam."
-      : "Hatching times assume E/R key spam."
-  } ${
-    settings?.timesDisplayMode === "range"
+  $: hatchingNote =
+"Tip: For Shrine Blessing and Dreamer Blessing, enter your current shrine level (up to 50 max) instead of the percentage.";
       ? "There is a 50% chance to hatch the pet before the range starts and 90% before it ends."
       : settings?.timesDisplayMode === "median"
         ? "There is a 50% chance to hatch the pet before or by the listed median time."
