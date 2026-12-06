@@ -188,14 +188,11 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
 
   const isWorldOrInfinity = egg?.type === "world" || egg?.type === "infinity";
 
-        const effectiveSources = isWorldOrInfinity
+          const effectiveSources = isWorldOrInfinity
     ? sources
     : sources
         .filter((source) => {
-          if (
-            source?.id === "aurora-elixir-iv" ||
-            source?.id === "aurora-infinity-elixir"
-          ) {
+          if (source?.id?.includes("aurora")) {
             return true;
           }
 
@@ -213,12 +210,8 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
           return !source?.event || source.event === "none";
         })
         .map((source) =>
-          source?.id === "aurora-elixir-iv" ||
-          source?.id === "aurora-infinity-elixir"
-            ? { ...source, luck: 0 }
-            : source
+          source?.id?.includes("aurora") ? { ...source, luck: 0 } : source
         );
-
 
   const effectiveNumbers = isWorldOrInfinity
     ? numbers
