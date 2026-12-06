@@ -2264,6 +2264,7 @@
   .menu-row:hover {
     background: rgba(36, 20, 68, 0.75);
     border-color: var(--accent);
-    transform: translateX(-2px);
+    position: relative;
+    z-index: 20;
   }
 </style>
