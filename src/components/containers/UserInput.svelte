@@ -2310,4 +2310,5 @@
       font-size: 0.82rem !important;
       white-space: nowrap !important;
     }
+}
 </style>
