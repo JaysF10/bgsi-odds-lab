@@ -197,8 +197,6 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
 
         return !source?.event || source.event === "none";
       });
-;
-
 
   const effectiveNumbers = isWorldOrInfinity
     ? numbers
