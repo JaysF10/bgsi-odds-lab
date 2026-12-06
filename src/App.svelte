@@ -70,9 +70,9 @@
           {selectedEggId}
           {selectedWorldId}
           bind:settings
-        />
+               />
 
-                <div class="notes-card">
+        <div class="notes-card">
           <div class="pro-tip-banner">
             <span class="tip-badge">💡 TIP</span>
             <p>
@@ -100,6 +100,7 @@
           </div>
         </div>
       </section>
+
     </div>
 
     <div class="info-container">
@@ -154,9 +155,14 @@
     color: var(--secondary-text);
   }
 
-  .left-pane {
-    flex: 0 0 auto;
-  }
+  .left-pane { flex: 0 0 auto; }
+.right-pane { 
+  flex: 1 1 0%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
 
     .notes-card {
     margin-top: 0.5rem;
