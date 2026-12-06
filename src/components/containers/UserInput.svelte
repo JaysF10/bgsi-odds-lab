@@ -845,15 +845,6 @@
   <div class="user-input">
     <div class="menu-header">
       <h2 class="menu-title">Hatching Settings</h2>
-      <TogglePill
-        id="calc-mode-toggle"
-        checked={calculationMode === "calculated"}
-        onLabel="Calculated"
-        offLabel="Manual"
-        onIcon="🧮"
-        offIcon="✏️"
-        onChange={toggleCalculationMode}
-      />
     </div>
 
     <div class="menu-container">
