@@ -323,6 +323,15 @@
             <div class="th-content">
               <span class="th-title">Shiny Mythic</span>
               <button
+                type="button"
+                class="secrets-pill"
+                class:active={settings.hideNonSpecial}
+                on:click={() => (settings.hideNonSpecial = !settings.hideNonSpecial)}
+                title="Hide common through Legendary pets"
+               >
+                {settings.hideNonSpecial ? "Secrets & Above: ON" : "Secrets & Above"}
+              </button>
+              <button
                 class="settings-btn"
                 bind:this={settingsButton}
                 on:click={toggleSettings}
@@ -636,6 +645,7 @@
 
 <style>
   .pet-table-wrapper {
+
     position: relative;
   }
 
