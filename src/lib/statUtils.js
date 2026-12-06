@@ -354,7 +354,8 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   ) {
     totals.luck -= 0.1 + 0.1 * getLuckyStreakLevel(effectiveSources);
   }
-
+  if (sources.some((s) => s.id === "aurora-elixir-4")) totals.luck -= 2;
+  if (sources.some((s) => s.id === "aurora-infinity-elixir")) totals.luck -= 1;
   const stats = calculateStatsFromTotals(totals, effectiveSources, {
     ignoreBurst: true,
   });
