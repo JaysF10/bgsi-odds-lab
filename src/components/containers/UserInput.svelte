@@ -1437,12 +1437,18 @@
                   {potion.name}:
                 </span>
                 <div class="menu-control">
-                  <Checkbox
-                    id={potion.id}
-                    checked={specialPotionToggles[potion.id]}
-                    onChange={() =>
-                      updateToggle(specialPotionToggles, potion.id)}
-                  />
+                                  <Checkbox
+                  id={potion.id}
+                  checked={specialPotionToggles[potion.id]}
+                  disabled={potion.id === "aurora-infinity-elixir" && !specialPotionToggles["aurora-elixir-iv"]}
+                  onChange={() => {
+                    updateToggle(specialPotionToggles, potion.id);
+                    if (potion.id === "aurora-elixir-iv" && !specialPotionToggles["aurora-elixir-iv"] && specialPotionToggles["aurora-infinity-elixir"]) {
+                      updateToggle(specialPotionToggles, "aurora-infinity-elixir");
+                    }
+                  }}
+                />
+
                 </div>
               </div>
             {/each}
