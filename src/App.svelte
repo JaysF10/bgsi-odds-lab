@@ -20,7 +20,7 @@
   let settings;
 
   $: hasIgnoreSecretPets = selectedEggId === "infinity-egg";
-    $: hatchingNote = `Tip: For Shrine Blessing and Dreamer Blessing, enter your current shrine level (up to 50 max) instead of the percentage. ${
+      $: hatchingNote = `${
     settings?.timesDisplayMode === "range"
       ? "There is a 50% chance to hatch the pet before the range starts and 90% before it ends."
       : settings?.timesDisplayMode === "median"
@@ -72,23 +72,31 @@
           bind:settings
         />
 
-        <div>
-          <div class="footer-note">
-            <p>*</p>
-            <p>{hatchingNote}</p>
-          </div>
-          <div class="footer-note">
-            <p>*&thinsp;*</p>
+                <div class="notes-card">
+          <div class="pro-tip-banner">
+            <span class="tip-badge">💡 TIP</span>
             <p>
-              Shiny chance is adjusted to reflect the guaranteed shiny pet every
-              75th egg from Golden Egg mastery.
+              For <strong>Shrine Blessing</strong> and <strong>Dreamer Blessing</strong>, enter your current <strong>shrine level (1–50 max)</strong> instead of the percentage.
             </p>
           </div>
-          <div class="footer-note">
-            <p>*&thinsp;*&thinsp;*</p>
-            <p>
-              Luck may be adjusted to reflect the average from burst blessing.
-            </p>
+          <div class="footer-notes-list">
+            <div class="footer-note">
+              <span class="note-star">*</span>
+              <p>{hatchingNote}</p>
+            </div>
+            <div class="footer-note">
+              <span class="note-star">**</span>
+              <p>
+                Shiny chance is adjusted to reflect the guaranteed shiny pet every
+                75th egg from Golden Egg mastery.
+              </p>
+            </div>
+            <div class="footer-note">
+              <span class="note-star">***</span>
+              <p>
+                Luck may be adjusted to reflect the average from burst blessing.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -150,17 +158,78 @@
     flex: 0 0 auto;
   }
 
-  .right-pane {
-    flex: 1 1 0%;
+    .notes-card {
+    margin-top: 0.5rem;
+    padding: 0.9rem 1.1rem;
+    background: rgba(18, 11, 41, 0.78);
+    border: 1.5px solid rgba(168, 85, 247, 0.35);
+    border-radius: var(--radius-md);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    min-width: 0;
+    gap: 0.75rem;
+  }
+
+  .pro-tip-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem 0.85rem;
+    background: linear-gradient(
+      90deg,
+      rgba(168, 85, 247, 0.22),
+      rgba(56, 189, 248, 0.14)
+    );
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    border-radius: 10px;
+  }
+
+  .tip-badge {
+    flex: 0 0 auto;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    background: linear-gradient(135deg, #a855f7, #38bdf8);
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+  }
+
+  .pro-tip-banner p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #f3e8ff;
+  }
+
+  .footer-notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
   }
 
   .footer-note {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--secondary-text);
+  }
+
+  .note-star {
+    flex: 0 0 auto;
+    min-width: 1.4rem;
+    font-weight: 700;
+    color: #c084fc;
+  }
+
+  .footer-note p {
+    margin: 0;
+    line-height: 1.35;
+  }
+
     align-items: center;
     gap: 0.25rem;
     font-size: 0.85rem;
