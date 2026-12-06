@@ -637,41 +637,25 @@
 <style>
   .pet-table-wrapper {
     position: relative;
-  }
-  .secrets-pill {
-    background: rgba(18, 11, 41, 0.85);
-    color: #e9d5ff;
-    border: 1.5px solid rgba(168, 85, 247, 0.55);
+}
+  .settings-btn {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.25));
+    color: #ffffff;
+    border: 1.5px solid rgba(168, 85, 247, 0.65);
     border-radius: 999px;
-    padding: 0.35rem 0.85rem;
-    font-size: 0.78rem;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.03em;
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 0 10px rgba(139, 92, 246, 0.25);
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.4), inset 0 0 8px rgba(56, 189, 248, 0.25);
   }
 
-  .secrets-pill:hover {
+  .settings-btn:hover {
     border-color: #38bdf8;
-    color: #ffffff;
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
-  }
-
-  .secrets-pill.active {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(56, 189, 248, 0.35));
-    border-color: #38bdf8;
-    color: #ffffff;
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
-  }
-
-  .pet-table-container {
-    max-width: 100%;
-    overflow-x: auto;
-    background: var(--menu-bg);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--elevation);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(56, 189, 248, 0.4));
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
   }
 
   .pet-table {
