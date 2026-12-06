@@ -939,4 +939,60 @@
       color: red;
     }
   }
+/* BGSI Odds lab - Cosmic Card Grid Layout */
+.pet-table,
+.pet-table thead,
+.pet-table tbody {
+  display: block;
+  width: 100%;
+}
+.pet-table thead tr {
+   display: flex;
+   justify content: space-between;
+   align-items: center;
+   padding: 0.5rem 0.75rem;
+   margin-bottom: 0.75rem;
+   background: rgba(168, 85, 247, 0.14);
+   border: 1px solid var(--border);
+   border-radius: 12px;
+}
+.pet-table thead th {
+  flex: 1;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+.pet-table tbody {
+  display: grid;
+ grid-template-columns: repeat(auto-fill, minimax(260px, 1fr));
+ gap: 0.85rem;
+}
+.pet-table tbody tr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.85rem;
+  background: linear-gradient(145deg, rgba(30, 16, 53, 0.9), rgba(15, 23, 42, 0.92));
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.pet-table tbody tr:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: linear-gradient(145deg, rgba(46, 22, 82, 0.95), rgba(20, 30, 65, 0.95));
+}
+.pet-table td {
+  border: none !important;
+  padding: 0.45rem !important;
+  background: rgba(13, 11, 30, 0.55);
+  border-radius: 10px;
+}
+.pet-table td:first-child {
+  grid-column: 1 / -1;
+  min-width: 100% !important;
+  background: rgba(168, 85, 247, 0.12);
+  padding: 0.6rem !important;
+}
 </style>
