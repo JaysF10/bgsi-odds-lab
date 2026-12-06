@@ -8,8 +8,8 @@
   --border: #4c1d95;
   --accent: #a855f7;
 
-  --radius-md: 8px;
-  --elevation: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --radius-md: 16px;
+  --elevation: 0 8px 24px rgba(139, 92, 246, 0.18);
 
   --rarity-common: #ffffff;
   --rarity-unique: #fec394;
@@ -26,6 +26,8 @@
 }
 
 body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.01em;
   background: linear-gradient(135deg, #1e1035 0%, #0d132b 50%, #170d30 100%);
   background-attachment: fixed;
   min-height: 100vh;
