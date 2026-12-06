@@ -1,12 +1,12 @@
 :root {
   font-family: Helvetica, Arial, sans-serif;
 
-  --background: #121212;
-  --menu-bg: #181818;
-  --primary-text: #e0e0e0;
-  --secondary-text: #b0b0b0;
-  --border: #444444;
-  --accent: #888888;
+  --background: #0d0b1e;
+  --menu-bg: rgba(24, 18, 52, 0.85);
+  --primary-text: #f3e8ff;
+  --secondary-text: #c4b5fd;
+  --border: #4c1d95;
+  --accent: #a855f7;
 
   --radius-md: 8px;
   --elevation: 0 2px 12px rgba(0, 0, 0, 0.25);
@@ -26,7 +26,9 @@
 }
 
 body {
-  background-color: var(--background);
+  background: linear-gradient(135deg, #1e1035 0%, #0d132b 50%, #170d30 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 h1,
