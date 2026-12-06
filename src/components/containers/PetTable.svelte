@@ -639,6 +639,8 @@
     position: relative;
 }
   .settings-btn {
+    white-space: nowrap;
+    width: auto;
     background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.25));
     color: #ffffff;
     border: 1.5px solid rgba(168, 85, 247, 0.65);
