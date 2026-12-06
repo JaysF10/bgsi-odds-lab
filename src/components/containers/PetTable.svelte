@@ -44,6 +44,11 @@
   export let settings = { ...defaultSettings };
 
   let settingsOpen = false;
+  let searchQuery = "";
+  $: formattedEggName = (selectedEggId || "Unknown Egg")
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
   let settingsButton;
   let settingsMenu;
   let settingsMenuPosition = { top: 0, right: 0 };
@@ -315,7 +320,19 @@
     <table class="pet-table">
       <thead>
         <tr>
-          <th>Pet</th>
+          <th>
+            <div class="header-left-tools">
+              <span class="egg-pool-badge">
+                🥚 {formattedEggName} • {filteredPets.length}
+              </span>
+              <input
+                type="text"
+                class="pet-search-input"
+                placeholder="🔍 Search pets..."
+                bind:value={searchQuery}
+              />
+            </div>
+           </th>
           <th>Normal</th>
           <th>Shiny</th>
           <th>Mythic</th>
@@ -334,7 +351,12 @@
         </tr>
       </thead>
       <tbody>
-        {#each filteredPets as pet (pet.id || pet.__aggregateId || pet.rarity)}
+        {#each filteredPets.filter((p) =>
+          !searchQuery.trim() ||
+          (p.name || p.rarity || "")
+            .toLowerCase()
+            .includes(searchQuery.trim().toLowerCase())
+        ) as pet (pet.id || pet._aggregateId || pet.rarity)}
           <tr>
             <td>
               <div class="pet-name">
