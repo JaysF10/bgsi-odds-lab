@@ -195,7 +195,10 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
           return false;
         }
 
-        if (source?.id?.endsWith("-special-event")) {
+        if (
+          source?.id?.includes("special-event") ||
+          source?.event === "board"
+        ) {
           return true;
         }
 
