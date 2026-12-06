@@ -189,40 +189,18 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   const isWorldOrInfinity = egg?.type === "world" || egg?.type === "infinity";
 
             const effectiveSources = isWorldOrInfinity
-    ? sources.map((source) =>
-        (source?.luck === 2 && source?.mythicChance === 0.5) ||
-        (source?.luck === 1 && source?.mythicChance === 0.25)
-          ? { ...source, luck: 0 }
-          : source
-      )
-    : sources
-        .filter((source) => {
-          if (
-            (source?.luck === 2 && source?.mythicChance === 0.5) ||
-            (source?.luck === 1 && source?.mythicChance === 0.25)
-          ) {
-            return true;
-          }
+              ? sources
+              : sources.filter((source)=> {
+                  if (source?.id === "ultra-infinity-elixir") {
+                    return true;
+                  }
 
-          if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
-            return false;
-          }
+                  if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
+                    return false;
+                  }
 
-          if (
-            source?.id?.includes("special-event") ||
-            source?.event === "board"
-          ) {
-            return true;
-          }
-
-          return !source?.event || source.event === "none";
-        })
-        .map((source) =>
-          (source?.luck === 2 && source?.mythicChance === 0.5) ||
-          (source?.luck === 1 && source?.mythicChance === 0.25)
-            ? { ...source, luck: 0 }
-            : source
-        );
+                  return !source?.event || source.event === "none";
+              });
 
   const effectiveNumbers = isWorldOrInfinity
     ? numbers
@@ -354,8 +332,6 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   ) {
     totals.luck -= 0.1 + 0.1 * getLuckyStreakLevel(effectiveSources);
   }
-  if (sources.some((s) => s.id === "aurora-elixir-4")) totals.luck -= 2;
-  if (sources.some((s) => s.id === "aurora-infinity-elixir")) totals.luck -= 1;
   const stats = calculateStatsFromTotals(totals, effectiveSources, {
     ignoreBurst: true,
   });
@@ -367,10 +343,6 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   if (sources.some((s) => s.id === "infinity-elixir")) {
     stats.secretLuck = stats.secretLuck * 2;
   }
-if (sources.some((s) => s.id?.includes("aurora"))) {
-  stats.luck = stats.luck /1.075718
-}
-  
   return stats;
 }
 
