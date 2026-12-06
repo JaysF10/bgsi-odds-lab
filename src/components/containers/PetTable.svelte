@@ -657,7 +657,14 @@
     background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(56, 189, 248, 0.4));
     box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
   }
-
+  .pet-table-container {
+    max-width: 100%;
+    overflow-x: auto;
+    background: var(--menu-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--elevation);
+}
   .pet-table {
     width: 100%;
     min-width: 850px;
