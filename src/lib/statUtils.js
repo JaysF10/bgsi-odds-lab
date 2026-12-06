@@ -188,10 +188,15 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
 
   const isWorldOrInfinity = egg?.type === "world" || egg?.type === "infinity";
 
-          const effectiveSources = isWorldOrInfinity
-            ? sources.map((source) =>
+            const effectiveSources = isWorldOrInfinity
+    ? sources.map((source) =>
+        (source?.luck === 2 && source?.mythicChance === 0.5) ||
+        (source?.luck === 1 && source?.mythicChance === 0.25)
+          ? { ...source, luck: 0 }
+          : source
+      )
+    : sources
         .filter((source) => {
-          if (
             (source?.luck === 2 && source?.mythicChance === 0.5) ||
             (source?.luck === 1 && source?.mythicChance === 0.25)
           ) {
