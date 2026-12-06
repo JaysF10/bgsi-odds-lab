@@ -2286,4 +2286,28 @@
     position: relative;
     z-index: 20;
   }
+  @media (max-width: 600px) {
+    .menu-row {
+      gap: 0.4rem !important;
+    }
+
+    .menu-row label,
+    .menu-row span {
+      font-size: 0.82rem !important;
+      white-space: normal !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+    }
+
+    .menu-row select,
+    .menu-row input[type="number"],
+    .menu-row :global(.dropdown),
+    .menu-row :global(button) {
+      width: 135px !important;
+      min-width: 0 !important;
+      max-width: 48% !important;
+      flex: 0 0 auto !important;
+      font-size: 0.8rem !important;
+    }
+  }
 </style>
