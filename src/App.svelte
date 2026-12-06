@@ -52,7 +52,6 @@
   {:else if $isDataLoaded}
 <div class="lab-header">
       <h1>BGSI Odds Lab</h1>
-      <p>Cosmic Edition • Forked from ApexNite/bgsi-hatching-helper</p>
     </div>
     <div class="container">
       <div class="left-pane">
