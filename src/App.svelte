@@ -236,11 +236,6 @@
     line-height: 1.35;
   }
 
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 0.85rem;
-  }
-
   .footer-note p {
     margin: 0.25rem;
   }
