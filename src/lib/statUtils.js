@@ -188,32 +188,16 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
 
   const isWorldOrInfinity = egg?.type === "world" || egg?.type === "infinity";
 
-  export function setCookie(name, value, days = 365) {
-  try {
-    localStorage.setItem(name, JSON.stringify(value));
-  } catch (e) {
-    console.error("Failed to save settings:", e);
-  }
-}
+    const effectiveSources = isWorldOrInfinity
+    ? sources
+    : sources.filter((source) => {
+        if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
+          return false;
+        }
 
-export function getCookie(name) {
-  try {
-    const raw = localStorage.getItem(name);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch (e) {
-    return null;
-  }
-}
+        return true;
+      });
 
-export function deleteCookie(name) {
-  try {
-    localStorage.removeItem(name);
-  } catch (e) {
-    console.error("Failed to delete settings:", e);
-  }
-}
-;
 
   const effectiveNumbers = isWorldOrInfinity
     ? numbers
