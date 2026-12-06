@@ -52,6 +52,10 @@
   {:else if $isDataLoaded}
     <div class="container">
       <div class="left-pane">
+    <div class="lab-header">
+      <h1>BGSI Odds Lab</h1>
+      <p>Cosmic Edition • Forked from ApexNite/bgsi-hatching-helper</p>
+    </div>
         <UserInput
           bind:stats
           bind:debugStats
@@ -124,6 +128,26 @@
     align-items: stretch;
     width: 100%;
     margin: 0.5rem 0 0;
+  }
+  .lab-header {
+    text-align: center;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    background: var(--menu-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .lab-header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    background: linear-gradient(90deg, #c084fc, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lab-header p {
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+    color: var(--secondary-text);
   }
 
   .left-pane {
