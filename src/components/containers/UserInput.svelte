@@ -1330,12 +1330,12 @@
                 <span class="menu-img">
                   <SmartImage
                     base="assets/images/icons/luck"
-                    alt="Special Events"
+                    alt="Server Events"
                     size="32px"
                     decoding="async"
                   />
                 </span>
-                Special Events:
+                Server Events:
               </span>
               <div class="menu-control">
                 <MultiSelect
