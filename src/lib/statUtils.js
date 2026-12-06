@@ -191,7 +191,14 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
       const effectiveSources = isWorldOrInfinity
     ? sources
         : sources.filter((source) => {
-        if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
+          if (
+            source?.id === "aurora-elixir-iv" ||
+            source?.id === "aurora-infinity-elixir"
+          ) {
+            return true;
+          }
+          
+          if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
           return false;
         }
 
