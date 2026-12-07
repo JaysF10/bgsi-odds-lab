@@ -638,27 +638,28 @@
   .pet-table-wrapper {
     position: relative;
 }
-  .settings-btn {
+    .settings-btn {
     white-space: nowrap !important;
     width: auto !important;
     right: 18px !important;
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.25)) !important;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.45), rgba(245, 158, 11, 0.3)) !important;
     color: #ffffff !important;
-    border: 1.5px solid rgba(168, 85, 247, 0.65) !important;
+    border: 1.5px solid rgba(248, 113, 113, 0.65) !important;
     border-radius: 999px !important;
     padding: 0.25rem 0.65rem !important;
     font-size: 0.72rem !important;
     font-weight: 700 !important;
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 0 14px rgba(168, 85, 247, 0.4), inset 0 0 8px rgba(56, 189, 248, 0.25) !important;
+    box-shadow: 0 0 14px rgba(220, 38, 38, 0.45), inset 0 0 8px rgba(251, 191, 36, 0.25) !important;
   }
 
   .settings-btn:hover {
-    border-color: #38bdf8;
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(56, 189, 248, 0.4));
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+    border-color: #fbbf24;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.65), rgba(245, 158, 11, 0.45));
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.6);
   }
+
   .pet-table-container {
     max-width: 100%;
     overflow-x: auto;
@@ -958,68 +959,68 @@
       color: red;
     }
   }
-/* BGSI Odds lab - Cosmic Card Grid Layout */
-.pet-table,
-.pet-table thead,
-.pet-table tbody {
-  display: block;
-  width: 100%;
-}
-.pet-table thead tr {
-   display: flex;
-   justify content: space-between;
-   align-items: center;
-   padding: 0.5rem 0.75rem;
-   margin-bottom: 0.75rem;
-   background: rgba(168, 85, 247, 0.14);
-   border: 1px solid var(--border);
-   border-radius: 12px;
-}
-.pet-table thead th {
-  flex: 1;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05rem;
-}
-.pet-table tbody {
-  display: grid;
- grid-template-columns: repeat(auto-fill, minimax(260px, 1fr));
- gap: 0.85rem;
-}
-.pet-table tbody tr {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  padding: 0.85rem;
-  background: linear-gradient(145deg, rgba(30, 16, 53, 0.9), rgba(15, 23, 42, 0.92));
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.pet-table tbody tr:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  background: linear-gradient(145deg, rgba(46, 22, 82, 0.95), rgba(20, 30, 65, 0.95));
-}
-.pet-table td {
-  border: none !important;
-  padding: 0.45rem !important;
-  background: rgba(13, 11, 30, 0.55);
-  border-radius: 10px;
-}
-.pet-table td:first-child {
-  grid-column: 1 / -1;
-  min-width: 100% !important;
-  background: rgba(168, 85, 247, 0.12);
-  padding: 0.6rem !important;
-}
-.pet-table thead th:not(:last-child) { display: none; }
-.pet-table thead tr { justify-content: flex-end; background: transparent; border: none; padding: 0; margin-bottom: 0.4rem; }
-.pet-table thead th:last-child { flex: 0 0 auto; font-size: 0; }
-.pet-table thead th:last-child button { font-size: 1rem; }
-.pet-table td:nth-child(2)::before { content: "NORMAL"; display: block; font-size: 0.65rem; font-weight: 700; color: var(--secondary-text); margin-bottom: 2px; }
-.pet-table td:nth-child(3)::before { content: "SHINY"; display: block; font-size: 0.65rem; font-weight: 700; color: #facc15; margin-bottom: 2px; }
-.pet-table td:nth-child(4)::before { content: "MYTHIC"; display: block; font-size: 0.65rem; font-weight: 700; color: #f472b6; margin-bottom: 2px; }
-.pet-table td:nth-child(5)::before { content: "SHINY MYTHIC"; display: block; font-size: 0.65rem; font-weight: 700; color: #38bdf8; margin-bottom: 2px; }
+  /* BGSI Odds Lab - Festive Christmas Card Grid Layout */
+  .pet-table,
+  .pet-table thead,
+  .pet-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .pet-table thead tr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: rgba(220, 38, 38, 0.16);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .pet-table thead th {
+    flex: 1;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+  }
+  .pet-table tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.85rem;
+  }
+  .pet-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.85rem;
+    background: linear-gradient(145deg, rgba(52, 14, 24, 0.92), rgba(28, 10, 16, 0.94));
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .pet-table tbody tr:hover {
+    transform: translateY(-3px);
+    border-color: #fbbf24;
+    background: linear-gradient(145deg, rgba(72, 18, 30, 0.95), rgba(38, 12, 20, 0.96));
+  }
+  .pet-table td {
+    border: none !important;
+    padding: 0.45rem !important;
+    background: rgba(22, 8, 13, 0.6);
+    border-radius: 10px;
+  }
+  .pet-table td:first-child {
+    grid-column: 1 / -1;
+    min-width: 100% !important;
+    background: rgba(220, 38, 38, 0.14);
+    padding: 0.6rem !important;
+  }
+  .pet-table thead th:not(:last-child) { display: none; }
+  .pet-table thead tr { justify-content: flex-end; background: transparent; border: none; padding: 0; margin-bottom: 0.4rem; }
+  .pet-table thead th:last-child { flex: 0 0 auto; font-size: 0; }
+  .pet-table thead th:last-child button { font-size: 1rem; }
+  .pet-table td:nth-child(2)::before { content: "NORMAL"; display: block; font-size: 0.65rem; font-weight: 700; color: var(--secondary-text); margin-bottom: 2px; }
+  .pet-table td:nth-child(3)::before { content: "SHINY"; display: block; font-size: 0.65rem; font-weight: 700; color: #facc15; margin-bottom: 2px; }
+  .pet-table td:nth-child(4)::before { content: "MYTHIC"; display: block; font-size: 0.65rem; font-weight: 700; color: #f472b6; margin-bottom: 2px; }
+  .pet-table td:nth-child(5)::before { content: "SHINY MYTHIC"; display: block; font-size: 0.65rem; font-weight: 700; color: #38bdf8; margin-bottom: 2px; }
 </style>
