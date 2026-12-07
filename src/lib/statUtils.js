@@ -890,8 +890,8 @@ function collectEventBonusMultipliers(sources) {
 
   for (const source of sources || []) {
     const isProvider =
-      source.potionLuckMultiplier !== 0 ||
-      source.potionHatchSpeedMultiplier !== 0 ||
+      source.potionLuckMultiplier !== 1 ||
+      source.potionHatchSpeedMultiplier !== 1 ||
       source.potionShinyChanceMultiplier !== 1 ||
       source.potionMythicChanceMultiplier !== 1 ||
       source.potionXLChanceMultiplier !== 1 ||
