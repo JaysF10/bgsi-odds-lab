@@ -142,12 +142,14 @@
     border: 1.5px solid var(--border);
     border-radius: var(--radius-md);
   }
-    .lab-header h1 {
+      .lab-header h1 {
     margin: 0;
     font-size: 1.35rem;
     background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
   }
   .lab-header p {
     margin: 0.25rem 0 0;
