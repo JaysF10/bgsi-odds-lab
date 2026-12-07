@@ -100,7 +100,7 @@ let showHatchingSettings = true;
                 For <strong>Shrine Blessing</strong> and <strong>Dreamer Blessing</strong>, enter your current <strong>shrine level (1–50 max)</strong> instead of the percentage.
               </p>
               <p>
-                Use <strong>⚙️ Settings</strong> (top right) to filter which pets and rarities show in the pet table, or switch between range, median, and mean hatching times.
+                Use <strong>⚙️ Settings</strong> (top left) to filter which pets and rarities show in the pet table, or switch between range, median, and mean hatching times.
               </p>
             </div>
           <div class="footer-notes-list">
