@@ -331,9 +331,13 @@ const stats = calculateStatsFromTotals(totals, effectiveSources, {
     stats.luck = stats.luck * 1.25;
   }
 
-      if (sources.some((s) => s.id === "infinity-elixir")) {
-      stats.secretLuck = stats.secretLuck * 2 * (1.2 / 1.25);
+ if (sources.some((s) => s.id === "infinity-elixir")) {
+    stats.secretLuck = stats.secretLuck * 2 * (1.2 / 1.25);
     }
+  if (sources.some((s) => s.id === "super-legendary-elixir")) {
+    stats.shinyChance = stats.shinyChance * 1.4;
+    stats.mythicChance = stats.mythicChance * 1.1;
+  }
     return stats;
 }
 
