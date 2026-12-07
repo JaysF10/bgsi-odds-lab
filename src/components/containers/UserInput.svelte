@@ -433,8 +433,11 @@
               _value: Number(fragmentValues[fragment.id]),
             }))
             .filter((e) => e._value > 0),
-            ...($dataStore.upgrades || [])
-              .map((upgrade) => {
+        ...($dataStore.upgrades || [])
+          .map((upgrade) => {
+            let level = Number(eventUpgradeValues[upgrade.id]);
+            level = Math.min(level, Object.keys(upgrade.levels).length);
+            if (level > 0 && upgrade.levels[level]) {
 
               if (level > 0 && upgrade.levels[level]) {
                 return {
