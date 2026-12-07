@@ -439,4 +439,26 @@
   padding: 1.5rem;
  }
 }
+  .pet-table-header {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(251, 191, 36, 0.14));
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    border-radius: 14px;
+    padding: 0.55rem 1rem;
+    margin-top: 0.15rem;
+    text-align: center;
+    box-shadow: 0 0 18px rgba(220, 38, 38, 0.25);
+  }
+
+  .pet-table-header h2 {
+    display: inline-block;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 </style>
