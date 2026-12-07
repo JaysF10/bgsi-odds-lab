@@ -198,7 +198,7 @@
       font-size: 0.72rem;
     }
   }
-
+  .lab-header {
     text-align: center;
     padding: 0.75rem 1rem;
     margin-bottom: 0.5rem;
