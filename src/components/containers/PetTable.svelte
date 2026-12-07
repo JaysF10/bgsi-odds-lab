@@ -1030,4 +1030,9 @@
   .pet-table td:nth-child(3)::before { content: "SHINY"; display: block; font-size: 0.65rem; font-weight: 700; color: #facc15; margin-bottom: 2px; }
   .pet-table td:nth-child(4)::before { content: "MYTHIC"; display: block; font-size: 0.65rem; font-weight: 700; color: #f472b6; margin-bottom: 2px; }
   .pet-table td:nth-child(5)::before { content: "SHINY MYTHIC"; display: block; font-size: 0.65rem; font-weight: 700; color: #38bdf8; margin-bottom: 2px; }
+  @media (max-width: 600px) {
+    .pet-table tbody {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
