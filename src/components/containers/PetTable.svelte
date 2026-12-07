@@ -1034,4 +1034,7 @@
       grid-template-columns: 1fr;
     }
   }
+  .settings-btn {
+    display: none !important;
+  }
 </style>
