@@ -327,7 +327,7 @@
                 bind:this={settingsButton}
                 on:click={toggleSettings}
               >
-                ⚙️ Settings
+                ⚙️ <span class="settings-label">Settings</span>
               </button>
             </div>
           </th>
@@ -659,7 +659,14 @@
     background: linear-gradient(135deg, rgba(220, 38, 38, 0.65), rgba(245, 158, 11, 0.45));
     box-shadow: 0 0 18px rgba(245, 158, 11, 0.6);
   }
-
+  .settings-label {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
   .pet-table-container {
     max-width: 100%;
     overflow-x: auto;
