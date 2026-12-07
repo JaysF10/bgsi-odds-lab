@@ -45,7 +45,7 @@
           Try Again
         </button>
       </div>
-    </    <div class="lab-header">
+<div class="lab-header">
       <h1>BGSI Odds Lab</h1>
       <button
         class="header-settings-btn"
