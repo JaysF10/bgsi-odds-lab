@@ -143,6 +143,7 @@
     border-radius: var(--radius-md);
   }
       .lab-header h1 {
+    display: inline-block;
     margin: 0;
     font-size: 1.35rem;
     background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
