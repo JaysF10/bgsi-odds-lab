@@ -2,7 +2,7 @@
   {
     "id": "luck-special-event",
     "name": "🍀 Luck 🍀",
-    "luckMultiplier": 0.25
+    "rawLuckMultiplier": 1.25
   },
   {
     "id": "secret-special-event",
