@@ -27,10 +27,10 @@
         ? "There is a 50% chance to hatch the pet before or by the listed median time."
         : "There is a 63.2% chance to hatch the pet before or by the listed average (mean) time."
   }`;
+  let petTable;
 
   onMount(() => {
-      let petTable;
-  loadData();
+    loadData();
   });
 </script>
 
