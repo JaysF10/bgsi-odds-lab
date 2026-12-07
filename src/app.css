@@ -1,15 +1,15 @@
 :root {
   font-family: Helvetica, Arial, sans-serif;
 
-  --background: #0d0b1e;
-  --menu-bg: rgba(24, 18, 52, 0.85);
-  --primary-text: #f3e8ff;
-  --secondary-text: #c4b5fd;
-  --border: #4c1d95;
-  --accent: #a855f7;
+  --background: #240c14;
+  --menu-bg: rgba(34, 12, 20, 0.9);
+  --primary-text: #fff7f8;
+  --secondary-text: #fecdd3;
+  --border: #9f1239;
+  --accent: #f87171;
 
   --radius-md: 16px;
-  --elevation: 0 8px 24px rgba(139, 92, 246, 0.18);
+  --elevation: 0 8px 28px rgba(0, 0, 0, 0.45);
 
   --rarity-common: #ffffff;
   --rarity-unique: #fec394;
@@ -28,9 +28,15 @@
 body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   letter-spacing: 0.01em;
-  background: linear-gradient(135deg, #1e1035 0%, #0d132b 50%, #170d30 100%);
-  background-attachment: fixed;
-  min-height: 100vh;
+  background: repeating-linear-gradient(
+    135deg,
+    #dc2626 0px,
+    #dc2626 28px,
+    #fffafa 28px,
+    #fffafa 56px
+ );
+ background-attachment: fixed;
+ min-height: 100vh;
 }
 
 h1,
