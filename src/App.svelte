@@ -29,7 +29,8 @@
   }`;
 
   onMount(() => {
-    loadData();
+      let petTable;
+  loadData();
   });
 </script>
 
@@ -44,10 +45,14 @@
           Try Again
         </button>
       </div>
-    </div>
-  {:else if $isDataLoaded}
-<div class="lab-header">
+    </    <div class="lab-header">
       <h1>BGSI Odds Lab</h1>
+      <button
+        class="header-settings-btn"
+        on:click|stopPropagation={(e) => petTable?.toggleSettings(e.currentTarget)}
+      >
+        ⚙️ <span class="settings-label">Settings</span>
+      </button>
     </div>
     <div class="container">
       <div class="left-pane">
@@ -64,21 +69,26 @@
       <section class="right-pane">
         <StatsBar {stats} {debugStats} {eggsPerHatch} {hasIgnoreSecretPets} />
 
-        <PetTable
+                <PetTable
+          bind:this={petTable}
           {stats}
           {eggsPerHatch}
           {selectedEggId}
           {selectedWorldId}
           bind:settings
-               />
+        />
 
         <div class="notes-card">
           <div class="pro-tip-banner">
-            <span class="tip-badge">💡 TIP</span>
-            <p>
-              For <strong>Shrine Blessing</strong> and <strong>Dreamer Blessing</strong>, enter your current <strong>shrine level (1–50 max)</strong> instead of the percentage.
-            </p>
-          </div>
+            <span class="tip-badge">💡 TIPS</span>
+            <div class="tip-list">
+              <p>
+                For <strong>Shrine Blessing</strong> and <strong>Dreamer Blessing</strong>, enter your current <strong>shrine level (1–50 max)</strong> instead of the percentage.
+              </p>
+              <p>
+                Use <strong>⚙️ Settings</strong> (top right) to filter which pets and rarities show in the pet table, or switch between range, median, and mean hatching times.
+              </p>
+            </div>
           <div class="footer-notes-list">
             <div class="footer-note">
               <span class="note-star">*</span>
@@ -134,7 +144,57 @@
     width: 100%;
     margin: 0.5rem 0 0;
   }
-  .lab-header {
+  .lab-header position: relative; }
+      .header-settings-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.45), rgba(245, 158, 11, 0.3));
+    border: 1.5px solid rgba(248, 113, 113, 0.65);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(220, 38, 38, 0.45), inset 0 0 8px rgba(251, 191, 36, 0.25);
+    transition: all 0.2s ease;
+  }
+
+  .header-settings-btn:hover {
+    border-color: #fbbf24;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.6);
+  }
+
+  .settings-label {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .tip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  @media (max-width: 600px) {
+    .lab-header {
+      padding-right: 6.2rem;
+    }
+    .header-settings-btn {
+      right: 10px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.72rem;
+    }
+  }
+
     text-align: center;
     padding: 0.75rem 1rem;
     margin-bottom: 0.5rem;
