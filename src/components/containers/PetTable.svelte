@@ -135,9 +135,9 @@
     });
   }
 
-  function toggleSettings() {
-    if (!settingsOpen && settingsButton) {
-      const rect = settingsButton.getBoundingClientRect();
+    export function toggleSettings(anchorEl = settingsButton) {
+    if (!settingsOpen && anchorEl) {
+      const rect = anchorEl.getBoundingClientRect();
       const menuHeight = Math.min(
         settingsMenuMaxHeight,
         window.innerHeight - settingsMenuMargin * 2,
@@ -152,13 +152,12 @@
               settingsMenuMargin,
               rect.top - settingsMenuGap - menuHeight,
             ),
-        right: window.innerWidth - rect.right,
+        right: Math.max(settingsMenuMargin, window.innerWidth - rect.right),
       };
     }
 
     settingsOpen = !settingsOpen;
   }
-
   $: basePets =
     stats && selectedEggId && selectedWorldId && $manualBountyPets
       ? getPetsToDisplay(selectedEggId, selectedWorldId, stats)
