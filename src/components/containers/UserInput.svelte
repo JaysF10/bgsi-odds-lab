@@ -2311,11 +2311,12 @@
   }
   @media (max-width: 600px) {
     .menu-row {
-      gap: 0.4rem !important;
+      gap: 0.45rem !important;
+      padding: 0.5rem 0.6rem !important;
     }
     .menu-row > label,
     .menu-row > span {
-      font-size: 0.85rem !important;
+      font-size: 0.78rem !important;
       white-space: nowrap !important;
       flex: 1 1 auto !important;
       min-width: 0 !important;
@@ -2324,13 +2325,17 @@
     .menu-row input[type="number"],
     .menu-row :global(.dropdown),
     .menu-row :global(button) {
-      width: 175px !important;
+      width: 132px !important;
       min-width: 0 !important;
-      max-width: 58% !important;
+      max-width: 45% !important;
       flex: 0 0 auto !important;
-      font-size: 0.82rem !important;
+      font-size: 0.78rem !important;
       white-space: nowrap !important;
     }
+    .menu-row input[type=checkbox]
+      width: 22px !important;
+      height: 22px !important;
+      max-width: none !important;
+   }
   }
 </style>
-
