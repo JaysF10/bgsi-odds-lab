@@ -437,7 +437,6 @@
           .map((upgrade) => {
             let level = Number(eventUpgradeValues[upgrade.id]);
             level = Math.min(level, Object.keys(upgrade.levels).length);
-            if (level > 0 && upgrade.levels[level]) {
 
               if (level > 0 && upgrade.levels[level]) {
                 return {
@@ -448,7 +447,7 @@
               }
 
               return null;
-            )
+            })
             .filter(Boolean),
         ].filter(Boolean);
 
