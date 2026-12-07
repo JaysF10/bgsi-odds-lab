@@ -95,6 +95,9 @@ export function calculateStats(sources, toggles, numbers, egg) {
   const eventBonusMultipliers = collectEventBonusMultipliers(sources);
 
   for (const source of sources) {
+    if (source.event && source.event !== egg?.event) {
+      continue;
+    }
     const adjusted = applyEventBonusMultipliersToSource(
       source,
       eventBonusMultipliers,
@@ -250,6 +253,9 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   const eventBonusMultipliers = collectEventBonusMultipliers(effectiveSources);
 
   for (const source of effectiveSources) {
+    if (source.event && source.event!== egg?.event && !source.luck) {
+      continue;
+    }
     const adjusted = applyEventBonusMultipliersToSource(
       source,
       eventBonusMultipliers,
