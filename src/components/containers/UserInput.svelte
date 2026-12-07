@@ -357,9 +357,7 @@
           worldShiny: false,
         };
 
-  $: visibleUpgrades = activeEvent
-    ? ($dataStore.upgrades || []).filter((u) => u.event === activeEvent)
-    : [];
+  $: visibleUpgrades =$dataStore.upgrades || [];
 
   $: {
     if ($isDataLoaded && isUserInputReady) {
@@ -435,8 +433,7 @@
               _value: Number(fragmentValues[fragment.id]),
             }))
             .filter((e) => e._value > 0),
-        ...(activeEvent ? $dataStore.upgrades || [] : [])
-          .filter((upgrade) => upgrade.event === activeEvent)
+        ...($dataStore.upgrades || [])
           .map((upgrade) => {
             let level = Number(eventUpgradeValues[upgrade.id]);
             level = Math.min(level, Object.keys(upgrade.levels).length);
