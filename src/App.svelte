@@ -53,7 +53,7 @@ let showHatchingSettings = true;
         class="header-settings-btn header-hatching-btn"
         on:click={() => (showHatchingSettings = !showHatchingSettings)}
       >
-     🐣  <span class="settings-label">Hatching {showHatchingSettings ? "▼" : "▶"}</span>
+     ⚙️  <span class="settings-label">Hatching {showHatchingSettings ? "▼" : "▶"}</span>
       </button>
       <h1>BGSI Odds Lab</h1>
       <button
