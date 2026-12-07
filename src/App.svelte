@@ -48,26 +48,34 @@ let showHatchingSettings = true;
       </div>
     </div>
 {:else if $isDataLoaded}
-  <div class="lab-header">
+      <div class="lab-header">
+      <button
+        class="header-settings-btn header-hatching-btn"
+        on:click={() => (showHatchingSettings = !showHatchingSettings)}
+      >
+        🎄 <span class="settings-label">Hatching {showHatchingSettings ? "▼" : "▶"}</span>
+      </button>
       <h1>BGSI Odds Lab</h1>
       <button
         class="header-settings-btn"
         on:click|stopPropagation={(e) => petTable?.toggleSettings(e.currentTarget)}
       >
-        ⚙️ <span class="settings-label">Settings</span>
+        ❄️ <span class="settings-label">Settings</span>
       </button>
     </div>
     <div class="container">
-      <div class="left-pane">
-        <UserInput
-          bind:stats
-          bind:debugStats
-          bind:eggsPerHatch
-          bind:selectedEggId
-          bind:selectedWorldId
-          bind:selectedEventId
-        />
-      </div>
+      {#if showHatchingSettings}
+        <div class="left-pane">
+          <UserInput
+            bind:stats
+            bind:debugStats
+            bind:eggsPerHatch
+            bind:selectedEggId
+            bind:selectedWorldId
+            bind:selectedEventId
+          />
+        </div>
+      {/if}
 
       <section class="right-pane">
         <StatsBar {stats} {debugStats} {eggsPerHatch} {hasIgnoreSecretPets} />
