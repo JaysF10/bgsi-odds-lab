@@ -71,6 +71,10 @@
       <section class="right-pane">
         <StatsBar {stats} {debugStats} {eggsPerHatch} {hasIgnoreSecretPets} />
 
+        <div class="pet-table-header">
+          <h2>Pet Table</h2>
+        </div>
+
                 <PetTable
           bind:this={petTable}
           {stats}
