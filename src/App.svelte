@@ -18,6 +18,7 @@
   let selectedEventId;
   let showInfo = false;
   let settings;
+let showHatchingSettings = true;
 
   $: hasIgnoreSecretPets = selectedEggId === "infinity-egg";
       $: hatchingNote = `${
