@@ -2310,7 +2310,12 @@
     font-weight: 600;
   }
       @media (max-width: 600px) {
-    .menu-row {
+  .user-input {
+    max-height: 46vh !important;
+    overflow-y: auto !important;
+    padding-bottom: 0.75rem !important;
+}
+  .menu-row {
       display: flex !important;
       align-items: center !important;
       justify-content: space-between !important;
