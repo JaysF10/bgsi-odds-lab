@@ -236,13 +236,16 @@
     flex: 1;
     justify-content: center;
   }
-
-  .stat strong {
-    color: var(--primary-text);
-    font-weight: 600;
+    .stat strong {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 700;
     font-size: 0.9rem;
   }
-
   .stat.dimmed {
     opacity: 0.4;
   }
