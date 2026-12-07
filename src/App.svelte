@@ -45,7 +45,9 @@
           Try Again
         </button>
       </div>
-<div class="lab-header">
+    </div>
+{:else if $isDataLoaded}
+  <div class="lab-header">
       <h1>BGSI Odds Lab</h1>
       <button
         class="header-settings-btn"
@@ -144,7 +146,9 @@
     width: 100%;
     margin: 0.5rem 0 0;
   }
-  .lab-header position: relative; }
+  .lab-header {
+    position: relative;
+}
       .header-settings-btn {
     position: absolute;
     right: 14px;
