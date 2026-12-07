@@ -18,6 +18,7 @@
   let selectedEventId;
   let showInfo = false;
   let settings;
+let showHatchingSettings = true;
 
   $: hasIgnoreSecretPets = selectedEggId === "infinity-egg";
       $: hatchingNote = `${
@@ -47,17 +48,23 @@
       </div>
     </div>
 {:else if $isDataLoaded}
-  <div class="lab-header">
+      <div class="lab-header">
+      <button
+        class="header-settings-btn header-hatching-btn"
+        on:click={() => (showHatchingSettings = !showHatchingSettings)}
+      >
+        🎄 <span class="settings-label">Hatching {showHatchingSettings ? "▼" : "▶"}</span>
+      </button>
       <h1>BGSI Odds Lab</h1>
       <button
         class="header-settings-btn"
         on:click|stopPropagation={(e) => petTable?.toggleSettings(e.currentTarget)}
       >
-        ⚙️ <span class="settings-label">Settings</span>
+        ❄️ <span class="settings-label">Settings</span>
       </button>
     </div>
     <div class="container">
-      <div class="left-pane">
+      <div class="left-pane" style:display={showHatchingSettings ? "block" : "none"}>
         <UserInput
           bind:stats
           bind:debugStats
@@ -171,7 +178,10 @@
     box-shadow: 0 0 14px rgba(220, 38, 38, 0.45), inset 0 0 8px rgba(251, 191, 36, 0.25);
     transition: all 0.2s ease;
   }
-
+  .header-hatching-btn {
+    right: auto;
+    left: 14px;
+  }
   .header-settings-btn:hover {
     border-color: #fbbf24;
     box-shadow: 0 0 18px rgba(245, 158, 11, 0.6);
@@ -192,14 +202,19 @@
     gap: 0.35rem;
   }
 
-  @media (max-width: 600px) {
+    @media (max-width: 600px) {
     .lab-header {
+      padding-left: 6.2rem;
       padding-right: 6.2rem;
     }
     .header-settings-btn {
       right: 10px;
       padding: 0.25rem 0.6rem;
       font-size: 0.72rem;
+    }
+    .header-hatching-btn {
+      right: auto;
+      left: 10px;
     }
   }
   .lab-header {
