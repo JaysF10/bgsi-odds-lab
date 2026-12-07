@@ -459,4 +459,5 @@
     -webkit-text-fill-color: transparent;
     color: transparent;
   }
+}
 </style>
