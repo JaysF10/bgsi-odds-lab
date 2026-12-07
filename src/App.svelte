@@ -53,7 +53,8 @@ let showHatchingSettings = true;
         class="header-settings-btn header-hatching-btn"
         on:click={() => (showHatchingSettings = !showHatchingSettings)}
       >
-        🎄 <span class="settings-label">Hatching {showHatchingSettings ? "▼" : "▶"}</span>
+        <img src="/favicons/favicon2.png" alt="" style="width: 15px; height: 15px; object-fit: contain;" />
+        <span class="settings-label">Hatching {showHatchingSettings ? "▼" : "▶"}</span>
       </button>
       <h1>BGSI Odds Lab</h1>
       <button
@@ -162,7 +163,7 @@ let showHatchingSettings = true;
 }
       .header-settings-btn {
     position: absolute;
-    right: 14px;
+    left: 14px;
     top: 50%;
     transform: translateY(-50%);
     display: inline-flex;
@@ -179,8 +180,8 @@ let showHatchingSettings = true;
     transition: all 0.2s ease;
   }
   .header-hatching-btn {
-    right: auto;
-    left: 14px;
+    left: auto;
+    right: 14px;
   }
   .header-settings-btn:hover {
     border-color: #fbbf24;
@@ -208,13 +209,13 @@ let showHatchingSettings = true;
       padding-right: 6.2rem;
     }
     .header-settings-btn {
-      right: 10px;
+      left: 10px;
       padding: 0.25rem 0.6rem;
       font-size: 0.72rem;
     }
     .header-hatching-btn {
-      right: auto;
-      left: 10px;
+      left: auto;
+      right: 10px;
     }
   }
   .lab-header {
