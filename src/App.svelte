@@ -234,8 +234,8 @@
     flex-direction: column;
     gap: 0.5rem;
     min-width: 0;
+    max-width: 390px;
   }
-
   .notes-card {
     margin-top: 0.5rem;
     padding: 0.9rem 1.1rem;
@@ -438,6 +438,7 @@
 .error-card {
   padding: 1.5rem;
  }
+}
   .pet-table-header {
     background: var(--menu-bg);
     border: 1.5px solid var(--border);
@@ -459,5 +460,4 @@
     -webkit-text-fill-color: transparent;
     color: transparent;
   }
-}
 </style>
