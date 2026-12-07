@@ -2220,7 +2220,9 @@
     white-space: nowrap;
   }
     /* BGSI Odds Lab - Festive Christmas Controls Makeover */
-  .user-input {
+    .user-input {
+    max-height: 78vh;
+    overflow-y: auto;
     background: linear-gradient(160deg, rgba(46, 12, 22, 0.92), rgba(24, 8, 14, 0.95));
     backdrop-filter: blur(12px);
     border: 1.5px solid var(--border);
