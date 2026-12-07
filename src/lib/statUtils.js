@@ -159,14 +159,6 @@ export function calculateStats(sources, toggles, numbers, egg) {
   if (selectedPerks) {
     applySource(totals, selectedPerks);
   }
-  if (
-    getLuckyStreakLevel(sources) > 0 &&
-    egg?.type !== "infinity" &&
-    !eggHasLegendary(egg)
-  ) {
-    console.log("apply");
-    totals.luck -= 0.1 + 0.1 * getLuckyStreakLevel(sources);
-  }
 
   const stats = calculateStatsFromTotals(totals, sources);
 
