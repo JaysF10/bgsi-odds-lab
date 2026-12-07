@@ -2309,7 +2309,7 @@
     color: transparent;
     font-weight: 600;
   }
-    @media (max-width: 600px) {
+      @media (max-width: 600px) {
     .menu-row {
       display: flex !important;
       align-items: center !important;
@@ -2324,33 +2324,39 @@
       font-size: 0.78rem !important;
       line-height: 1.2 !important;
       white-space: normal !important;
-      word-break: break-word !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
       flex: 1 1 auto !important;
       min-width: 0 !important;
     }
+    .menu-row input[type="number"],
     .menu-row :global(input[type="number"]) {
-      width: 74px !important;
-      min-width: 74px !important;
-      max-width: 74px !important;
-      padding: 0.35rem 0.45rem !important;
+      width: 72px !important;
+      min-width: 72px !important;
+      max-width: 72px !important;
+      padding: 0.35rem 0.4rem !important;
       text-align: center !important;
       flex: 0 0 auto !important;
       font-size: 0.82rem !important;
     }
+    .menu-row:has(input[type="number"] ~ input[type="number"]) input[type="number"],
     .menu-row:has(input[type="number"] ~ input[type="number"]) :global(input[type="number"]) {
-      width: 56px !important;
-      min-width: 56px !important;
-      max-width: 56px !important;
+      width: 48px !important;
+      min-width: 48px !important;
+      max-width: 48px !important;
+      padding: 0.3rem 0.25rem !important;
     }
     .menu-row select,
-    .menu-row :global(.dropdown),
-    .menu-row :global(button) {
-      width: 138px !important;
-      min-width: 0 !important;
+    .menu-row :global(.dropdown) {
+      width: 146px !important;
+      min-width: 146px !important;
       max-width: 48% !important;
       flex: 0 0 auto !important;
       font-size: 0.78rem !important;
-      white-space: nowrap !important;
+    }
+    .menu-row :global(.dropdown button) {
+      width: 100% !important;
+      max-width: 100% !important;
     }
     .menu-row input[type="checkbox"],
     .menu-row :global(input[type="checkbox"]) {
@@ -2359,6 +2365,8 @@
       min-width: 24px !important;
       max-width: 24px !important;
       flex: 0 0 auto !important;
+    }
   }
+
 }
 </style>
