@@ -249,4 +249,20 @@
   .stat.dimmed {
     opacity: 0.4;
   }
+  @media (max-width: 600px) {
+    .stats {
+      flex-wrap: wrap;
+      gap: 0.45rem 0.25rem;
+      padding: 0.55rem 0.5rem;
+      position: static;
+    }
+    .stat {
+      flex: 0 0 31%;
+      min-width: 0;
+      gap: 0.3rem;
+    }
+    .stat strong {
+      font-size: 0.8rem;
+    }
+  }
 </style>
