@@ -2337,5 +2337,4 @@
       height: 22px !important;
       max-width: none !important;
    }
-  }
 </style>
