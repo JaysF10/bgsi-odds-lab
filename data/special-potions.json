@@ -1,8 +1,8 @@
-[
+[ 
   {
     "id": "infinity-elixir",
     "name": "Infinity Elixir",
-    "RawLuckMultiplier": 2,
+    "rawLuckMultiplier": 2,
     "_secretLuckMultiplier": 2,
     "shinyChanceMultiplier": 2,
     "mythicChanceMultiplier": 2,
@@ -11,17 +11,18 @@
   {
     "id": "secret-elixir",
     "name": "Secret Elixir",
-    "secretLuckMultiplier": 2,
+    "rawSecretLuckMultiplier": 2,
     "mythicChanceMultiplier": 0.2,
     "overwriteMythicChanceMultiplier": true
   },
   {
     "id": "super-secret-elixir",
     "name": "Super Secret Elixir",
-    "secretLuckMultiplier": 2,
+    "rawSecretLuckMultiplier": 2,
     "mythicChanceMultiplier": 0.5,
     "overwriteMythicChanceMultiplier": true
   },
+
   {
     "id": "star-elixir",
     "name": "Star Elixir",
