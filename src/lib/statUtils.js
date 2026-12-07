@@ -322,6 +322,10 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   if (selectedPerks) {
     applySource(totals, selectedPerks);
   }
+  if (getLuckyStreakLevel(effectiveSources) > 0) {
+    totals.luck += 0.2;
+  }
+  
 const stats = calculateStatsFromTotals(totals, effectiveSources, {
     ignoreBurst: true,
   });
