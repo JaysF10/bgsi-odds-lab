@@ -1697,8 +1697,8 @@
             >
           </button>
           {#if collapsedSections["event-upgrades"] ?? true}
+          {#each visibleUpgrades.filter((upgrade) => upgrade.event!== "halloween") as upgrade (upgrade.id)}
             <section class="menu-section">
-              {#each visibleUpgrades as upgrade (upgrade.id)}
                 <div class="menu-row">
                   <span class="menu-label">
                     {#if upgrade.img}
