@@ -316,15 +316,7 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   if (selectedPerks) {
     applySource(totals, selectedPerks);
   }
-
-  if (
-    getLuckyStreakLevel(effectiveSources) > 0 &&
-    egg?.type !== "infinity" &&
-    !eggHasLegendary(egg)
-  ) {
-    totals.luck -= 0.1 + 0.1 * getLuckyStreakLevel(effectiveSources);
-  }
-  const stats = calculateStatsFromTotals(totals, effectiveSources, {
+const stats = calculateStatsFromTotals(totals, effectiveSources, {
     ignoreBurst: true,
   });
 
