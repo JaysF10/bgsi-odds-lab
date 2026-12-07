@@ -142,10 +142,10 @@
     border: 1.5px solid var(--border);
     border-radius: var(--radius-md);
   }
-  .lab-header h1 {
+    .lab-header h1 {
     margin: 0;
     font-size: 1.35rem;
-    background: linear-gradient(90deg, #c084fc, #38bdf8);
+    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -156,21 +156,21 @@
   }
 
   .left-pane { flex: 0 0 auto; }
-.right-pane { 
-  flex: 1 1 0%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0;
-}
+  .right-pane {
+    flex: 1 1 0%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
 
-    .notes-card {
+  .notes-card {
     margin-top: 0.5rem;
     padding: 0.9rem 1.1rem;
-    background: rgba(18, 11, 41, 0.78);
-    border: 1.5px solid rgba(168, 85, 247, 0.35);
+    background: var(--menu-bg);
+    border: 1.5px solid var(--border);
     border-radius: var(--radius-md);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    box-shadow: var(--elevation);
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
@@ -183,10 +183,10 @@
     padding: 0.6rem 0.85rem;
     background: linear-gradient(
       90deg,
-      rgba(168, 85, 247, 0.22),
-      rgba(56, 189, 248, 0.14)
+      rgba(220, 38, 38, 0.25),
+      rgba(251, 191, 36, 0.14)
     );
-    border: 1px solid rgba(192, 132, 252, 0.45);
+    border: 1px solid rgba(248, 113, 113, 0.45);
     border-radius: 10px;
   }
 
@@ -197,16 +197,16 @@
     font-weight: 800;
     letter-spacing: 0.04em;
     color: #ffffff;
-    background: linear-gradient(135deg, #a855f7, #38bdf8);
+    background: linear-gradient(135deg, #dc2626, #f59e0b);
     border-radius: 999px;
-    box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+    box-shadow: 0 0 12px rgba(220, 38, 38, 0.45);
   }
 
   .pro-tip-banner p {
     margin: 0;
     font-size: 0.85rem;
     line-height: 1.4;
-    color: #f3e8ff;
+    color: #fff7f8;
   }
 
   .footer-notes-list {
@@ -219,27 +219,21 @@
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.45rem;
     font-size: 0.8rem;
     color: var(--secondary-text);
   }
 
   .note-star {
     flex: 0 0 auto;
-    min-width: 1.4rem;
     font-weight: 700;
-    color: #c084fc;
+    color: #fbbf24;
   }
 
   .footer-note p {
     margin: 0;
     line-height: 1.35;
   }
-
-  .footer-note p {
-    margin: 0.25rem;
-  }
-
   .info-container {
     background: var(--menu-bg);
     border: 1.5px solid var(--border);
