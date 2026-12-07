@@ -324,10 +324,10 @@ const stats = calculateStatsFromTotals(totals, effectiveSources, {
     stats.luck = stats.luck * 1.25;
   }
 
-  if (sources.some((s) => s.id === "infinity-elixir")) {
-    stats.secretLuck = stats.secretLuck * 2;
-  }
-  return stats;
+      if (sources.some((s) => s.id === "infinity-elixir")) {
+      stats.secretLuck = stats.secretLuck * 2 * (1.2 / 1.25);
+    }
+    return stats;
 }
 
 export function calculateManualStats(manualStats, sources, numbers, egg) {
