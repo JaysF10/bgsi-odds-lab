@@ -2227,10 +2227,12 @@
     border-radius: 18px;
     box-shadow: 0 8px 28px rgba(220, 38, 38, 0.22);
   }
-  .menu-title {
-    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    .menu-title {
+    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
     font-weight: 700;
     letter-spacing: 0.02em;
   }
@@ -2256,7 +2258,11 @@
     display: none;
   }
   .section-separator > span {
-    color: #fff7f8;
+    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
     text-transform: uppercase;
     font-size: 0.76rem;
     font-weight: 800;
