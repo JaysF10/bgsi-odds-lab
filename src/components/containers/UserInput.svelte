@@ -2309,32 +2309,55 @@
     color: transparent;
     font-weight: 600;
   }
-  @media (max-width: 600px) {
+    @media (max-width: 600px) {
     .menu-row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
       gap: 0.45rem !important;
       padding: 0.5rem 0.6rem !important;
     }
     .menu-row > label,
-    .menu-row > span {
+    .menu-row > span,
+    .menu-label,
+    .index-label {
       font-size: 0.78rem !important;
-      white-space: nowrap !important;
+      line-height: 1.2 !important;
+      white-space: normal !important;
+      word-break: break-word !important;
       flex: 1 1 auto !important;
       min-width: 0 !important;
     }
+    .menu-row :global(input[type="number"]) {
+      width: 74px !important;
+      min-width: 74px !important;
+      max-width: 74px !important;
+      padding: 0.35rem 0.45rem !important;
+      text-align: center !important;
+      flex: 0 0 auto !important;
+      font-size: 0.82rem !important;
+    }
+    .menu-row:has(input[type="number"] ~ input[type="number"]) :global(input[type="number"]) {
+      width: 56px !important;
+      min-width: 56px !important;
+      max-width: 56px !important;
+    }
     .menu-row select,
-    .menu-row input[type="number"],
     .menu-row :global(.dropdown),
     .menu-row :global(button) {
-      width: 132px !important;
+      width: 138px !important;
       min-width: 0 !important;
-      max-width: 45% !important;
+      max-width: 48% !important;
       flex: 0 0 auto !important;
       font-size: 0.78rem !important;
       white-space: nowrap !important;
     }
-    .menu-row input[type=checkbox]
-      width: 22px !important;
-      height: 22px !important;
-      max-width: none !important;
-   }
+    .menu-row input[type="checkbox"],
+    .menu-row :global(input[type="checkbox"]) {
+      width: 24px !important;
+      height: 24px !important;
+      min-width: 24px !important;
+      max-width: 24px !important;
+      flex: 0 0 auto !important;
+  }
 </style>
