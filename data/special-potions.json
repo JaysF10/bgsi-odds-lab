@@ -43,12 +43,12 @@
     "id": "ultra-infinity-elixir",
     "name": "Ultra Infinity Elixir",
     "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
-    "infinityLuckMultiplier": 1.5
+    "rawInfinityLuckMultiplier": 1.5
   },
   {
     "id": "super-infinity-elixir",
     "name": "Super Infinity Elixir",
-    "infinityLuckMultiplier": 2
+    "rawInfinityLuckMultiplier": 2
   },
   {
     "id": "super-legendary-elixir",
