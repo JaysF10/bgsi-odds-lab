@@ -60,7 +60,7 @@ let showHatchingSettings = true;
         class="header-settings-btn"
         on:click|stopPropagation={(e) => petTable?.toggleSettings(e.currentTarget)}
       >
-        ❄️ <span class="settings-label">Settings</span>
+        ⚙️ <span class="settings-label">Settings</span>
       </button>
     </div>
     <div class="container">
