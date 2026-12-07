@@ -234,7 +234,6 @@
     flex-direction: column;
     gap: 0.5rem;
     min-width: 0;
-    max-width: 390px;
   }
   .notes-card {
     margin-top: 0.5rem;
