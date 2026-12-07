@@ -2287,6 +2287,22 @@
     border: 1px solid #fbbf24 !important;
     z-index: 999 !important;
   }
+  .menu-row > label,
+  .menu-row > span,
+  .menu-label,
+  .index-label,
+  .menu-row select,
+  .menu-row input[type="number"],
+  .menu-row :global(.dropdown),
+  .menu-row :global(.dropdown button),
+  .menu-row :global(.dropdown span) {
+    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 600;
+  }
   @media (max-width: 600px) {
     .menu-row {
       gap: 0.4rem !important;
