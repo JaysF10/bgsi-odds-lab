@@ -7,7 +7,7 @@
   {
     "id": "ultra-roller",
     "name": "🎲 Ultra Roller",
-    "luck": 0.2
+    "luck": 0.25
   },
   {
     "id": "secret-hunter",
@@ -40,10 +40,10 @@
     "super": true,
     "variants": {
       "base": {
-        "luckMultiplier": 1
+        "luck": 1
       },
       "plus": {
-        "luckMultiplier": 2
+        "luck": 2
       }
     }
   },
