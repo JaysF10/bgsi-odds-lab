@@ -152,7 +152,10 @@
               settingsMenuMargin,
               rect.top - settingsMenuGap - menuHeight,
             ),
-        right: Math.max(settingsMenuMargin, window.innerWidth - rect.right),
+        left: Math.min(
+          Math.max(settingsMenuMargin, rect.left)
+          window.innerWidth - 240 - settingsMenuMargin,
+         ),
       };
     }
 
@@ -473,7 +476,7 @@
     <div
       class="settings-menu"
       bind:this={settingsMenu}
-      style="position: fixed; top: {settingsMenuPosition.top}px; right: {settingsMenuPosition.right}px;"
+      style="position: fixed; top: {settingsMenuPosition.top}px; left: {settingsMenuPosition.left}px;"
     >
       <div class="section">
         <div class="section-title">Chance display</div>
