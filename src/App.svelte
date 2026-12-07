@@ -438,17 +438,15 @@
 .error-card {
   padding: 1.5rem;
  }
-}
   .pet-table-header {
-    background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(251, 191, 36, 0.14));
-    border: 1px solid rgba(248, 113, 113, 0.45);
+    background: var(--menu-bg);
+    border: 1.5px solid var(--border);
     border-radius: 14px;
     padding: 0.55rem 1rem;
     margin-top: 0.15rem;
     text-align: center;
-    box-shadow: 0 0 18px rgba(220, 38, 38, 0.25);
+    box-shadow: var(--elevation);
   }
-
   .pet-table-header h2 {
     display: inline-block;
     margin: 0;
