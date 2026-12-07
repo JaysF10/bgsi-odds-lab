@@ -2374,4 +2374,5 @@
       max-width: 24px !important;
       flex: 0 0 auto !important;
   }
+}
 </style>
