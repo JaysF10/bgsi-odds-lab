@@ -2219,92 +2219,85 @@
     font-weight: 500;
     white-space: nowrap;
   }
-  /* BGSI Odds Lab - Cosmic Controls Makeover */
+    /* BGSI Odds Lab - Festive Christmas Controls Makeover */
   .user-input {
-    background: linear-gradient(160deg, rgba(28, 16, 56, 0.9), rgba(14, 20, 44, 0.94));
+    background: linear-gradient(160deg, rgba(46, 12, 22, 0.92), rgba(24, 8, 14, 0.95));
     backdrop-filter: blur(12px);
     border: 1.5px solid var(--border);
     border-radius: 18px;
-    box-shadow: 0 8px 28px rgba(139, 92, 246, 0.2);
+    box-shadow: 0 8px 28px rgba(220, 38, 38, 0.22);
   }
   .menu-title {
-    background: linear-gradient(90deg, #c084fc, #38bdf8);
+    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     font-weight: 700;
     letter-spacing: 0.02em;
   }
-    .menu-header {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(56, 189, 248, 0.14));
-    border: 1px solid rgba(168, 85, 247, 0.4);
+  .menu-header {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(251, 191, 36, 0.14));
+    border: 1px solid rgba(248, 113, 113, 0.45);
     border-radius: 14px;
     padding: 0.7rem 1rem;
     margin-bottom: 1rem;
-    box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
+    box-shadow: 0 0 18px rgba(220, 38, 38, 0.25);
   }
-
-  .menu-title {
-    background: linear-gradient(90deg, #ffffff, #e9d5ff, #7dd3fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 0.03em;
-  }
-
   .section-separator {
-    background: linear-gradient(90deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.12));
-    border: 1px solid rgba(168, 85, 247, 0.45);
-    border-left: 4px solid #38bdf8;
+    background: linear-gradient(90deg, rgba(220, 38, 38, 0.28), rgba(251, 191, 36, 0.14));
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    border-left: 4px solid #fbbf24;
     border-radius: 10px;
     padding: 0.45rem 0.9rem;
     margin: 1rem 0 0.5rem;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
   }
-
   .section-separator::before,
   .section-separator::after {
     display: none;
   }
-
   .section-separator > span {
-    color: #f3e8ff;
+    color: #fff7f8;
     text-transform: uppercase;
     font-size: 0.76rem;
     font-weight: 800;
     letter-spacing: 0.09em;
   }
-
   .menu-row {
-    background: linear-gradient(145deg, rgba(20, 14, 48, 0.78), rgba(12, 9, 32, 0.88));
-    border: 1px solid rgba(139, 92, 246, 0.28);
-    border-left: 3px solid rgba(168, 85, 247, 0.7);
+    background: linear-gradient(145deg, rgba(42, 12, 20, 0.85), rgba(22, 8, 13, 0.92));
+    border: 1px solid rgba(248, 113, 113, 0.28);
+    border-left: 3px solid rgba(220, 38, 38, 0.75);
     border-radius: 14px;
     padding: 0.55rem 0.75rem;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.25);
     transition: all 0.2s ease;
   }
-
   .menu-row:hover {
-    background: linear-gradient(145deg, rgba(38, 22, 78, 0.88), rgba(20, 14, 52, 0.95));
-    border-color: #38bdf8;
-    border-left-color: #38bdf8;
+    background: linear-gradient(145deg, rgba(64, 16, 28, 0.92), rgba(34, 10, 18, 0.96));
+    border-color: #fbbf24;
+    border-left-color: #fbbf24;
     transform: translateX(3px);
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.25);
     position: relative;
     z-index: 20;
+  }
+  .menu-row :global(.dropdown-menu),
+  .menu-row :global([role="listbox"]),
+  .menu-row :global(.menu) {
+    background: #240c14 !important;
+    border: 1px solid #fbbf24 !important;
+    z-index: 999 !important;
   }
   @media (max-width: 600px) {
     .menu-row {
       gap: 0.4rem !important;
     }
-
-        .menu-row > label,
+    .menu-row > label,
     .menu-row > span {
       font-size: 0.85rem !important;
       white-space: nowrap !important;
       flex: 1 1 auto !important;
       min-width: 0 !important;
     }
-
     .menu-row select,
     .menu-row input[type="number"],
     .menu-row :global(.dropdown),
@@ -2316,5 +2309,6 @@
       font-size: 0.82rem !important;
       white-space: nowrap !important;
     }
-}
+  }
 </style>
+
