@@ -153,7 +153,7 @@
               rect.top - settingsMenuGap - menuHeight,
             ),
         left: Math.min(
-          Math.max(settingsMenuMargin, rect.left)
+          Math.max(settingsMenuMargin, rect.left),
           window.innerWidth - 240 - settingsMenuMargin,
          ),
       };
