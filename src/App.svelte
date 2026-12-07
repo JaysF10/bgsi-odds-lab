@@ -199,6 +199,7 @@
     }
   }
   .lab-header {
+    z-index: 100;
     text-align: center;
     padding: 0.75rem 1rem;
     margin-bottom: 0.5rem;
