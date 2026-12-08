@@ -101,6 +101,9 @@ let showHatchingSettings = true;
               <p>
                 Use <strong>⚙️ Settings</strong> (top left) to filter which pets and rarities show in the pet table, or switch between range, median, and mean hatching times.
               </p>
+<p>
+  <strong>Any [Rarity] Toggles:</strong> Combines the odds of all pets in that rarity tier so you can see your total chance and time to hatch <em>any</em> drop of that tier (shown when an egg has 2+ pets in that tier).
+</p>
             </div>
           <div class="footer-notes-list">
             <div class="footer-note">
