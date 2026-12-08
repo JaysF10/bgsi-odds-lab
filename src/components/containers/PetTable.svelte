@@ -26,6 +26,7 @@
     chanceDisplayMode: "auto",
     timesDisplayMode: "range",
     showHatchingTimes: true,
+    showAnySuperLegendary: true,
     showAnyLegendary: false,
     showAnySecret: false,
     showAnyCelestial: false,
@@ -170,6 +171,7 @@
     basePets.length > 0
       ? insertAggregateRows(basePets, {
           anyLegendary: settings.showAnyLegendary,
+          anySuperLegendary: settings.showAnySuperLegendary,
           anySecret: settings.showAnySecret,
           anyCelestial: settings.showAnyCelestial,
           anyInfinity: settings.showAnyInfinity,
@@ -584,6 +586,16 @@
           />
           <span>Any Legendary</span>
         </label>
+        <label class="row">
+          <Checkbox
+            id="showAnySuperLegendary"
+            checked={settings.showAnySuperLegendary}
+            onChange={() => toggle("showAnySuperLegendary")}
+            size="sm"
+          />
+          <span>Any Super Legendary</span>
+        </label>
+
         <label class="row">
           <Checkbox
             id="showAnySecret"
