@@ -211,7 +211,8 @@ export function isSuperLegendaryEligible(pet) {
 export function insertAggregateRows(
   pets,
   {
-    anyLegendary = false,
+        anyLegendary = false,
+    anySuperLegendary = false,
     anySecret = false,
     anyCelestial = false,
     anyInfinity = false,
@@ -220,7 +221,7 @@ export function insertAggregateRows(
 ) {
   if (
     !Array.isArray(pets) ||
-    (!anyLegendary && !anySecret && !anyCelestial && !anyInfinity)
+    (!anyLegendary && !anySuperLegendary && !anySecret && !anyCelestial && !anyInfinity)
   ) {
     return pets;
   }
@@ -349,6 +350,8 @@ export function insertAggregateRows(
         (!superLegendaryOnly || isSuperLegendaryEligible(p)) &&
         hasPositiveChance(p),
     );
+      
+
 
     if (legends.length > 1) {
       const agg = makeAggregateRow(
@@ -363,7 +366,27 @@ export function insertAggregateRows(
       }
     }
   }
+if (anySuperLegendary) {
+    const superLegends = pets.filter(
+      (p) =>
+        p.rarity === "legendary" &&
+        isSuperLegendaryEligible(p) &&
+        hasPositiveChance(p),
+    );
 
+    if (superLegends.length > 1) {
+      const agg = makeAggregateRow(
+        "__agg_super_legendary",
+        "Any Super Legendary",
+        "legendary",
+        superLegends,
+      );
+
+      if (agg) {
+        aggregates.push(agg);
+      }
+    }
+  }
   const secrets = pets.filter((p) => {
     return (
       (p.rarity === "secret" || p.rarity === "infinity") && hasPositiveChance(p)
