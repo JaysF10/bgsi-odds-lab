@@ -1,8 +1,8 @@
-[ 
+[
   {
     "id": "infinity-elixir",
     "name": "Infinity Elixir",
-    "rawLuckMultiplier": 2,
+    "luckMultiplier": 2,
     "_secretLuckMultiplier": 2,
     "shinyChanceMultiplier": 2,
     "mythicChanceMultiplier": 2,
@@ -11,18 +11,17 @@
   {
     "id": "secret-elixir",
     "name": "Secret Elixir",
-    "rawSecretLuckMultiplier": 2,
+    "secretLuckMultiplier": 2,
     "mythicChanceMultiplier": 0.2,
     "overwriteMythicChanceMultiplier": true
   },
   {
     "id": "super-secret-elixir",
     "name": "Super Secret Elixir",
-    "rawSecretLuckMultiplier": 2,
+    "secretLuckMultiplier": 2,
     "mythicChanceMultiplier": 0.5,
     "overwriteMythicChanceMultiplier": true
   },
-
   {
     "id": "star-elixir",
     "name": "Star Elixir",
@@ -43,12 +42,12 @@
     "id": "ultra-infinity-elixir",
     "name": "Ultra Infinity Elixir",
     "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
-    "rawInfinityLuckMultiplier": 1.5
+    "infinityLuckMultiplier": 1.5
   },
   {
     "id": "super-infinity-elixir",
     "name": "Super Infinity Elixir",
-    "rawInfinityLuckMultiplier": 2
+    "infinityLuckMultiplier": 2
   },
   {
     "id": "super-legendary-elixir",
@@ -80,8 +79,9 @@
     "id": "aurora-infinity-elixir",
     "name": "Aurora Infinity Elixir",
     "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
-    "luck": 1,
-    "shinyChance": 0.25,
-    "mythicChance": 0.25
+    "potionMultiplierTarget": "aurora-elixir-iv",
+    "potionLuckMultiplier": 1.5,
+    "potionShinyChanceMultiplier": 1.5,
+    "potionMythicChanceMultiplier": 1.5
   }
 ]
