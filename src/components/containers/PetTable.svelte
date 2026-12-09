@@ -161,6 +161,7 @@
     }
 
     settingsOpen = !settingsOpen;
+}
   let confirmReset = false;
   let resetTimer;
 
@@ -186,8 +187,6 @@
     } catch (e) {}
 
     window.location.reload();
-  }
-
   }
   $: basePets =
     stats && selectedEggId && selectedWorldId && $manualBountyPets
