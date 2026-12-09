@@ -61,6 +61,7 @@ const schemas = {
     xlChanceMultiplier: { type: "number", default: 0 },
     superLegendaryChanceMultiplier: { type: "number", default: 1 },
     hatchSpeedMultiplier: { type: "number", default: 0 },
+    potionMultiplierTarget: { type: "string", default: "" },
     potionLuckMultiplier: { type: "number", default: 1 },
     potionSecretLuckMultiplier: { type: "number", default: 1 },
     potionInfinityLuckMultiplier: { type: "number", default: 1 },
