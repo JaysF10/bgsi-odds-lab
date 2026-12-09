@@ -340,14 +340,14 @@
     name: toggleValues.dailyPerks
       ? "Sunday — Bubble Day (2x Bubbles)"
       : "Sunday — Bubble Day (+50% Bubbles)",
-    img: "assets/images/icons/daily-perks",
+    img: "assets/images/icons/bubble-shrine",
   },
   {
     id: "daily-monday",
     name: toggleValues.dailyPerks
       ? "Monday — Super Lucky Day (+50% Shiny & Mythic)"
       : "Monday — Super Lucky Day (+25% Shiny & Mythic)",
-    img: "assets/images/icons/daily-perks",
+    img: "assets/images/icons/shiny-mythic",
     shinyChance: toggleValues.dailyPerks ? 50 : 25,
     mythicChance: toggleValues.dailyPerks ? 50 : 25,
   },
@@ -356,7 +356,7 @@
     name: toggleValues.dailyPerks
       ? "Tuesday — Hatch Day (+2 Eggs, +50% Speed)"
       : "Tuesday — Hatch Day (+1 Egg, +25% Speed)",
-    img: "assets/images/icons/daily-perks",
+    img: "assets/images/icons/multi-egg",
     hatchSpeed: toggleValues.dailyPerks ? 50 : 25,
     eggsPerHatch: toggleValues.dailyPerks ? 2 : 1,
   },
@@ -365,7 +365,7 @@
     name: toggleValues.dailyPerks
       ? "Wednesday — Secret Day (+50% Secret Luck)"
       : "Wednesday — Secret Day (+25% Secret Luck)",
-    img: "assets/images/icons/daily-perks",
+    img: "assets/images/icons/secret-luck",
     secretLuck: toggleValues.dailyPerks ? 50 : 25,
   },
   {
@@ -373,14 +373,14 @@
     name: toggleValues.dailyPerks
       ? "Thursday — Potion Day (2x Potion Duration)"
       : "Thursday — Potion Day (+50% Potion Duration)",
-    img: "assets/images/icons/daily-perks",
+    img: "assets/images/potions/lucky-infinity",
   },
   {
     id: "daily-friday",
     name: toggleValues.dailyPerks
       ? "Friday — Upgrades Day (-50% Upgrade Cost)"
       : "Friday — Upgrades Day (-25% Upgrade Cost)",
-    img: "assets/images/icons/daily-perks",
+    img: "assets/images/icons/milestones",
   },
   {
     id: "daily-saturday",
