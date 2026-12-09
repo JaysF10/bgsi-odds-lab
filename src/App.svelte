@@ -76,7 +76,7 @@ let showHatchingSettings = true;
         />
       </div>
 
-      <section class="right-pane
+      <section class="right-pane">
 
         <div class="pet-table-header">
           <h2>Pet Table</h2>
