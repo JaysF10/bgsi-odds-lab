@@ -389,28 +389,28 @@
                 (sb) => sb.id === selectedShrineBuffId,
               )
             : []),
-          ...(visiblePotions || [])
+          ...($dataStore.potions || [])
             .map((potionGroup) =>
               potionGroup.potions.find(
                 (p) => p.id === selectedOptions[potionGroup.id],
               ),
             )
             .filter(Boolean),
-          ...(visibleRunes || [])
+          ...($dataStore.runes || [])
             .map((runeGroup) =>
               runeGroup.runes.find(
                 (p) => p.id === selectedOptions[runeGroup.id],
               ),
             )
             .filter(Boolean),
-          ...(visibleMasteries || [])
+          ...($dataStore.masteries || [])
             .map((masteryType) =>
               masteryType.levels.find(
                 (t) => t.id === selectedOptions[masteryType.id],
               ),
             )
             .filter(Boolean),
-          ...(visibleMilestones || [])
+          ...($dataStore.milestones || [])
             .map((milestoneType) =>
               milestoneType.tiers.find(
                 (t) => t.id === selectedOptions[milestoneType.id],
