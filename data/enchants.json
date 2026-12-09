@@ -7,7 +7,7 @@
   {
     "id": "ultra-roller",
     "name": "🎲 Ultra Roller",
-    "luck": 0.25
+    "luck": 0.2
   },
   {
     "id": "secret-hunter",
@@ -16,7 +16,7 @@
   },
   {
     "id": "shiny-seeker",
-    "name": "🌟 Shiny Seeker",
+    "name": "🌟 Shiny seeker",
     "shinyChance": 0.01
   },
   {
@@ -40,10 +40,10 @@
     "super": true,
     "variants": {
       "base": {
-        "luck": 1
+        "luckMultiplier": 1
       },
       "plus": {
-        "luck": 2
+        "luckMultiplier": 2
       }
     }
   },
