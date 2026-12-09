@@ -1,1016 +1,790 @@
-import { get } from "svelte/store";
-import { dataStore, isDataLoaded } from "./dataStore.js";
-import {
-  D,
-  add,
-  sub,
-  mul,
-  div,
-  pow,
-  gt,
-  gte,
-  min,
-  max,
-  toNumber,
-} from "./mathDecimal.js";
+import { writable } from "svelte/store";
+import dailyPerksCompiled from "../../data/daily-perks.json";
+import eggsCompiled from "../../data/eggs.json";
+import enchantsCompiled from "../../data/enchants.json";
+import environmentBuffsCompiled from "../../data/environment-buffs.json";
+import eventsCompiled from "../../data/events.json";
+import fragmentsCompiled from "../../data/fragments.json";
+import gamepassesCompiled from "../../data/gamepasses.json";
+import indexCompiled from "../../data/index.json";
+import masteriesCompiled from "../../data/masteries.json";
+import milestonesCompiled from "../../data/milestones.json";
+import potionsCompiled from "../../data/potions.json";
+import riftsCompiled from "../../data/rifts.json";
+import secretBountyCompiled from "../../data/secret-bounty.json";
+import shrineBuffsCompiled from "../../data/shrine-buffs.json";
+import specialPotionsCompiled from "../../data/special-potions.json";
+import upgradesCompiled from "../../data/upgrades.json";
+import worldsCompiled from "../../data/worlds.json";
+import dataHashCompiled from "../data/hash.json";
+import runesCompiled from "../../data/runes.json";
+import eventBoardCompiled from "../../data/event-board.json";
 
-const DEFAULT_XL_CHANCE_BY_RARITY = Object.freeze({
-  infinity: 0.4 / 100,
-  secret: 0.4 / 100,
-  legendary: 0.05 / 100,
-  epic: 0.004 / 100,
-  rare: 0.0013333333333333333 / 100,
-  unique: 0.00028571428571428574 / 100,
-  common: 0.0002 / 100,
+const schemas = {
+  stats: {
+    luck: { type: "number", default: 0 },
+    trueLuck: { type: "number", default: 0 },
+    celestialLuck: { type: "number", default: 0 },
+    secretLuck: { type: "number", default: 0 },
+    infinityLuck: { type: "number", default: 0 },
+    voidLuck: { type: "number", default: 0 },
+    shinyChance: { type: "number", default: 0 },
+    mythicChance: { type: "number", default: 0 },
+    xlChance: { type: "number", default: 0 },
+    superLegendaryChance: { type: "number", default: 0 },
+    hatchSpeed: { type: "number", default: 0 },
+    rawLuckMultiplier: { type: "number", default: 1 },
+    rawSecretLuckMultiplier: { type: "number", default: 1 },
+    rawCelestialLuckMultiplier: { type: "number", default: 1 },
+    rawInfinityLuckMultiplier: { type: "number", default: 1 },
+    rawVoidLuckMultiplier: { type: "number", default: 1 },
+    rawShinyChanceMultiplier: { type: "number", default: 1 },
+    rawMythicChanceMultiplier: { type: "number", default: 1 },
+    rawXLChanceMultiplier: { type: "number", default: 1 },
+    rawHatchSpeedMultiplier: { type: "number", default: 1 },
+    baseLuck: { type: "number", default: 0 },
+    baseSecretLuck: { type: "number", default: 0 },
+    baseCelestialLuck: { type: "number", default: 0 },
+    baseInfinityLuck: { type: "number", default: 0 },
+    baseVoidLuck: { type: "number", default: 0 },
+    baseShinyChance: { type: "number", default: 0 },
+    baseMythicChance: { type: "number", default: 0 },
+    baseXLChance: { type: "number", default: 0 },
+    baseHatchSpeed: { type: "number", default: 0 },
+    luckMultiplier: { type: "number", default: 0 },
+    secretLuckMultiplier: { type: "number", default: 1 },
+    celestialLuckMultiplier: { type: "number", default: 1 },
+    infinityLuckMultiplier: { type: "number", default: 1 },
+    voidLuckMultiplier: { type: "number", default: 1 },
+    shinyChanceMultiplier: { type: "number", default: 1 },
+    mythicChanceMultiplier: { type: "number", default: 1 },
+    xlChanceMultiplier: { type: "number", default: 0 },
+    superLegendaryChanceMultiplier: { type: "number", default: 1 },
+    hatchSpeedMultiplier: { type: "number", default: 0 },
+    potionMultiplierTarget: { type: "string", default: "" },
+    potionLuckMultiplier: { type: "number", default: 1 },
+    potionSecretLuckMultiplier: { type: "number", default: 1 },
+    potionInfinityLuckMultiplier: { type: "number", default: 1 },
+    potionVoidLuckMultiplier: { type: "number", default: 1 },
+    potionShinyChanceMultiplier: { type: "number", default: 1 },
+    potionMythicChanceMultiplier: { type: "number", default: 1 },
+    potionXlChanceMultiplier: { type: "number", default: 1 },
+    potionHatchSpeedMultiplier: { type: "number", default: 1 },
+    overwriteMythicChanceMultiplier: { type: "boolean", default: false },
+    every: { type: "number", default: 0 },
+    multiplier: { type: "number", default: 0 },
+    excludeTrueLuck: { type: "boolean", default: false },
+  },
+  id: {
+    id: { type: "string", required: true },
+    name: { type: "string", default: (item) => item.id },
+  },
+  img: {
+    extends: "id",
+    imageDir: {
+      type: "string",
+      default: (item, parent) => item.imageDir || parent?.imageDir || "unknown",
+    },
+    img: {
+      type: "string",
+      default: (item) => `assets/images/${item.imageDir}/${item.id}`,
+    },
+  },
+  hatchable: {
+    rarity: { type: "string", required: true },
+    baseChance: { type: "number", default: -1 },
+    staticMythic: { type: "boolean", default: false },
+    hasMythic: { type: "boolean", default: true },
+    ignoreLuck: { type: "boolean", default: false },
+    ignoreTrueLuck: { type: "boolean", default: false },
+    ignoreSecret: { type: "boolean", default: false },
+    hideTrueLuck: { type: "boolean", default: false },
+    celestial: { type: "boolean", default: false },
+    void: { type: "boolean", default: false },
+  },
+  dailyPerk: {
+    imageDir: { type: "string", default: "perk" },
+    normal: { type: "object", default: {}, schema: "stats" },
+    premium: { type: "object", default: {}, schema: "stats" },
+    pets: { type: "array", default: [], schema: "pet" },
+  },
+  dailyPerksData: {
+    0: { type: "object", default: {}, schema: "dailyPerk" },
+    1: { type: "object", default: {}, schema: "dailyPerk" },
+    2: { type: "object", default: {}, schema: "dailyPerk" },
+    3: { type: "object", default: {}, schema: "dailyPerk" },
+    4: { type: "object", default: {}, schema: "dailyPerk" },
+    5: { type: "object", default: {}, schema: "dailyPerk" },
+    6: { type: "object", default: {}, schema: "dailyPerk" },
+  },
+  egg: {
+    extends: ["id", "img"],
+    imageDir: { type: "string", default: "eggs" },
+    luckCaps: {
+      type: "object",
+      schema: "eggLuckCaps",
+      condition: (item) => item.luckCaps,
+    },
+    type: { type: "string", default: "special" },
+    world: {
+      type: "string",
+      default: "the-overworld",
+      condition: (item) => item.type === "world",
+    },
+    includeInInfinity: {
+      type: "array",
+      default: [],
+      itemType: "string",
+      condition: (item) => item.type !== "infinity",
+    },
+    event: { type: "string", default: "none" },
+    riftable: { type: "boolean", default: false },
+    trueLuck: { type: "boolean", default: false },
+    hatchLuck: { type: "boolean", default: false },
+    pets: {
+      type: "array",
+      default: [],
+      condition: (item) => item.type !== "infinity",
+      schema: "pet",
+    },
+    rarities: {
+      type: "array",
+      default: [],
+      condition: (item) => item.type === "infinity",
+      schema: "rarity",
+    },
+    raritiesByWorld: {
+      type: "object",
+      default: {},
+      condition: (item) => item.type === "infinity",
+      schema: "rarity",
+      map: true,
+    },
+  },
+  eggLuckCaps: {
+    luck: { type: "number" },
+    secretLuck: { type: "number" },
+  },
+  environmentBuff: {
+    extends: ["stats", "id", "img"],
+    imageDir: { type: "string", default: "icons" },
+  },
+  event: {
+    extends: ["stats", "id", "img"],
+    imageDir: { type: "string", default: "icons" },
+  },
+  fragment: {
+    extends: ["stats", "id", "img"],
+    imageDir: { type: "string", default: "fragments" },
+  },
+  upgrade: {
+    extends: ["id", "img"],
+    imageDir: { type: "string", default: "icons" },
+    event: { type: "string", default: "none" },
+    levels: { type: "object", default: {} },
+  },
+  gamepass: {
+    extends: ["stats", "id", "img"],
+    imageDir: { type: "string", default: "icons" },
+  },
+  indexData: {
+    normal: { type: "object", schema: "stats" },
+    shiny: { type: "object", schema: "stats" },
+  },
+  mastery: {
+    extends: ["id", "img"],
+    imageDir: { type: "string", default: "icons" },
+    event: { type: "string", default: "none" },
+    levels: { type: "array", default: [], schema: "masteryLevel" },
+  },
+  masteryLevel: {
+    extends: ["stats", "id"],
+    img: {
+      type: "string",
+      default: null,
+    },
+    masteryId: {
+      type: "string",
+      default: (item, parent) => parent?.id || null,
+    },
+    masteryName: {
+      type: "string",
+      default: (item, parent) => parent?.name || parent?.id || null,
+    },
+    levelNumber: {
+      type: "number",
+      default: (item) => {
+        if (item.id === "none") {
+          return 0;
+        }
+
+        if (item.id === "max") {
+          return 999;
+        }
+
+        const n = item.id.match(/level-(\d+)/);
+
+        return n ? Number(n[1]) : 0;
+      },
+    },
+  },
+  milestone: {
+    extends: ["id", "img"],
+    imageDir: { type: "string", default: "icons" },
+    event: { type: "string", default: "none" },
+    tiers: { type: "array", default: [], schema: "milestoneTier" },
+  },
+  milestoneTier: {
+    extends: ["stats", "id"],
+    img: {
+      type: "string",
+      default: (item) =>
+        `assets/images/milestones/${item.id.replace(/-.*/, "")}`,
+      condition: (item) => item.id !== "none",
+    },
+  },
+  pet: {
+    extends: ["id", "img", "hatchable"],
+    imageDir: {
+      type: "string",
+      default: (item, parent) => `pets/${parent.id || parent.imageDir}`,
+    },
+  },
+  enchant: {
+    extends: ["id", "stats"],
+    super: { type: "boolean", default: false },
+    variants: { type: "object", default: {}, schema: "enchantVariant" },
+  },
+  enchantVariant: {
+    base: { type: "object", default: {}, schema: "stats" },
+    plus: { type: "object", default: {}, schema: "stats" },
+  },
+  potion: {
+    extends: ["stats", "id", "img"],
+    event: {
+      type: "string",
+      default: (item, parent) => parent?.event || "none",
+    },
+    eggs: {
+      type: "array",
+      default: [],
+      itemType: "string",
+    },
+    imageDir: { type: "string", default: "potions" },
+    img: {
+      type: "string",
+      default: (item) => `assets/images/${item.imageDir}/${item.id}`,
+      condition: (item) => item.id !== "none",
+    },
+  },
+  potionGroup: {
+    extends: ["id", "img"],
+    event: { type: "string", default: "none" },
+    potions: { type: "array", default: [], schema: "potion" },
+  },
+  rune: {
+    extends: ["stats", "id", "img"],
+    imageDir: { type: "string", default: "runes" },
+    img: {
+      type: "string",
+      default: (item) => `assets/images/${item.imageDir}/${item.id}`,
+      condition: (item) => item.id !== "none",
+    },
+  },
+  runeGroup: {
+    extends: ["id", "img"],
+    event: { type: "string", default: "none" },
+    runes: { type: "array", default: [], schema: "rune" },
+  },
+  rarity: {
+    extends: ["id", "hatchable"],
+    rarity: { type: "string", default: (item) => item.id },
+  },
+  secretBountyData: {
+    imageDir: { type: "string", default: "bounty" },
+    pets: {
+      type: "object",
+      default: {},
+      schema: "pet",
+      map: true,
+    },
+    eggs: {
+      type: "object",
+      default: {},
+      schema: "secretBountyEntry",
+      map: true,
+    },
+  },
+  secretBountyEntry: {
+    pet: { type: "string", required: true },
+    egg: { type: "string", required: true },
+    date: { type: "string", default: (item, parent, key) => String(key) },
+  },
+  shrineBuff: {
+    extends: ["stats", "id", "img"],
+    event: { type: "string", default: "none" },
+    img: {
+      type: "string",
+      default: (item) => `assets/images/icons/lucky-egg`,
+      condition: (item) => item.id !== "none",
+    },
+  },
+  world: {
+    extends: ["id", "img"],
+    imageDir: { type: "string", default: "worlds" },
+    event: { type: "string", default: "none" },
+    infinityEgg: { type: "boolean", default: true },
+  },
+};
+
+export const dataStore = writable({
+  dailyPerks: null,
+  eggs: null,
+  enchants: null,
+  environmentBuffs: null,
+  events: null,
+  eventBoard: null,
+  fragments: null,
+  upgrades: null,
+  gamepasses: null,
+  index: null,
+  masteries: null,
+  milestones: null,
+  potions: null,
+  runes: null,
+  rifts: null,
+  secretBounty: null,
+  shrineBuffs: null,
+  specialPotions: null,
+  worlds: null,
+  dataHash: null,
 });
 
-export function calculateStats(sources, toggles, numbers, egg) {
-  if (!get(isDataLoaded)) {
-    return null;
-  }
+let consecutiveFailures = 0;
+let currentHash = dataHashCompiled.hash;
+let currentLastUpdated = dataHashCompiled.lastUpdated;
+let hashPollIntervalId = null;
 
-  const data = get(dataStore);
-  const dailyPerksData = data.dailyPerks;
-  const indexData = data.index;
+export const isDataLoaded = writable(false);
+export const dataError = writable(null);
 
-  const totals = {
-    luck: 1,
-    trueLuck: 0,
-    secretLuck: 1,
-    celestialLuck: 1,
-    infinityLuck: 1,
-    voidLuck: 1,
-    shinyChance: 0,
-    mythicChance: 0,
-    xlChance: 0,
-    superLegendaryChance: 0,
-    hatchSpeed: 1,
-    rawLuckMultiplier: 1,
-    rawSecretLuckMultiplier: 1,
-    rawCelestialLuckMultiplier: 1,
-    rawInfinityLuckMultiplier: 1,
-    rawVoidLuckMultiplier: 1,
-    rawShinyChanceMultiplier: 1,
-    rawMythicChanceMultiplier: 1,
-    rawXLChanceMultiplier: 1,
-    rawHatchSpeedMultiplier: 1,
-    luckMultiplier: 0,
-    secretLuckMultiplier: 1,
-    celestialLuckMultiplier: 1,
-    infinityLuckMultiplier: 1,
-    voidLuckMultiplier: 1,
-    shinyChanceMultiplier: 1,
-    mythicChanceMultiplier: 1,
-    xlChanceMultiplier: 0,
-    superLegendaryChanceMultiplier: 1,
-    hatchSpeedMultiplier: 0,
-    baseLuck: 0,
-    baseSecretLuck: 0,
-    baseCelestialLuck: 0,
-    baseInfinityLuck: 0,
-    baseVoidLuck: 0,
-    baseShinyChance: 0.025,
-    baseMythicChance: 0.01,
-    baseSuperLegendaryChance: 1 / 1000,
-    baseHatchSpeed: 0,
-    _applyAdjustedShiny: hasGoldenEggMastery(sources),
+function buildDataFromSources(sources) {
+  return {
+    dailyPerks: processData(sources.dailyPerks, "dailyPerksData"),
+    eggs: processData(sources.eggs, "egg"),
+    enchants: processData(sources.enchants, "enchant"),
+    environmentBuffs: processData(sources.environmentBuffs, "environmentBuff"),
+    events: processData(sources.events, "event"),
+    eventBoard: processData(sources.eventBoard, ["stats", "id"]),
+    fragments: processData(sources.fragments, "fragment"),
+    upgrades: processData(sources.upgrades, "upgrade"),
+    gamepasses: processData(sources.gamepasses, "gamepass"),
+    index: processData(sources.index, "indexData"),
+    masteries: processData(sources.masteries, "mastery"),
+    milestones: processData(sources.milestones, "milestone"),
+    potions: processData(sources.potions, "potionGroup"),
+    runes: processData(sources.runes, "runeGroup"),
+    rifts: processData(sources.rifts, ["stats", "id"]),
+    secretBounty: processData(sources.secretBounty, "secretBountyData"),
+    shrineBuffs: processData(sources.shrineBuffs, "shrineBuff"),
+    specialPotions: processData(sources.specialPotions, "potion"),
+    worlds: processData(sources.worlds, "world"),
+    dataHash: sources.dataHash,
   };
-
-  let fragmentFlag =
-    sources.some((s) => s.id === "green-fragment") &&
-    sources.some((s) => s.id === "blue-fragment") &&
-    sources.some((s) => s.id === "purple-fragment") &&
-    sources.some((s) => s.id === "rainbow-fragment");
-
-  if (
-    sources.some(
-      (s) =>
-        s.id === "secret-elixir" &&
-        sources.some((s) => s.id === "super-secret-elixir"),
-    )
-  ) {
-    sources = sources.filter((s) => s.id !== "secret-elixir");
-  }
-
-  const eventBonusMultipliers = collectEventBonusMultipliers(sources);
-
-  for (const source of sources) {
-    const adjusted = applyEventBonusMultipliersToSource(
-      source,
-      eventBonusMultipliers,
-    );
-    applySource(totals, adjusted);
-
-    if (source.id.includes("fragment") && source._value !== 250) {
-      fragmentFlag = false;
-    }
-  }
-
-  applySource(totals, calculateBubbleBlessing(numbers.shrineBlessing));
-  applySource(totals, calculateDreamerBlessing(numbers.dreamerBlessing));
-  applySource(totals, calculateSeasonPerks(numbers.seasonStars));
-
-  if (toggles.worldNormal) {
-    if (indexData?.normal) {
-      applySource(totals, indexData.normal);
-    }
-  }
-
-  if (toggles.worldShiny) {
-    if (indexData?.shiny) {
-      applySource(totals, indexData.shiny);
-    }
-  }
-
-  if (numbers.luckierTogether > 0) {
-    applySource(totals, {
-      ...{ baseLuck: 0.1 },
-      _value: Number(numbers.luckierTogether),
-    });
-  }
-
-  if (numbers.hatchLuckMultiplier > 0) {
-    applySource(totals, {
-      ...{ luck: numbers.hatchLuckMultiplier / 100 },
-    });
-  }
-
-  if (numbers.riftMultiplier > 0) {
-    applySource(totals, {
-      ...{
-        baseLuck: numbers.riftMultiplier === 1 ? 0 : numbers.riftMultiplier,
-      },
-    });
-  }
-
-  if (numbers.trueLuckMultiplier > 0) {
-    applySource(totals, { ...{ trueLuck: numbers.trueLuckMultiplier } });
-  }
-
-  const today = dailyPerksData
-    ? dailyPerksData[new Date().getUTCDay()]
-    : undefined;
-  const selectedPerks = today
-    ? toggles.dailyPerks
-      ? today.premium
-      : today.normal
-    : undefined;
-
-  if (selectedPerks) {
-    applySource(totals, selectedPerks);
-  }
-  if (
-    getLuckyStreakLevel(sources) > 0 &&
-    egg?.type !== "infinity" &&
-    !eggHasLegendary(egg)
-  ) {
-    console.log("apply");
-    totals.luck -= 0.1 + 0.1 * getLuckyStreakLevel(sources);
-  }
-
-  const stats = calculateStatsFromTotals(totals, sources);
-
-  if (fragmentFlag) {
-    stats.luck = stats.luck * 1.25;
-  }
-
-  return applyEggLuckCaps(stats, egg);
 }
 
-export function calculateDebugStats(sources, toggles, numbers, egg) {
-  if (!get(isDataLoaded)) {
+const compiledSources = {
+  dailyPerks: dailyPerksCompiled,
+  eggs: eggsCompiled,
+  enchants: enchantsCompiled,
+  environmentBuffs: environmentBuffsCompiled,
+  events: eventsCompiled,
+  eventBoard: eventBoardCompiled,
+  fragments: fragmentsCompiled,
+  gamepasses: gamepassesCompiled,
+  index: indexCompiled,
+  masteries: masteriesCompiled,
+  milestones: milestonesCompiled,
+  potions: potionsCompiled,
+  runes: runesCompiled,
+  rifts: riftsCompiled,
+  secretBounty: secretBountyCompiled,
+  shrineBuffs: shrineBuffsCompiled,
+  specialPotions: specialPotionsCompiled,
+  upgrades: upgradesCompiled,
+  worlds: worldsCompiled,
+  dataHash: dataHashCompiled,
+};
+
+export async function loadData(forceFetch = false) {
+  try {
+    dataError.set(null);
+
+    if (!forceFetch && !(await shouldUpdate())) {
+      const data = buildDataFromSources(compiledSources);
+
+      dataStore.set(data);
+      isDataLoaded.set(true);
+      consecutiveFailures = 0;
+      currentHash = data.dataHash?.hash;
+      currentLastUpdated = data.dataHash?.lastUpdated;
+
+      return data;
+    }
+
+    const [
+      dailyPerksData,
+      eggsData,
+      enchantsData,
+      environmentBuffsData,
+      eventsData,
+      eventBoardData,
+      fragmentsData,
+      gamepassesData,
+      indexData,
+      masteriesData,
+      milestonesData,
+      potionsData,
+      runesData,
+      riftsData,
+      secretBountyData,
+      shrineBuffsData,
+      specialPotionsData,
+      upgradesData,
+      worldsData,
+      dataHashJson,
+    ] = await Promise.all([
+      fetchJson("/assets/data/daily-perks.json"),
+      fetchJson("/assets/data/eggs.json"),
+      fetchJson("/assets/data/enchants.json"),
+      fetchJson("/assets/data/environment-buffs.json"),
+      fetchJson("/assets/data/events.json"),
+      fetchJson("/assets/data/event-board.json"),
+      fetchJson("/assets/data/fragments.json"),
+      fetchJson("/assets/data/gamepasses.json"),
+      fetchJson("/assets/data/index.json"),
+      fetchJson("/assets/data/masteries.json"),
+      fetchJson("/assets/data/milestones.json"),
+      fetchJson("/assets/data/potions.json"),
+      fetchJson("/assets/data/runes.json"),
+      fetchJson("/assets/data/rifts.json"),
+      fetchJson("/assets/data/secret-bounty.json"),
+      fetchJson("/assets/data/shrine-buffs.json"),
+      fetchJson("/assets/data/special-potions.json"),
+      fetchJson("/assets/data/upgrades.json"),
+      fetchJson("/assets/data/worlds.json"),
+      fetchJson("/assets/data/hash.json"),
+    ]);
+
+    const data = buildDataFromSources({
+      dailyPerks: dailyPerksData,
+      eggs: eggsData,
+      enchants: enchantsData,
+      environmentBuffs: environmentBuffsData,
+      events: eventsData,
+      eventBoard: eventBoardData,
+      fragments: fragmentsData,
+      gamepasses: gamepassesData,
+      index: indexData,
+      masteries: masteriesData,
+      milestones: milestonesData,
+      potions: potionsData,
+      runes: runesData,
+      rifts: riftsData,
+      secretBounty: secretBountyData,
+      shrineBuffs: shrineBuffsData,
+      specialPotions: specialPotionsData,
+      upgrades: upgradesData,
+      worlds: worldsData,
+      dataHash: dataHashJson,
+    });
+
+    dataStore.set(data);
+    isDataLoaded.set(true);
+    consecutiveFailures = 0;
+    currentHash = data.dataHash?.hash;
+    currentLastUpdated = data.dataHash?.lastUpdated;
+
+    return data;
+  } catch (error) {
+    isDataLoaded.set(false);
+    dataError.set(
+      "Failed to load data. Please check your internet connection and try again.",
+    );
+
+    if (++consecutiveFailures >= 5) {
+      window.location.reload();
+    }
+
     return null;
-  }
+  } finally {
+    if (hashPollIntervalId !== null) {
+      return;
+    }
 
-  const data = get(dataStore);
-  const dailyPerksData = data.dailyPerks;
-  const indexData = data.index;
-
-  const isWorldOrInfinity = egg?.type === "world" || egg?.type === "infinity";
-
-  const effectiveSources = isWorldOrInfinity
-    ? sources
-    : sources.filter((source) => {
-        if (source?.id === "ultra-infinity-elixir") {
-          return true;
+    hashPollIntervalId = setInterval(async () => {
+      try {
+        if (!document.hidden && (await shouldUpdate())) {
+          await loadData(true);
         }
+      } catch {}
+    }, 45000);
+  }
+}
 
-        if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
+export function processData(
+  data,
+  schemaName,
+  parentItem = null,
+  itemKey = null,
+) {
+  const typeMatches = (expected, val) =>
+    expected === "array"
+      ? Array.isArray(val)
+      : expected === "object"
+        ? val !== null && typeof val === "object" && !Array.isArray(val)
+        : typeof val === expected;
+
+  const resolveSchema = (name) => {
+    const merged = {};
+    const visited = new Set();
+    const stack = new Set();
+
+    const visit = (cur) => {
+      if (!schemas[cur] || stack.has(cur) || visited.has(cur)) {
+        return;
+      }
+
+      stack.add(cur);
+
+      const parents = schemas[cur].extends;
+      if (Array.isArray(parents)) {
+        for (const p of parents) {
+          if (typeof p === "string") {
+            visit(p);
+          }
+        }
+      } else if (typeof parents === "string") {
+        visit(parents);
+      }
+
+      for (const [k, v] of Object.entries(schemas[cur])) {
+        if (k !== "extends") {
+          merged[k] = v;
+        }
+      }
+
+      visited.add(cur);
+      stack.delete(cur);
+    };
+
+    visit(name);
+
+    return merged;
+  };
+
+  const resolveSchemaLike = (s) => {
+    if (typeof s === "string") {
+      return resolveSchema(s);
+    }
+
+    if (Array.isArray(s)) {
+      const merged = {};
+      for (const part of s) {
+        if (typeof part === "string") {
+          Object.assign(merged, resolveSchema(part));
+        }
+      }
+
+      return merged;
+    }
+
+    return {};
+  };
+
+  const schema = resolveSchemaLike(schemaName);
+
+  const isValid = (item) => {
+    for (const [field, cfg] of Object.entries(schema)) {
+      if (cfg.required) {
+        const val = item[field];
+
+        if (val === undefined || !typeMatches(cfg.type, val)) {
           return false;
         }
-
-        return !source?.event || source.event === "none";
-      });
-
-  const effectiveNumbers = isWorldOrInfinity
-    ? numbers
-    : { ...numbers, riftMultiplier: 0 };
-
-  const totals = {
-    luck: 1,
-    trueLuck: 0,
-    secretLuck: 1,
-    celestialLuck: 1,
-    infinityLuck: 1,
-    voidLuck: 1,
-    shinyChance: 0,
-    mythicChance: 0,
-    xlChance: 0,
-    superLegendaryChance: 0,
-    hatchSpeed: 1,
-    rawLuckMultiplier: 1,
-    rawSecretLuckMultiplier: 1,
-    rawCelestialLuckMultiplier: 1,
-    rawInfinityLuckMultiplier: 1,
-    rawVoidLuckMultiplier: 1,
-    rawShinyChanceMultiplier: 1,
-    rawMythicChanceMultiplier: 1,
-    rawXLChanceMultiplier: 1,
-    rawHatchSpeedMultiplier: 1,
-    luckMultiplier: 0,
-    secretLuckMultiplier: 1,
-    celestialLuckMultiplier: 1,
-    infinityLuckMultiplier: 1,
-    voidLuckMultiplier: 1,
-    shinyChanceMultiplier: 1,
-    mythicChanceMultiplier: 1,
-    xlChanceMultiplier: 0,
-    superLegendaryChanceMultiplier: 1,
-    hatchSpeedMultiplier: 0,
-    baseLuck: 0,
-    baseSecretLuck: 0,
-    baseCelestialLuck: 0,
-    baseInfinityLuck: 0,
-    baseVoidLuck: 0,
-    baseShinyChance: 0.025,
-    baseMythicChance: 0.01,
-    baseSuperLegendaryChance: 1 / 1000,
-    baseHatchSpeed: 0,
-    _applyAdjustedShiny: false,
-  };
-
-  let fragmentFlag =
-    effectiveSources.some((s) => s.id === "green-fragment") &&
-    effectiveSources.some((s) => s.id === "blue-fragment") &&
-    effectiveSources.some((s) => s.id === "purple-fragment") &&
-    effectiveSources.some((s) => s.id === "rainbow-fragment");
-
-  const eventBonusMultipliers = collectEventBonusMultipliers(effectiveSources);
-
-  for (const source of effectiveSources) {
-    const adjusted = applyEventBonusMultipliersToSource(
-      source,
-      eventBonusMultipliers,
-    );
-    applySource(totals, adjusted);
-
-    if (source.id.includes("fragment") && source._value !== 250) {
-      fragmentFlag = false;
-    }
-  }
-
-  applySource(totals, calculateBubbleBlessing(effectiveNumbers.shrineBlessing));
-  applySource(
-    totals,
-    calculateDreamerBlessing(effectiveNumbers.dreamerBlessing),
-  );
-  applySource(totals, calculateSeasonPerks(effectiveNumbers.seasonStars));
-
-  if (toggles.worldNormal) {
-    if (indexData?.normal) {
-      applySource(totals, indexData.normal);
-    }
-  }
-
-  if (toggles.worldShiny) {
-    if (indexData?.shiny) {
-      applySource(totals, indexData.shiny);
-    }
-  }
-
-  if (effectiveNumbers.luckierTogether > 0) {
-    applySource(totals, {
-      ...{ baseLuck: 0.1 },
-      _value: Number(effectiveNumbers.luckierTogether),
-    });
-  }
-
-  if (effectiveNumbers.riftMultiplier > 0) {
-    applySource(totals, {
-      ...{
-        baseLuck:
-          effectiveNumbers.riftMultiplier === 1
-            ? 0
-            : effectiveNumbers.riftMultiplier,
-      },
-    });
-  }
-
-  if (effectiveNumbers.trueLuckMultiplier > 0) {
-    applySource(totals, {
-      ...{ trueLuck: effectiveNumbers.trueLuckMultiplier },
-    });
-  }
-
-  const today = dailyPerksData
-    ? dailyPerksData[new Date().getUTCDay()]
-    : undefined;
-  const selectedPerks = today
-    ? toggles.dailyPerks
-      ? today.premium
-      : today.normal
-    : undefined;
-
-  if (selectedPerks) {
-    applySource(totals, selectedPerks);
-  }
-
-  if (
-    getLuckyStreakLevel(effectiveSources) > 0 &&
-    egg?.type !== "infinity" &&
-    !eggHasLegendary(egg)
-  ) {
-    totals.luck -= 0.1 + 0.1 * getLuckyStreakLevel(effectiveSources);
-  }
-
-  const stats = calculateStatsFromTotals(totals, effectiveSources, {
-    ignoreBurst: true,
-  });
-
-  if (fragmentFlag) {
-    stats.luck = stats.luck * 1.25;
-  }
-
-  if (sources.some((s) => s.id === "infinity-elixir")) {
-    stats.secretLuck = stats.secretLuck * 2;
-  }
-
-  return stats;
-}
-
-export function calculateManualStats(manualStats, sources, numbers, egg) {
-  const totals = {
-    luck: 0,
-    trueLuck: 0,
-    secretLuck: 0,
-    celestialLuck: 0,
-    infinityLuck: 0,
-    voidLuck: 0,
-    shinyChance: 0,
-    mythicChance: 0,
-    xlChance: toNumber(
-      D(DEFAULT_XL_CHANCE_BY_RARITY.secret)
-        .times(manualStats.xlChance)
-        .minus(1),
-    ),
-    superLegendaryChance: 0,
-    hatchSpeed: 0,
-    secretLuckMultiplier: 1,
-    celestialLuckMultiplier: 1,
-    infinityLuckMultiplier: 1,
-    voidLuckMultiplier: 1,
-    shinyChanceMultiplier: 1,
-    mythicChanceMultiplier: 1,
-    xlChanceMultiplier: 0,
-    superLegendaryChanceMultiplier: 1,
-    baseLuck: 1 + manualStats.luck / 100,
-    baseSecretLuck: manualStats.secretLuck,
-    baseCelestialLuck: manualStats.celestialLuck,
-    baseInfinityLuck: manualStats.infinityLuck || 1,
-    baseVoidLuck: manualStats.voidLuck || 1,
-    baseShinyChance: 1 / manualStats.shinyChance,
-    baseMythicChance: 1 / manualStats.mythicChance,
-    baseSuperLegendaryChance: 1 / 1000,
-    baseHatchSpeed: manualStats.hatchSpeed / 100,
-  };
-
-  const eventBonusMultipliers = collectEventBonusMultipliers(sources);
-
-  for (const source of sources) {
-    const adjusted = applyEventBonusMultipliersToSource(
-      source,
-      eventBonusMultipliers,
-    );
-    applySource(totals, adjusted);
-  }
-
-  if (numbers.riftMultiplier > 0) {
-    applySource(totals, {
-      ...{
-        baseLuck: numbers.riftMultiplier === 1 ? 0 : numbers.riftMultiplier,
-      },
-    });
-  }
-
-  if (numbers.trueLuckMultiplier > 0) {
-    applySource(totals, { ...{ trueLuck: numbers.trueLuckMultiplier } });
-  }
-
-  return applyEggLuckCaps(calculateStatsFromTotals(totals, sources), egg);
-}
-
-function applyEggLuckCaps(stats, egg) {
-  const luckCap = egg?.luckCaps?.luck;
-  const secretLuckCap = egg?.luckCaps?.secretLuck;
-
-  stats.luckCapped = Number.isFinite(luckCap) && stats.luck > luckCap;
-  stats.secretLuckCapped =
-    Number.isFinite(secretLuckCap) && stats.secretLuck > secretLuckCap;
-
-  if (stats.luckCapped) {
-    stats.luck = luckCap + 1;
-  }
-  if (stats.secretLuckCapped) {
-    stats.secretLuck = secretLuckCap;
-  }
-
-  return stats;
-}
-
-function calculateStatsFromTotals(totals, sources, options = {}) {
-  const shinyBase = toNumber(
-    mul(
-      D(totals.baseShinyChance || 0)
-        .times(D(1).plus(totals.shinyChance || 0))
-        .times(totals.shinyChanceMultiplier || 1),
-      totals.rawShinyChanceMultiplier || 1,
-    ),
-  );
-
-  const getXlChanceForRarity = (rarity) => {
-    const base =
-      DEFAULT_XL_CHANCE_BY_RARITY[rarity] ?? DEFAULT_XL_CHANCE_BY_RARITY.common;
-    return toNumber(
-      D(base)
-        .div(D(1).plus(totals.xlChance || 0))
-        .times(1 + (totals.xlChanceMultiplier || 0))
-        .times(totals.rawXLChanceMultiplier || 0),
-    );
-  };
-
-  const getSuperLegendaryChance = () =>
-    toNumber(
-      D(totals.baseSuperLegendaryChance)
-        .times(D(1).plus(totals.superLegendaryChance || 0))
-        .times(totals.superLegendaryChanceMultiplier || 1),
-    );
-
-  return {
-    luck: toNumber(
-      calculateAdjustedLuck(totals, sources, 100, !options.ignoreBurst),
-    ),
-    trueLuck: toNumber(totals.trueLuck || 0),
-    secretLuck: toNumber(
-      mul(
-        add(
-          totals.baseSecretLuck || 0,
-          mul(totals.secretLuck || 0, totals.secretLuckMultiplier || 1),
-        ),
-        totals.rawSecretLuckMultiplier || 1,
-      ),
-    ),
-    celestialLuck: toNumber(
-      mul(
-        add(
-          totals.baseCelestialLuck || 0,
-          mul(totals.celestialLuck || 0, totals.celestialLuckMultiplier || 1),
-        ),
-        totals.rawCelestialLuckMultiplier || 1,
-      ),
-    ),
-    infinityLuck: toNumber(
-      mul(
-        add(
-          totals.baseInfinityLuck || 0,
-          mul(totals.infinityLuck || 0, totals.infinityLuckMultiplier || 1),
-        ),
-        totals.rawInfinityLuckMultiplier || 1,
-      ),
-    ),
-    voidLuck: toNumber(
-      mul(
-        add(
-          totals.baseVoidLuck || 0,
-          mul(totals.voidLuck || 0, totals.voidLuckMultiplier || 1),
-        ),
-        totals.rawVoidLuckMultiplier || 1,
-      ),
-    ),
-    shinyChance: toNumber(
-      totals._applyAdjustedShiny
-        ? calculateAdjustedShiny(shinyBase)
-        : shinyBase,
-    ),
-    mythicChance: toNumber(
-      mul(
-        D(totals.baseMythicChance || 0)
-          .times(D(1).plus(totals.mythicChance || 0))
-          .times(totals.mythicChanceMultiplier || 1),
-        totals.rawMythicChanceMultiplier || 1,
-      ),
-    ),
-    hatchSpeed: toNumber(
-      mul(
-        add(
-          totals.baseHatchSpeed || 0,
-          mul(totals.hatchSpeed || 0, totals.hatchSpeedMultiplier || 1),
-        ),
-        totals.rawHatchSpeedMultiplier || 1,
-      ),
-    ),
-    getXlChanceForRarity,
-    getSuperLegendaryChance,
-  };
-}
-
-function applySource(totals, source) {
-  if (!totals) {
-    return;
-  }
-
-  if (!source) {
-    return;
-  }
-
-  const times = source._value != null ? Number(source._value) : 1;
-  if (!times) {
-    return;
-  }
-
-  if (typeof source.trueLuck === "number") {
-    totals.trueLuck = add(totals.trueLuck, mul(source.trueLuck, times));
-  }
-
-  if (typeof source.luck === "number") {
-    totals.luck = add(totals.luck, mul(source.luck, times));
-  }
-
-  if (typeof source.hatchSpeed === "number") {
-    totals.hatchSpeed = add(totals.hatchSpeed, mul(source.hatchSpeed, times));
-  }
-
-  if (typeof source.shinyChance === "number") {
-    totals.shinyChance = add(
-      totals.shinyChance,
-      mul(source.shinyChance, times),
-    );
-  }
-
-  if (typeof source.mythicChance === "number") {
-    totals.mythicChance = add(
-      totals.mythicChance,
-      mul(source.mythicChance, times),
-    );
-  }
-
-  if (typeof source.xlChance === "number") {
-    totals.xlChance = add(totals.xlChance, mul(source.xlChance, times));
-  }
-
-  if (typeof source.secretLuck === "number") {
-    totals.secretLuck = add(totals.secretLuck, mul(source.secretLuck, times));
-  }
-
-  if (typeof source.celestialLuck === "number") {
-    totals.celestialLuck = add(
-      totals.celestialLuck,
-      mul(source.celestialLuck, times),
-    );
-  }
-
-  if (typeof source.infinityLuck === "number") {
-    totals.infinityLuck = add(
-      totals.infinityLuck,
-      mul(source.infinityLuck, times),
-    );
-  }
-
-  if (typeof source.voidLuck === "number") {
-    totals.voidLuck = add(totals.voidLuck, mul(source.voidLuck, times));
-  }
-
-  if (typeof source.rawLuckMultiplier === "number") {
-    totals.rawLuckMultiplier *= Math.pow(source.rawLuckMultiplier, times);
-  }
-
-  if (typeof source.rawHatchSpeedMultiplier === "number") {
-    totals.rawHatchSpeedMultiplier *= Math.pow(
-      source.rawHatchSpeedMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.rawShinyChanceMultiplier === "number") {
-    totals.rawShinyChanceMultiplier *= Math.pow(
-      source.rawShinyChanceMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.rawMythicChanceMultiplier === "number") {
-    totals.rawMythicChanceMultiplier *= Math.pow(
-      source.rawMythicChanceMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.rawXLChanceMultiplier === "number") {
-    totals.rawXLChanceMultiplier *= Math.pow(
-      source.rawXLChanceMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.rawSecretLuckMultiplier === "number") {
-    totals.rawSecretLuckMultiplier *= Math.pow(
-      source.rawSecretLuckMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.rawCelestialLuckMultiplier === "number") {
-    totals.rawCelestialLuckMultiplier *= Math.pow(
-      source.rawCelestialLuckMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.rawInfinityLuckMultiplier === "number") {
-    totals.rawInfinityLuckMultiplier *= Math.pow(
-      source.rawInfinityLuckMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.rawVoidLuckMultiplier === "number") {
-    totals.rawVoidLuckMultiplier *= Math.pow(
-      source.rawVoidLuckMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.luckMultiplier === "number") {
-    totals.luckMultiplier += source.luckMultiplier * times;
-  }
-
-  if (typeof source.hatchSpeedMultiplier === "number") {
-    totals.hatchSpeedMultiplier += source.hatchSpeedMultiplier * times;
-  }
-
-  if (typeof source.shinyChanceMultiplier === "number") {
-    totals.shinyChanceMultiplier *= Math.pow(
-      source.shinyChanceMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.mythicChanceMultiplier === "number") {
-    if (source.overwriteMythicChanceMultiplier) {
-      totals.mythicChanceMultiplier = source.mythicChanceMultiplier;
-      totals._mythicChanceMultiplierOverwritten = true;
-    } else if (!totals._mythicChanceMultiplierOverwritten) {
-      totals.mythicChanceMultiplier *= Math.pow(
-        source.mythicChanceMultiplier,
-        times,
-      );
-    }
-  }
-
-  if (typeof source.xlChanceMultiplier === "number") {
-    totals.xlChanceMultiplier += source.xlChanceMultiplier * times;
-  }
-
-  if (typeof source.secretLuckMultiplier === "number") {
-    totals.secretLuckMultiplier *= Math.pow(source.secretLuckMultiplier, times);
-  }
-
-  if (typeof source.celestialLuckMultiplier === "number") {
-    totals.celestialLuckMultiplier *= Math.pow(
-      source.celestialLuckMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.infinityLuckMultiplier === "number") {
-    totals.infinityLuckMultiplier *= Math.pow(
-      source.infinityLuckMultiplier,
-      times,
-    );
-  }
-
-  if (typeof source.voidLuckMultiplier === "number") {
-    totals.voidLuckMultiplier *= Math.pow(source.voidLuckMultiplier, times);
-  }
-
-  if (typeof source.baseLuck === "number") {
-    totals.baseLuck += source.baseLuck * times;
-  }
-
-  if (typeof source.baseHatchSpeed === "number") {
-    totals.baseHatchSpeed += source.baseHatchSpeed * times;
-  }
-
-  if (typeof source.baseShinyChance === "number") {
-    totals.baseShinyChance += source.baseShinyChance * times;
-  }
-
-  if (typeof source.baseMythicChance === "number") {
-    totals.baseMythicChance += source.baseMythicChance * times;
-  }
-
-  if (typeof source.baseSecretLuck === "number") {
-    totals.baseSecretLuck += source.baseSecretLuck * times;
-  }
-
-  if (typeof source.baseCelestialLuck === "number") {
-    totals.baseCelestialLuck += source.baseCelestialLuck * times;
-  }
-
-  if (typeof source.baseInfinityLuck === "number") {
-    totals.baseInfinityLuck += source.baseInfinityLuck * times;
-  }
-
-  if (typeof source.baseVoidLuck === "number") {
-    totals.baseVoidLuck += source.baseVoidLuck * times;
-  }
-
-  if (typeof source.superLegendaryChance === "number") {
-    totals.superLegendaryChance += source.superLegendaryChance * times;
-  }
-
-  if (typeof source.superLegendaryChanceMultiplier === "number") {
-    totals.superLegendaryChanceMultiplier *= Math.pow(
-      source.superLegendaryChanceMultiplier,
-      times,
-    );
-  }
-}
-
-function calculateBubbleBlessing(level) {
-  const levelClamped = Math.floor(clamp(level, 0, 50));
-  const luck =
-    levelClamped >= 1 ? 0.15 + ((1.5 - 0.15) * (levelClamped - 1)) / 49 + 1 : 0;
-  const baseHatchSpeed =
-    levelClamped >= 20
-      ? 0.05 + ((0.25 - 0.05) * (levelClamped - 20)) / 30 + 1
-      : 0;
-
-  return { luck, baseHatchSpeed };
-}
-
-function calculateDreamerBlessing(level) {
-  const levelClamped = Math.floor(clamp(level, 0, 50));
-  const secretLuckMultiplier =
-    levelClamped > 10 ? 1 + (2 + (levelClamped - 10) * 1.2) / 100 : null;
-
-  return { secretLuckMultiplier };
-}
-
-function calculateSeasonPerks(stars) {
-  const starsClamped = Math.floor(clamp(stars, 0, 2500));
-
-  return {
-    luck: (750 * (starsClamped / 2500)) / 100,
-    hatchSpeed: (25 * (starsClamped / 2500)) / 100,
-    celestialLuck: (200 * (starsClamped / 2500)) / 100,
-  };
-}
-
-function calculateAdjustedLuck(
-  totals,
-  sources,
-  interval = 100,
-  applyBurst = true,
-) {
-  const baseLuck = Number(totals.baseLuck) || 0;
-  const luck = Number(totals.luck) || 0;
-  const rawLuckMultiplier = Number(totals.rawLuckMultiplier || 1);
-  const luckMultiplier = Number(totals.luckMultiplier) || 1;
-
-  const normalLuck = (baseLuck + luck * luckMultiplier) * rawLuckMultiplier;
-
-  if (!applyBurst) {
-    return normalLuck;
-  }
-
-  const burstVariantCounts = new Map();
-
-  for (const source of sources || []) {
-    if (source?.id !== "burst-blessing") {
-      continue;
-    }
-
-    const every = Math.max(1, Number(source.every) || interval);
-    const multiplier = Number(source.multiplier) || 0;
-    const count = Number(source._value) || 0;
-
-    if (!count || !multiplier) {
-      continue;
-    }
-
-    const key = `${every}:${multiplier}`;
-    burstVariantCounts.set(key, (burstVariantCounts.get(key) || 0) + count);
-  }
-
-  const burstBonus = Array.from(burstVariantCounts.entries()).reduce(
-    (totalBonus, [key, count]) => {
-      const [everyText, multiplierText] = key.split(":");
-      const every = Math.max(1, Number(everyText) || interval);
-      const multiplier = Number(multiplierText) || 0;
-      const effectiveCount = Math.min(1, Number(count) || 0);
-
-      if (!effectiveCount || !multiplier) {
-        return totalBonus;
       }
-
-      return totalBonus + effectiveCount * multiplier * (interval / every);
-    },
-    0,
-  );
-
-  if (burstBonus <= 0 || interval === 1) {
-    return normalLuck;
-  }
-
-  const burstLuck = normalLuck * burstBonus;
-
-  return ((interval - 1) * normalLuck + burstLuck) / interval;
-}
-
-function calculateAdjustedShiny(shinyChance, interval = 75) {
-  const nonGuaranteed = (interval - 1) / interval;
-  const guaranteed = 1 / interval;
-
-  return nonGuaranteed * shinyChance + guaranteed;
-}
-
-function hasGoldenEggMastery(sources) {
-  for (const source of sources) {
-    if (source.masteryId === "pets-mastery") {
-      return source.levelNumber >= 4;
     }
-  }
-}
 
-function getLuckyStreakLevel(sources) {
-  for (const source of sources) {
-    if (source.masteryId === "pets-mastery") {
-      const level = source.levelNumber;
-      if (level >= 4 && level < 11) {
-        return 1;
-      } else if (level >= 11) {
-        return 2;
+    return true;
+  };
+
+  const applyDefault = (item, parent, key, field, cfg, out) => {
+    const itemCtx = out && typeof out === "object" ? { ...item, ...out } : item;
+
+    const def =
+      typeof cfg.default === "function"
+        ? cfg.default(itemCtx, parent, key)
+        : cfg.default;
+
+    if (cfg.schema) {
+      if (cfg.type === "array") {
+        out[field] = Array.isArray(def)
+          ? processData(def, cfg.schema, out, null)
+          : [];
+      } else if (cfg.type === "object") {
+        if (cfg.map) {
+          out[field] = {};
+        } else {
+          const nested = processData(
+            def && typeof def === "object" ? def : {},
+            cfg.schema,
+            out,
+            null,
+          );
+          out[field] = nested && typeof nested === "object" ? nested : {};
+        }
       } else {
-        return 0;
+        out[field] = def;
       }
+    } else {
+      out[field] = def;
     }
-  }
-}
+  };
 
-function eggHasLegendary(egg) {
-  return (
-    Array.isArray(egg?.pets) && egg.pets.some((p) => p?.rarity === "legendary")
-  );
-}
-
-function clamp(value, min, max) {
-  const numericValue = Number(value) || 0;
-
-  if (numericValue < min) {
-    return min;
-  }
-
-  if (numericValue > max) {
-    return max;
-  }
-
-  return numericValue;
-}
-
-function collectEventBonusMultipliers(sources) {
-  const result = { events: new Map(), targets: new Map() };
-
-  for (const source of sources || []) {
-    if (source.potionMultiplierTarget) {
-      const target = source.potionMultiplierTarget;
-      if (!result.targets.has(target)) {
-        result.targets.set(target, []);
+  const processItem = (item, parent, key) => {
+    const out = {};
+    for (const [field, cfg] of Object.entries(schema)) {
+      if (cfg.condition && !cfg.condition(item)) {
+        continue;
       }
-      result.targets.get(target).push(source);
-      continue;
+
+      const value = item[field];
+
+      if (!typeMatches(cfg.type, value)) {
+        applyDefault(item, parent, key, field, cfg, out);
+
+        continue;
+      }
+
+      if (cfg.type === "array") {
+        if (cfg.schema) {
+          out[field] = processData(value, cfg.schema, out, null);
+        } else if (cfg.itemType) {
+          const seen = new Set();
+          const arr = [];
+
+          for (const v of value) {
+            if (typeof v === cfg.itemType && !seen.has(v)) {
+              seen.add(v);
+              arr.push(v);
+            }
+          }
+
+          out[field] = arr;
+        } else {
+          out[field] = [...value];
+        }
+
+        continue;
+      }
+
+      if (cfg.type === "object") {
+        if (cfg.schema) {
+          if (cfg.map) {
+            if (Array.isArray(value)) {
+              out[field] = {};
+            } else {
+              const mapped = {};
+
+              for (const [k, child] of Object.entries(value)) {
+                if (child && typeof child === "object") {
+                  const processed = processData(child, cfg.schema, out, k);
+
+                  if (processed && typeof processed === "object") {
+                    mapped[k] = processed;
+                  }
+                }
+              }
+
+              out[field] = mapped;
+            }
+          } else {
+            if (Array.isArray(value)) {
+              out[field] = {};
+            } else {
+              const nested = processData(value, cfg.schema, out, null);
+              out[field] = nested && typeof nested === "object" ? nested : {};
+            }
+          }
+        } else {
+          out[field] = Array.isArray(value) ? {} : { ...value };
+        }
+
+        continue;
+      }
+
+      out[field] = value;
     }
 
-    const isProvider =
-      source.potionLuckMultiplier !== 0 ||
-      source.potionHatchSpeedMultiplier !== 0 ||
-      source.potionShinyChanceMultiplier !== 1 ||
-      source.potionMythicChanceMultiplier !== 1 ||
-      source.potionXlChanceMultiplier !== 1 ||
-      source.potionSecretLuckMultiplier !== 1 ||
-      source.potionInfinityLuckMultiplier !== 1 ||
-      source.potionVoidLuckMultiplier !== 1;
+    return out;
+  };
 
-    if (!isProvider || !source?.event) {
-      continue;
+  if (Array.isArray(data)) {
+    const out = [];
+    const seenIds = new Set();
+
+    for (const item of data) {
+      if (!item || typeof item !== "object" || !isValid(item)) {
+        continue;
+      }
+
+      if (typeof item.id === "string") {
+        if (seenIds.has(item.id)) {
+          continue;
+        }
+
+        seenIds.add(item.id);
+      }
+
+      out.push(processItem(item, parentItem, null));
     }
 
-    const ev = source.event;
-    if (!result.events.has(ev)) {
-      result.events.set(ev, []);
-    }
-
-    result.events.get(ev).push(source);
+    return out;
   }
 
-  return result;
+  if (!data || typeof data !== "object" || !isValid(data)) {
+    return {};
+  }
+
+  return processItem(data, parentItem, itemKey);
 }
 
-function applyEventBonusMultipliersToSource(source, eventBonusMultipliers) {
-  if (!source) {
-    return source;
+async function shouldUpdate() {
+  const json = await fetchJson("/assets/data/hash.json");
+  const nextHash = json?.hash;
+  const nextLastUpdated = json?.lastUpdated;
+
+  if (nextHash && nextHash === currentHash) {
+    return false;
   }
 
-  const isProvider =
-    source.potionLuckMultiplier !== 1 ||
-    source.potionHatchSpeedMultiplier !== 1 ||
-    source.potionShinyChanceMultiplier !== 1 ||
-    source.potionMythicChanceMultiplier !== 1 ||
-    source.potionXlChanceMultiplier !== 1 ||
-    source.potionSecretLuckMultiplier !== 1 ||
-    source.potionInfinityLuckMultiplier !== 1 ||
-    source.potionVoidLuckMultiplier !== 1;
-
-  const providers = [
-    ...(eventBonusMultipliers.targets.get(source.id) || []),
-    ...(!isProvider && source.event
-      ? eventBonusMultipliers.events.get(source.event) || []
-      : []),
-  ];
-  if (providers.length === 0) {
-    return source;
+  if (!nextLastUpdated) {
+    return true;
   }
 
-  let changed = false;
-  const adjusted = { ...source };
+  const nextTime = new Date(nextLastUpdated).getTime();
+  const currentTime = new Date(currentLastUpdated).getTime();
 
-  for (const p of providers) {
-    if (
-      typeof adjusted.luck === "number" &&
-      typeof p.potionLuckMultiplier === "number"
-    ) {
-      adjusted.luck *= p.potionLuckMultiplier;
-      changed = true;
-    }
-    if (
-      typeof adjusted.shinyChance === "number" &&
-      typeof p.potionShinyChanceMultiplier === "number"
-    ) {
-      adjusted.shinyChance *= p.potionShinyChanceMultiplier;
-      changed = true;
-    }
-    if (
-      typeof adjusted.mythicChance === "number" &&
-      typeof p.potionMythicChanceMultiplier === "number"
-    ) {
-      adjusted.mythicChance *= p.potionMythicChanceMultiplier;
-      changed = true;
-    }
-    if (
-      typeof adjusted.xlChance === "number" &&
-      typeof p.potionXlChanceMultiplier === "number"
-    ) {
-      adjusted.xlChance *= p.potionXlChanceMultiplier;
-      changed = true;
-    }
-    if (
-      typeof adjusted.secretLuck === "number" &&
-      typeof p.potionSecretLuckMultiplier === "number"
-    ) {
-      adjusted.secretLuck *= p.potionSecretLuckMultiplier;
-      changed = true;
-    }
-    if (
-      typeof adjusted.infinityLuck === "number" &&
-      typeof p.potionInfinityLuckMultiplier === "number"
-    ) {
-      adjusted.infinityLuck *= p.potionInfinityLuckMultiplier;
-      changed = true;
-    }
-    if (
-      typeof adjusted.voidLuck === "number" &&
-      typeof p.potionVoidLuckMultiplier === "number"
-    ) {
-      adjusted.voidLuck *= p.potionVoidLuckMultiplier;
-      changed = true;
-    }
-    if (
-      typeof adjusted.hatchSpeed === "number" &&
-      typeof p.potionHatchSpeedMultiplier === "number"
-    ) {
-      adjusted.hatchSpeed *= p.potionHatchSpeedMultiplier;
-      changed = true;
-    }
-  }
+  return nextTime > currentTime;
+}
 
-  return changed ? adjusted : source;
+function fetchJson(url) {
+  return fetchThroughCache(url).then((r) => r.json());
+}
+
+function fetchThroughCache(url) {
+  const token = String(Date.now());
+  const cacheBustUrl = `${url}${url.includes("?") ? "&" : "?"}cb=${encodeURIComponent(token)}`;
+
+  return fetch(cacheBustUrl, { cache: "no-cache" });
 }
