@@ -205,7 +205,7 @@ let showHatchingSettings = true;
     gap: 0.35rem;
   }
 
-    @media (max-width: 600px) {
+    @media (max-width: 400px) {
     .lab-header {
       padding-left: 6.2rem;
       padding-right: 6.2rem;
@@ -431,7 +431,7 @@ let showHatchingSettings = true;
     }
   }
 
-  @media (max-width: 950px) {
+  @media (max-width: 400px) {
     .container {
       flex-direction: column !important;
       width: 100% !important;
