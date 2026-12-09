@@ -63,6 +63,7 @@ let showHatchingSettings = true;
         ⚙️ <span class="settings-label">Settings</span>
       </button>
     </div>
+        <StatsBar {stats} {debugStats} {eggsPerHatch} {hasIgnoreSecretPets} />
     <div class="container">
       <div class="left-pane" style:display={showHatchingSettings ? "block" : "none"}>
         <UserInput
@@ -76,7 +77,6 @@ let showHatchingSettings = true;
       </div>
 
       <section class="right-pane">
-        <StatsBar {stats} {debugStats} {eggsPerHatch} {hasIgnoreSecretPets} />
 
         <div class="pet-table-header">
           <h2>Pet Table</h2>
