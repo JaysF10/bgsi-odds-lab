@@ -161,6 +161,33 @@
     }
 
     settingsOpen = !settingsOpen;
+  let confirmReset = false;
+  let resetTimer;
+
+  function handleResetAllSettings() {
+    if (!confirmReset) {
+      confirmReset = true;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        confirmReset = false;
+      }, 4000);
+      return;
+    }
+
+    try {
+      document.cookie.split(";").forEach((c) => {
+        const name = c.split("=")[0].trim();
+        if (name) {
+          document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+        }
+      });
+      localStorage.clear();
+      sessionStorage.clear();
+    } catch (e) {}
+
+    window.location.reload();
+  }
+
   }
   $: basePets =
     stats && selectedEggId && selectedWorldId && $manualBountyPets
@@ -644,6 +671,20 @@
           <span>Hide legendary pets</span>
         </label>
       </div>
+      <div class="section reset-section">
+        <div class="section-title">Reset</div>
+        <p class="reset-warning">
+          Clears all saved hatching settings, potions, events, and table options back to default.
+        </p>
+        <button
+          type="button"
+          class="reset-all-btn"
+          class:confirming={confirmReset}
+          on:click|stopPropagation={handleResetAllSettings}
+        >
+          {confirmReset ? "⚠️ Tap Again to Confirm Reset" : "Reset All Settings to Default"}
+        </button>
+      </div>
     </div>
   {/if}
 </div>
@@ -1051,5 +1092,41 @@
   }
   .settings-btn {
     display: none !important;
+  }
+  .reset-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 8px;
+    margin-top: 6px;
+  }
+
+  .reset-warning {
+    margin: 2px 0 8px;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .reset-all-btn {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    background: rgba(220, 38, 38, 0.18);
+    color: #fecaca;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+
+  .reset-all-btn:hover {
+    background: rgba(220, 38, 38, 0.32);
+    border-color: rgba(248, 113, 113, 0.85);
+  }
+
+  .reset-all-btn.confirming {
+    background: rgba(220, 38, 38, 0.75);
+    border-color: #fca5a5;
+    color: #ffffff;
   }
 </style>
