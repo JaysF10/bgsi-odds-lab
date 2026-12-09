@@ -2,7 +2,7 @@
   {
     "id": "luck-special-event",
     "name": "🍀 Luck 🍀",
-    "rawLuckMultiplier": 1.25
+    "luckMultiplier": 0.25
   },
   {
     "id": "secret-special-event",
@@ -12,12 +12,12 @@
   {
     "id": "shiny-special-event",
     "name": "✨ Shiny ✨",
-    "shinyChance": 0.25
+    "shinyChance": 1.25
   },
   {
     "id": "mythic-special-event",
     "name": "🔮 Mythic 🔮",
-    "mythicChance": 0.5
+    "mythicChance": 1.5
   },
   {
     "id": "celestial-special-event",
