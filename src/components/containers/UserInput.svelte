@@ -2039,17 +2039,6 @@ $: selectedDailyBoardPerks = dailyBoardPerkOptions.filter((perk) =>
         </button>
         {#if collapsedSections["paid"] ?? true}
           <section class="menu-section">
-            <div class="menu-row">
-              <span class="menu-label">
-                <span class="menu-img">
-                  <SmartImage
-                    base="assets/images/icons/daily-perks"
-                    alt="Premium Daily Perks"
-                    size="32px"
-                    decoding="async"
-                  />
-                </span>
-
             {#each $dataStore.gamepasses || [] as gamepass (gamepass.id)}
               <div class="menu-row">
                 <span class="menu-label">
