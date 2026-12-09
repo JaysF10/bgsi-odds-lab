@@ -95,9 +95,6 @@ export function calculateStats(sources, toggles, numbers, egg) {
   const eventBonusMultipliers = collectEventBonusMultipliers(sources);
 
   for (const source of sources) {
-    if (source.event && source.event !== egg?.event) {
-      continue;
-    }
     const adjusted = applyEventBonusMultipliersToSource(
       source,
       eventBonusMultipliers,
@@ -162,6 +159,14 @@ export function calculateStats(sources, toggles, numbers, egg) {
   if (selectedPerks) {
     applySource(totals, selectedPerks);
   }
+  if (
+    getLuckyStreakLevel(sources) > 0 &&
+    egg?.type !== "infinity" &&
+    !eggHasLegendary(egg)
+  ) {
+    console.log("apply");
+    totals.luck -= 0.1 + 0.1 * getLuckyStreakLevel(sources);
+  }
 
   const stats = calculateStatsFromTotals(totals, sources);
 
@@ -183,19 +188,19 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
 
   const isWorldOrInfinity = egg?.type === "world" || egg?.type === "infinity";
 
-            const effectiveSources = isWorldOrInfinity
-              ? sources
-              : sources.filter((source)=> {
-                  if (source?.id === "ultra-infinity-elixir") {
-                    return true;
-                  }
+  const effectiveSources = isWorldOrInfinity
+    ? sources
+    : sources.filter((source) => {
+        if (source?.id === "ultra-infinity-elixir") {
+          return true;
+        }
 
-                  if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
-                    return false;
-                  }
+        if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
+          return false;
+        }
 
-                  return !source?.event || source.event === "none";
-              });
+        return !source?.event || source.event === "none";
+      });
 
   const effectiveNumbers = isWorldOrInfinity
     ? numbers
@@ -253,9 +258,6 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   const eventBonusMultipliers = collectEventBonusMultipliers(effectiveSources);
 
   for (const source of effectiveSources) {
-    if (source.event && source.event!== egg?.event && !source.luck) {
-      continue;
-    }
     const adjusted = applyEventBonusMultipliersToSource(
       source,
       eventBonusMultipliers,
@@ -322,8 +324,16 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   if (selectedPerks) {
     applySource(totals, selectedPerks);
   }
-  
-const stats = calculateStatsFromTotals(totals, effectiveSources, {
+
+  if (
+    getLuckyStreakLevel(effectiveSources) > 0 &&
+    egg?.type !== "infinity" &&
+    !eggHasLegendary(egg)
+  ) {
+    totals.luck -= 0.1 + 0.1 * getLuckyStreakLevel(effectiveSources);
+  }
+
+  const stats = calculateStatsFromTotals(totals, effectiveSources, {
     ignoreBurst: true,
   });
 
@@ -331,14 +341,11 @@ const stats = calculateStatsFromTotals(totals, effectiveSources, {
     stats.luck = stats.luck * 1.25;
   }
 
- if (sources.some((s) => s.id === "infinity-elixir")) {
-    stats.secretLuck = stats.secretLuck * 2 * (1.2 / 1.25);
-    }
-  if (sources.some((s) => s.id === "super-legendary-elixir")) {
-    stats.shinyChance = stats.shinyChance * 1.4;
-    stats.mythicChance = stats.mythicChance * 1.1;
+  if (sources.some((s) => s.id === "infinity-elixir")) {
+    stats.secretLuck = stats.secretLuck * 2;
   }
-    return stats;
+
+  return stats;
 }
 
 export function calculateManualStats(manualStats, sources, numbers, egg) {
@@ -881,15 +888,24 @@ function clamp(value, min, max) {
 }
 
 function collectEventBonusMultipliers(sources) {
-  const result = {};
+  const result = { events: new Map(), targets: new Map() };
 
   for (const source of sources || []) {
+    if (source.potionMultiplierTarget) {
+      const target = source.potionMultiplierTarget;
+      if (!result.targets.has(target)) {
+        result.targets.set(target, []);
+      }
+      result.targets.get(target).push(source);
+      continue;
+    }
+
     const isProvider =
-      source.potionLuckMultiplier !== 1 ||
-      source.potionHatchSpeedMultiplier !== 1 ||
+      source.potionLuckMultiplier !== 0 ||
+      source.potionHatchSpeedMultiplier !== 0 ||
       source.potionShinyChanceMultiplier !== 1 ||
       source.potionMythicChanceMultiplier !== 1 ||
-      source.potionXLChanceMultiplier !== 1 ||
+      source.potionXlChanceMultiplier !== 1 ||
       source.potionSecretLuckMultiplier !== 1 ||
       source.potionInfinityLuckMultiplier !== 1 ||
       source.potionVoidLuckMultiplier !== 1;
@@ -899,18 +915,18 @@ function collectEventBonusMultipliers(sources) {
     }
 
     const ev = source.event;
-    if (!result[ev]) {
-      result[ev] = [];
+    if (!result.events.has(ev)) {
+      result.events.set(ev, []);
     }
 
-    result[ev].push(source);
+    result.events.get(ev).push(source);
   }
 
   return result;
 }
 
 function applyEventBonusMultipliersToSource(source, eventBonusMultipliers) {
-  if (!source || !source.event) {
+  if (!source) {
     return source;
   }
 
@@ -924,12 +940,13 @@ function applyEventBonusMultipliersToSource(source, eventBonusMultipliers) {
     source.potionInfinityLuckMultiplier !== 1 ||
     source.potionVoidLuckMultiplier !== 1;
 
-  if (isProvider) {
-    return source;
-  }
-
-  const providers = eventBonusMultipliers?.[source.event];
-  if (!providers || providers.length === 0) {
+  const providers = [
+    ...(eventBonusMultipliers.targets.get(source.id) || []),
+    ...(!isProvider && source.event
+      ? eventBonusMultipliers.events.get(source.event) || []
+      : []),
+  ];
+  if (providers.length === 0) {
     return source;
   }
 
@@ -960,9 +977,9 @@ function applyEventBonusMultipliersToSource(source, eventBonusMultipliers) {
     }
     if (
       typeof adjusted.xlChance === "number" &&
-      typeof p.potionXLChanceMultiplier === "number"
+      typeof p.potionXlChanceMultiplier === "number"
     ) {
-      adjusted.xlChance *= p.potionXLChanceMultiplier;
+      adjusted.xlChance *= p.potionXlChanceMultiplier;
       changed = true;
     }
     if (
