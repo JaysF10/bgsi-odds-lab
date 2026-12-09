@@ -347,7 +347,7 @@
     name: toggleValues.dailyPerks
       ? "Monday — Super Lucky Day (+50% Shiny & Mythic)"
       : "Monday — Super Lucky Day (+25% Shiny & Mythic)",
-    img: "assets/images/icons/shiny-mythic",
+    img: "assets/images/icons/celestial-luck",
     shinyChance: toggleValues.dailyPerks ? 50 : 25,
     mythicChance: toggleValues.dailyPerks ? 50 : 25,
   },
@@ -356,7 +356,7 @@
     name: toggleValues.dailyPerks
       ? "Tuesday — Hatch Day (+2 Eggs, +50% Speed)"
       : "Tuesday — Hatch Day (+1 Egg, +25% Speed)",
-    img: "assets/images/icons/multi-egg",
+    img: "assets/images/icons/lucky-egg",
     hatchSpeed: toggleValues.dailyPerks ? 50 : 25,
     eggsPerHatch: toggleValues.dailyPerks ? 2 : 1,
   },
@@ -365,7 +365,7 @@
     name: toggleValues.dailyPerks
       ? "Wednesday — Secret Day (+50% Secret Luck)"
       : "Wednesday — Secret Day (+25% Secret Luck)",
-    img: "assets/images/icons/secret-luck",
+    img: "assets/images/potions/secret-elixir",
     secretLuck: toggleValues.dailyPerks ? 50 : 25,
   },
   {
@@ -373,7 +373,7 @@
     name: toggleValues.dailyPerks
       ? "Thursday — Potion Day (2x Potion Duration)"
       : "Thursday — Potion Day (+50% Potion Duration)",
-    img: "assets/images/potions/lucky-infinity",
+    img: "assets/images/icons/guild",
   },
   {
     id: "daily-friday",
