@@ -362,6 +362,13 @@
     secretLuck: toggleValues.dailyPerks ? 50 : 25,
   },
   {
+    id: "daily-friday",
+    name: toggleValues.dailyPerks
+      ? "Friday — Upgrades Day (-50% Upgrade Cost)"
+      : "Friday — Upgrades Day (-25% Upgrade Cost)",
+    img: "assets/images/milestones/gold",
+  },
+  {
     id: "daily-saturday",
     name: toggleValues.dailyPerks
       ? "Saturday — Luck Day (+1,000% Luck, +2 Eggs)"
