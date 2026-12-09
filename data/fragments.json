@@ -2,7 +2,7 @@
   {
     "id": "green-fragment",
     "name": "Green Fragment",
-    "luck": 0.03
+    "luckMultiplier": 0.03
   },
   {
     "id": "blue-fragment",
