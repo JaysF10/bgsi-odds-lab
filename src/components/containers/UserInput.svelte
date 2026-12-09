@@ -336,13 +336,6 @@
   );
   $: dailyBoardPerkOptions = [
   {
-    id: "daily-sunday",
-    name: toggleValues.dailyPerks
-      ? "Sunday — Bubble Day (2x Bubbles)"
-      : "Sunday — Bubble Day (+50% Bubbles)",
-    img: "assets/images/icons/bubble-shrine",
-  },
-  {
     id: "daily-monday",
     name: toggleValues.dailyPerks
       ? "Monday — Super Lucky Day (+50% Shiny & Mythic)"
@@ -367,20 +360,6 @@
       : "Wednesday — Secret Day (+25% Secret Luck)",
     img: "assets/images/potions/secret-elixir",
     secretLuck: toggleValues.dailyPerks ? 50 : 25,
-  },
-  {
-    id: "daily-thursday",
-    name: toggleValues.dailyPerks
-      ? "Thursday — Potion Day (2x Potion Duration)"
-      : "Thursday — Potion Day (+50% Potion Duration)",
-    img: "assets/images/icons/guild",
-  },
-  {
-    id: "daily-friday",
-    name: toggleValues.dailyPerks
-      ? "Friday — Upgrades Day (-50% Upgrade Cost)"
-      : "Friday — Upgrades Day (-25% Upgrade Cost)",
-    img: "assets/images/icons/milestones",
   },
   {
     id: "daily-saturday",
@@ -1469,6 +1448,27 @@ $: selectedDailyBoardPerks = dailyBoardPerkOptions.filter((perk) =>
             />
           </div>
         </div>
+        <div class="menu-row">
+          <span class="menu-label">
+            <span class="menu-img">
+              <SmartImage
+                base="assets/images/icons/daily-perks"
+                alt="Perk Tier"
+                size="32px"
+                decoding="async"
+              />
+            </span>
+            Perk Tier:
+          </span>
+          <div class="menu-control world-index-controls">
+            <span class="index-label premium-gradient-label">Premium:</span>
+            <Checkbox
+              id="daily-perks"
+              checked={toggleValues.dailyPerks}
+              onChange={() => updateToggle(toggleValues, "dailyPerks")}
+            />
+          </div>
+        </div>
           </section>
         {/if}
         <button
@@ -2049,16 +2049,6 @@ $: selectedDailyBoardPerks = dailyBoardPerkOptions.filter((perk) =>
                     decoding="async"
                   />
                 </span>
-                Premium Daily Perks:
-              </span>
-              <div class="menu-control">
-                <Checkbox
-                  id="daily-perks"
-                  checked={toggleValues.dailyPerks}
-                  onChange={() => updateToggle(toggleValues, "dailyPerks")}
-                />
-              </div>
-            </div>
 
             {#each $dataStore.gamepasses || [] as gamepass (gamepass.id)}
               <div class="menu-row">
