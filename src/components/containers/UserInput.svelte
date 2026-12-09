@@ -417,9 +417,11 @@
               ),
             )
             .filter(Boolean),
-          ...(visibleSpecialPotions || []).filter(
-            (p) => specialPotionToggles[p.id],
-          ),
+                ...($dataStore.specialPotions || []).filter(
+        (p) =>
+          specialPotionToggles[p.id] &&
+          (!Array.isArray(p.eggs) || p.eggs.includes(selectedEgg?.id)),
+      ),
           ...($dataStore.environmentBuffs || []).filter(
             (b) => environmentBuffToggles[b.id],
           ),
