@@ -1471,8 +1471,7 @@
       {
         "id": "void-morning-star",
         "name": "VOID MORNING STAR",
-        "rarity": "secret",
-        "void": true,
+        "rarity": "infinity",
         "baseChance": 2.5e-13
       }
     ]
