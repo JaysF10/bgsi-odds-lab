@@ -183,20 +183,14 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
 
   const isWorldOrInfinity = egg?.type === "world" || egg?.type === "infinity";
 
-            const effectiveSources = isWorldOrInfinity
-              ? sources
-              : sources.filter((source)=> {
-                  if (source?.id === "ultra-infinity-elixir") {
-                    return true;
-                  }
-
-                  if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
-                    return false;
-                  }
-
-                  return !source?.event || source.event === "none";
-              });
-
+              const effectiveSources = isWorldOrInfinity
+    ? sources
+    : sources.filter((source) => {
+        if (Array.isArray(source?.eggs) && source.eggs.length > 0) {
+          return source.eggs.includes(egg?.id);
+        }
+        return !source?.event || source.event === "none" || source.event === egg?.event;
+      });
   const effectiveNumbers = isWorldOrInfinity
     ? numbers
     : { ...numbers, riftMultiplier: 0 };
