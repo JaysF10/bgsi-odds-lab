@@ -95,6 +95,24 @@ const PRESETS_STORAGE_KEY = "bgsi-loadout-presets-v1";
     persistStoredPresets();
     showPresetStatus(`Saved "${label}"`);
   }
+  function handleUpdateSelectedPreset() {
+    const presetIndex = loadoutPresets.findIndex((p) => p.id === selectedPresetId);
+    if (presetIndex < 0) return;
+    const currentData = getCookie("hatching-helper-user-input");
+    if (!currentData) {
+      showPresetStatus("No active settings to update with.");
+      return;
+    }
+    const updated = {
+      ...loadoutPresets[presetIndex],
+      data: currentData,
+      updatedAt: Date.now(),
+    };
+    loadoutPresets[presetIndex] = updated;
+    loadoutPresets = [...loadoutPresets];
+    persistStoredPresets();
+    showPresetStatus(`Updated "${updated.name}"!`);
+  }
 
   function handleLoadSelectedPreset() {
     const preset = loadoutPresets.find((p) => p.id === selectedPresetId);
@@ -153,6 +171,8 @@ const PRESETS_STORAGE_KEY = "bgsi-loadout-presets-v1";
   }
   let showPasteBox = false;
   let pasteCodeText = "";
+  let showAdvancedBackup = false;
+
 
   async function handleCopyShareCode() {
     const currentData = getCookie("hatching-helper-user-input") || {};
@@ -1039,20 +1059,22 @@ loadStoredPresets();
   </button>
 
   {#if collapsedSections["loadout-presets"] ?? true}
-        <section class="menu-section preset-panel">
+            <section class="menu-section preset-panel">
+      <!-- 1. Save Current Setup -->
       <div class="preset-row">
         <input
           type="text"
           class="preset-input"
-          placeholder="Name this setup..."
+          placeholder="New preset name..."
           bind:value={newPresetName}
           maxlength="28"
         />
         <button type="button" class="preset-btn save" on:click={handleSavePreset}>
-          Save Preset
+          Save
         </button>
       </div>
 
+      <!-- 2. Load or Delete Saved Setup -->
       {#if loadoutPresets.length > 0}
         <div class="preset-row">
           <select class="preset-select" bind:value={selectedPresetId}>
@@ -1061,12 +1083,20 @@ loadStoredPresets();
             {/each}
           </select>
           <button type="button" class="preset-btn load" on:click={handleLoadSelectedPreset}>
-            Switch
+            Load
+          </button>
+          <button
+            type="button"
+            class="preset-btn save"
+            title="Overwrite this preset with your current settings"
+            on:click={handleUpdateSelectedPreset}
+          >
+            Update
           </button>
           <button
             type="button"
             class="preset-btn delete"
-            title="Delete selected preset"
+            title="Delete preset"
             on:click={handleDeleteSelectedPreset}
           >
             ✕
@@ -1074,57 +1104,71 @@ loadStoredPresets();
         </div>
       {/if}
 
-      <div class="preset-row file-row">
-        <button type="button" class="preset-btn file" on:click={handleCopyShareCode}>
-          📋 Copy Code
-        </button>
-        <button
-          type="button"
-          class="preset-btn file"
-          on:click={() => (showPasteBox = !showPasteBox)}
-        >
-          📥 Paste Code
-        </button>
-      </div>
+      <!-- 3. Collapsible Share / File Backup (Hidden by Default) -->
+      <button
+        type="button"
+        class="preset-more-toggle"
+        on:click={() => (showAdvancedBackup = !showAdvancedBackup)}
+      >
+        {showAdvancedBackup ? "Hide Share & File Options ▴" : "Share Code or File Backup ▾"}
+      </button>
 
-      {#if showPasteBox}
-        <div class="preset-row">
-          <input
-            type="text"
-            class="preset-input"
-            placeholder="Paste loadout code here..."
-            bind:value={pasteCodeText}
-          />
-          <button type="button" class="preset-btn load" on:click={handleApplyPasteCode}>
-            Apply
-          </button>
+      {#if showAdvancedBackup}
+        <div class="preset-advanced-box">
+          <div class="preset-row file-row">
+            <button type="button" class="preset-btn file" on:click={handleCopyShareCode}>
+              📋 Copy Code
+            </button>
+            <button
+              type="button"
+              class="preset-btn file"
+              on:click={() => (showPasteBox = !showPasteBox)}
+            >
+              📥 Paste Code
+            </button>
+          </div>
+
+          {#if showPasteBox}
+            <div class="preset-row">
+              <input
+                type="text"
+                class="preset-input"
+                placeholder="Paste code here..."
+                bind:value={pasteCodeText}
+              />
+              <button type="button" class="preset-btn load" on:click={handleApplyPasteCode}>
+                Apply
+              </button>
+            </div>
+          {/if}
+
+          <div class="preset-row file-row">
+            <button type="button" class="preset-btn file" on:click={handleExportPresetFile}>
+              ⬇ Save File
+            </button>
+            <button
+              type="button"
+              class="preset-btn file"
+              on:click={() => fileInputEl?.click()}
+            >
+              ⬆ Load File
+            </button>
+            <input
+              bind:this={fileInputEl}
+              type="file"
+              accept=".json,application/json"
+              style="display: none;"
+              on:change={handleImportPresetFile}
+            />
+          </div>
         </div>
       {/if}
-
-      <div class="preset-row file-row">
-        <button type="button" class="preset-btn file" on:click={handleExportPresetFile}>
-          ⬇ Download
-        </button>
-        <button
-          type="button"
-          class="preset-btn file"
-          on:click={() => fileInputEl?.click()}
-        >
-          ⬆ Upload
-        </button>
-        <input
-          bind:this={fileInputEl}
-          type="file"
-          accept=".json,application/json"
-          style="display: none;"
-          on:change={handleImportPresetFile}
-        />
-      </div>
 
       {#if presetStatusMsg}
         <div class="preset-status">{presetStatusMsg}</div>
       {/if}
 
+      <!-- 4. Reset All Settings -->
       <div class="preset-reset-wrap">
         <button
           type="button"
@@ -1132,7 +1176,7 @@ loadStoredPresets();
           class:confirming={confirmResetAll}
           on:click={handleResetDefaultsFromPanel}
         >
-          {confirmResetAll ? "⚠️ Tap Again to Confirm Reset" : "Reset All Settings to Default"}
+          {confirmResetAll ? "⚠️ Tap Again to Confirm Reset" : "Reset All Settings"}
         </button>
       </div>
     </section>
@@ -2601,5 +2645,22 @@ loadStoredPresets();
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
+  }
+  .preset-more-toggle {
+    background: transparent;
+    border: none;
+    color: var(--secondary-text);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    padding: 0.2rem 0;
+  }
+
+  .preset-advanced-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-top: 0.2rem;
   }
 </style>
