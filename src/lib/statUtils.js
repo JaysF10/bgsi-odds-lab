@@ -527,6 +527,9 @@ function applySource(totals, source) {
   if (typeof source.luck === "number") {
     totals.luck = add(totals.luck, mul(source.luck, times));
   }
+    if (typeof source.luckMultiplier === "number") {
+    totals.luck = add(totals.luck, mul(source.luckMultiplier, times));
+  }
 
   if (typeof source.hatchSpeed === "number") {
     totals.hatchSpeed = add(totals.hatchSpeed, mul(source.hatchSpeed, times));
@@ -770,7 +773,7 @@ function calculateAdjustedLuck(
   const rawLuckMultiplier = Number(totals.rawLuckMultiplier || 1);
   const luckMultiplier = Number(totals.luckMultiplier) || 1;
 
-  const normalLuck = (baseLuck + luck * luckMultiplier) * rawLuckMultiplier;
+  const normalluck = (baseLuck + luck) * rawLuckMultiplier;
 
   if (!applyBurst) {
     return normalLuck;
