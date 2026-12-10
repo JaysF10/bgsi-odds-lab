@@ -76,12 +76,6 @@ export function calculateStats(sources, toggles, numbers, egg) {
     _applyAdjustedShiny: hasGoldenEggMastery(sources),
   };
 
-  let fragmentFlag =
-    sources.some((s) => s.id === "green-fragment") &&
-    sources.some((s) => s.id === "blue-fragment") &&
-    sources.some((s) => s.id === "purple-fragment") &&
-    sources.some((s) => s.id === "rainbow-fragment");
-
   if (
     sources.some(
       (s) =>
@@ -101,9 +95,6 @@ export function calculateStats(sources, toggles, numbers, egg) {
     );
     applySource(totals, adjusted);
 
-    if (source.id.includes("fragment") && source._value !== 250) {
-      fragmentFlag = false;
-    }
   }
 
   applySource(totals, calculateBubbleBlessing(numbers.shrineBlessing));
@@ -169,10 +160,6 @@ export function calculateStats(sources, toggles, numbers, egg) {
   }
 
   const stats = calculateStatsFromTotals(totals, sources);
-
-  if (fragmentFlag) {
-    stats.luck = stats.luck * 1.25;
-  }
 
   return applyEggLuckCaps(stats, egg);
 }
@@ -336,10 +323,6 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   const stats = calculateStatsFromTotals(totals, effectiveSources, {
     ignoreBurst: true,
   });
-
-  if (fragmentFlag) {
-    stats.luck = stats.luck * 1.25;
-  }
 
   if (sources.some((s) => s.id === "infinity-elixir")) {
     stats.secretLuck = stats.secretLuck * 2;
