@@ -153,8 +153,6 @@ const PRESETS_STORAGE_KEY = "bgsi-loadout-presets-v1";
   }
   let showPasteBox = false;
   let pasteCodeText = "";
-  let showPasteBox = false;
-  let pasteCodeText = "";
   let showAdvancedBackup = false;
 
 
