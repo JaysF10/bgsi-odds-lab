@@ -648,14 +648,16 @@ const PRESETS_STORAGE_KEY = "bgsi-loadout-presets-v1";
           worldShiny: debugWorldIndexState.worldShiny,
         };
 
-        debugStats = calculateDebugStats(
-        Object.fromEntries(
-          Object.entries(sources).filter(([, s]) => !s?.isDebugIgnored),
-),
-          debugToggleValuesModified,
-          numericValuesModified,
-          selectedEgg,
-        );
+            debugStats = calculateDebugStats(
+      Array.isArray(sources)
+        ? sources.filter((s) => !s?.isDebugIgnored)
+        : Object.fromEntries(
+            Object.entries(sources || {}).filter(([, s]) => !s?.isDebugIgnored),
+          ),
+      debugToggleValuesModified,
+      numericValuesModified,
+      selectedEgg,
+    );
       }
     }
   }
