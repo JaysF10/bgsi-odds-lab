@@ -95,6 +95,24 @@ const PRESETS_STORAGE_KEY = "bgsi-loadout-presets-v1";
     persistStoredPresets();
     showPresetStatus(`Saved "${label}"`);
   }
+  function handleUpdateSelectedPreset() {
+    const presetIndex = loadoutPresets.findIndex((p) => p.id === selectedPresetId);
+    if (presetIndex < 0) return;
+    const currentData = getCookie("hatching-helper-user-input");
+    if (!currentData) {
+      showPresetStatus("No active settings to update with.");
+      return;
+    }
+    const updated = {
+      ...loadoutPresets[presetIndex],
+      data: currentData,
+      updatedAt: Date.now(),
+    };
+    loadoutPresets[presetIndex] = updated;
+    loadoutPresets = [...loadoutPresets];
+    persistStoredPresets();
+    showPresetStatus(`Updated "${updated.name}"!`);
+  }
 
   function handleLoadSelectedPreset() {
     const preset = loadoutPresets.find((p) => p.id === selectedPresetId);
@@ -1066,6 +1084,14 @@ loadStoredPresets();
           </select>
           <button type="button" class="preset-btn load" on:click={handleLoadSelectedPreset}>
             Load
+          </button>
+          <button
+            type="button"
+            class="preset-btn save"
+            title="Overwrite this preset with your current settings"
+            on:click={handleUpdateSelectedPreset}
+          >
+            Update
           </button>
           <button
             type="button"
