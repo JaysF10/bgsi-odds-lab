@@ -2586,4 +2586,15 @@ loadStoredPresets();
     border-color: #fca5a5;
     color: #ffffff;
   }
+  /* Restore Coral-to-Gold Gradient Lettering on Hatching Settings Title */
+  .user-input-header h2,
+  .menu-header h2,
+  header h2 {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 </style>
