@@ -2622,4 +2622,21 @@ loadStoredPresets();
     -webkit-text-fill-color: transparent;
     color: transparent;
   }
+  .preset-more-toggle {
+    background: transparent;
+    border: none;
+    color: var(--secondary-text);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    padding: 0.2rem 0;
+  }
+
+  .preset-advanced-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-top: 0.2rem;
+  }
 </style>
