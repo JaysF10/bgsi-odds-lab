@@ -71,8 +71,16 @@
       decoding="async"
       size="24px"
     />
-    <strong>{formatChancePercent(stats.luck - 1, true, "floor", true)}</strong>
+    <div class="stat-values">
+      <strong>{formatChancePercent(stats.luck - 1, true, "floor", true)}</strong>
+      {#if debugStats}
+        <span class="debug-sub">
+          Debug: {formatChancePercent(debugStats.luck - 1, true, "floor", true)}
+        </span>
+      {/if}
+    </div>
   </div>
+
   <div
     class="stat"
     class:dimmed={hasIgnoreSecretPets}
@@ -87,8 +95,16 @@
       decoding="async"
       size="24px"
     />
-    <strong>{formatMultiplier(stats.secretLuck, 3, "round")}</strong>
+    <div class="stat-values">
+      <strong>{formatMultiplier(stats.secretLuck, 3, "round")}</strong>
+      {#if debugStats}
+        <span class="debug-sub">
+          Debug: {formatMultiplier(debugStats.secretLuck, 3, "round")}
+        </span>
+      {/if}
+    </div>
   </div>
+
   <div
     class="stat"
     class:dimmed={hasIgnoreSecretPets}
@@ -100,8 +116,11 @@
       decoding="async"
       size="24px"
     />
-    <strong>{formatMultiplier(stats.celestialLuck, 2, "ceil")}</strong>
+    <div class="stat-values">
+      <strong>{formatMultiplier(stats.celestialLuck, 2, "ceil")}</strong>
+    </div>
   </div>
+
   <div
     class="stat"
     class:dimmed={hasIgnoreSecretPets}
@@ -116,8 +135,16 @@
       decoding="async"
       size="24px"
     />
-    <strong>{formatMultiplier(stats.infinityLuck, 2, "ceil")}</strong>
+    <div class="stat-values">
+      <strong>{formatMultiplier(stats.infinityLuck, 2, "ceil")}</strong>
+      {#if debugStats}
+        <span class="debug-sub">
+          Debug: {formatMultiplier(debugStats.infinityLuck, 2, "ceil")}
+        </span>
+      {/if}
+    </div>
   </div>
+
   <div
     class="stat"
     use:tooltip={headerLine(
@@ -131,8 +158,16 @@
       decoding="async"
       size="24px"
     />
-    <strong>{formatChanceFraction(stats.shinyChance)}</strong>
+    <div class="stat-values">
+      <strong>{formatChanceFraction(stats.shinyChance)}</strong>
+      {#if debugStats}
+        <span class="debug-sub">
+          Debug: {formatChanceFraction(debugStats.shinyChance)}
+        </span>
+      {/if}
+    </div>
   </div>
+
   <div
     class="stat"
     use:tooltip={headerLine(
@@ -146,8 +181,16 @@
       decoding="async"
       size="24px"
     />
-    <strong>{formatChanceFraction(stats.mythicChance)}</strong>
+    <div class="stat-values">
+      <strong>{formatChanceFraction(stats.mythicChance)}</strong>
+      {#if debugStats}
+        <span class="debug-sub">
+          Debug: {formatChanceFraction(debugStats.mythicChance)}
+        </span>
+      {/if}
+    </div>
   </div>
+
   <div class="stat" use:tooltip={"Shiny Mythic Chance"}>
     <SmartImage
       base="assets/images/icons/shiny-mythic"
@@ -155,19 +198,20 @@
       decoding="async"
       size="24px"
     />
-    <strong
-      >{formatChanceFraction(stats.shinyChance * stats.mythicChance)}</strong
-    >
+    <div class="stat-values">
+      <strong>{formatChanceFraction(stats.shinyChance * stats.mythicChance)}</strong>
+    </div>
   </div>
+
   <div
     class="stat"
     use:tooltip={headerLine(
       "XL Chance*",
       stats &&
-        `Secret+: ${formatChanceFraction(stats.getXlChanceForRarity("secret"))}
-        Legendary: ${formatChanceFraction(stats.getXlChanceForRarity("legendary"))}
-        Epic: ${formatChanceFraction(stats.getXlChanceForRarity("epic"))}
-        Rare: ${formatChanceFraction(stats.getXlChanceForRarity("rare"))}
+        `Secret*: ${formatChanceFraction(stats.getXlChanceForRarity("secret"))}
+        Legendary*: ${formatChanceFraction(stats.getXlChanceForRarity("legendary"))}
+        Epic*: ${formatChanceFraction(stats.getXlChanceForRarity("epic"))}
+        Rare*: ${formatChanceFraction(stats.getXlChanceForRarity("rare"))}
         Unique: ${formatChanceFraction(stats.getXlChanceForRarity("unique"))}
         Common: ${formatChanceFraction(stats.getXlChanceForRarity("common"))}
         \n*Some XL buffs are currently\nbugged and instead lower\nyour chances`,
@@ -181,9 +225,11 @@
       decoding="async"
       size="24px"
     />
-    <strong>{formatChanceFraction(stats.getXlChanceForRarity("secret"))}</strong
-    >
+    <div class="stat-values">
+      <strong>{formatChanceFraction(stats.getXlChanceForRarity("secret"))}</strong>
+    </div>
   </div>
+
   <div
     class="stat"
     use:tooltip={headerLine(
@@ -198,9 +244,16 @@
       decoding="async"
       size="24px"
     />
-    <strong>{formatChancePercent(stats.hatchSpeed, true, "round", true)}</strong
-    >
+    <div class="stat-values">
+      <strong>{formatChancePercent(stats.hatchSpeed, true, "round", true)}</strong>
+      {#if debugStats}
+        <span class="debug-sub">
+          Debug: {formatChancePercent(debugStats.hatchSpeed, true, "round", true)}
+        </span>
+      {/if}
+    </div>
   </div>
+
   <div class="stat" use:tooltip={"Eggs Per Second"}>
     <SmartImage
       base="assets/images/icons/multi-egg"
@@ -208,9 +261,9 @@
       decoding="async"
       size="24px"
     />
-    <strong
-      >{calculateEggsPerSecond(stats.hatchSpeed, eggsPerHatch).toFixed(2)} / s</strong
-    >
+    <div class="stat-values">
+      <strong>{calculateEggsPerSecond(stats.hatchSpeed, eggsPerHatch).toFixed(2)} / s</strong>
+    </div>
   </div>
 </div>
 
@@ -222,7 +275,7 @@
     box-shadow: var(--elevation);
     border: 1.5px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 0.75rem 1rem;
+    padding: 0.65rem 0.9rem;
     width: 100%;
     position: sticky;
     top: 0.15rem;
@@ -232,11 +285,19 @@
   .stat {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     flex: 1;
     justify-content: center;
   }
-    .stat strong {
+
+  .stat-values {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.15;
+  }
+
+  .stat strong {
     display: inline-block;
     background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
     -webkit-background-clip: text;
@@ -246,9 +307,20 @@
     font-weight: 700;
     font-size: 0.9rem;
   }
+
+  .debug-sub {
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--secondary-text);
+    opacity: 0.82;
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+
   .stat.dimmed {
     opacity: 0.4;
   }
+
   @media (max-width: 600px) {
     .stats {
       flex-wrap: wrap;
@@ -263,6 +335,9 @@
     }
     .stat strong {
       font-size: 0.8rem;
+    }
+    .debug-sub {
+      font-size: 0.6rem;
     }
   }
 </style>
