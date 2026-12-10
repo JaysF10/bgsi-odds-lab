@@ -168,7 +168,7 @@ export function calculateStats(sources, toggles, numbers, egg) {
     totals.luck -= 0.1 + 0.1 * getLuckyStreakLevel(sources);
   }
 
-  const stats = calculateStatsFromTotals(totals, sources;
+  const stats = calculateStatsFromTotals(totals, sources);
 
   return applyEggLuckCaps(stats, egg);
 }
