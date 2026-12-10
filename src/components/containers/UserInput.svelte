@@ -151,6 +151,44 @@ const PRESETS_STORAGE_KEY = "bgsi-loadout-presets-v1";
     reader.readAsText(file);
     event.target.value = "";
   }
+  let showPasteBox = false;
+  let pasteCodeText = "";
+
+  async function handleCopyShareCode() {
+    const currentData = getCookie("hatching-helper-user-input") || {};
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(currentData))));
+    try {
+      await navigator.clipboard.writeText(code);
+      showPresetStatus("Copied loadout code to clipboard!");
+    } catch (e) {
+      pasteCodeText = code;
+      showPasteBox = true;
+      showPresetStatus("Code ready below — tap & copy it!");
+    }
+  }
+
+  function handleApplyPasteCode() {
+    const trimmed = pasteCodeText.trim();
+    if (!trimmed) {
+      showPresetStatus("Paste a loadout code first.");
+      return;
+    }
+    try {
+      const jsonStr = trimmed.startsWith("{")
+        ? trimmed
+        : decodeURIComponent(escape(atob(trimmed)));
+      const parsed = JSON.parse(jsonStr);
+      const importedSettings = parsed?.settings ?? parsed;
+      if (!importedSettings || typeof importedSettings !== "object") {
+        showPresetStatus("Invalid loadout code.");
+        return;
+      }
+      setCookie("hatching-helper-user-input", importedSettings);
+      window.location.reload();
+    } catch (e) {
+      showPresetStatus("Could not read that loadout code.");
+    }
+  }
 
   function handleResetDefaultsFromPanel() {
     if (!confirmResetAll) {
@@ -996,17 +1034,17 @@ loadStoredPresets();
   </button>
 
   {#if collapsedSections["loadout-presets"] ?? true}
-    <section class="menu-section preset-panel">
+        <section class="menu-section preset-panel">
       <div class="preset-row">
         <input
           type="text"
           class="preset-input"
-          placeholder="Preset name (e.g. Main Luck)"
+          placeholder="Name this setup..."
           bind:value={newPresetName}
           maxlength="28"
         />
         <button type="button" class="preset-btn save" on:click={handleSavePreset}>
-          Save
+          Save Preset
         </button>
       </div>
 
@@ -1018,7 +1056,7 @@ loadStoredPresets();
             {/each}
           </select>
           <button type="button" class="preset-btn load" on:click={handleLoadSelectedPreset}>
-            Load
+            Switch
           </button>
           <button
             type="button"
@@ -1032,15 +1070,42 @@ loadStoredPresets();
       {/if}
 
       <div class="preset-row file-row">
+        <button type="button" class="preset-btn file" on:click={handleCopyShareCode}>
+          📋 Copy Code
+        </button>
+        <button
+          type="button"
+          class="preset-btn file"
+          on:click={() => (showPasteBox = !showPasteBox)}
+        >
+          📥 Paste Code
+        </button>
+      </div>
+
+      {#if showPasteBox}
+        <div class="preset-row">
+          <input
+            type="text"
+            class="preset-input"
+            placeholder="Paste loadout code here..."
+            bind:value={pasteCodeText}
+          />
+          <button type="button" class="preset-btn load" on:click={handleApplyPasteCode}>
+            Apply
+          </button>
+        </div>
+      {/if}
+
+      <div class="preset-row file-row">
         <button type="button" class="preset-btn file" on:click={handleExportPresetFile}>
-          ⬇ Export File
+          ⬇ Download
         </button>
         <button
           type="button"
           class="preset-btn file"
           on:click={() => fileInputEl?.click()}
         >
-          ⬆ Import File
+          ⬆ Upload
         </button>
         <input
           bind:this={fileInputEl}
