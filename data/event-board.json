@@ -2,41 +2,49 @@
   {
     "id": "luck-special-event",
     "name": "🍀 Luck 🍀",
-    "luckMultiplier": 0.25
+    "luckMultiplier": 1.25,
+    "isDebugIgnored": true
   },
   {
     "id": "secret-special-event",
     "name": "❓ Secret ❓",
-    "secretLuckMultiplier": 1.25
+    "secretLuckMultiplier": 1.25,
+    "isDebugIgnored": true
   },
   {
     "id": "shiny-special-event",
     "name": "✨ Shiny ✨",
-    "shinyChance": 1.25
+    "shinyChance": 1.25,
+    "isDebugIgnored": true
   },
   {
     "id": "mythic-special-event",
     "name": "🔮 Mythic 🔮",
-    "mythicChance": 1.5
+    "mythicChance": 1.5,
+    "isDebugIgnored": true
   },
   {
     "id": "celestial-special-event",
     "name": "💫 Celestial 💫",
-    "celestialLuckMultiplier": 1.25
+    "celestialLuckMultiplier": 1.25,
+    "isDebugIgnored": true
   },
   {
     "id": "infinity-special-event",
     "name": "♾️ Infinity ♾️",
-    "infinityLuck": 0.5
+    "infinityLuck": 0.5,
+    "isDebugIgnored": true
   },
   {
     "id": "xl-special-event",
-    "name": "🎁 XL 🎁",
-    "xlChance": 0.25
+    "name": "💥 XL 💥",
+    "xlChance": 0.25,
+    "isDebugIgnored": true
   },
   {
     "id": "super-palooza",
     "name": "🎁 Super Palooza 🎁",
-    "superLegendaryChanceMultiplier": 2
+    "superLegendaryChanceMultiplier": 2,
+    "isDebugIgnored": true
   }
 ]
