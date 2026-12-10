@@ -3,7 +3,7 @@
     "id": "double-luck-gamepass",
     "name": "Double Luck Gamepass",
     "img": "assets/images/icons/double-luck-gamepass",
-    "rawLuckMultiplier": 2
+    "luckMultiplier": 2
   },
   {
     "id": "fast-hatch-gamepass",
