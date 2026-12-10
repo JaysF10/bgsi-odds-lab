@@ -40,10 +40,10 @@
     "super": true,
     "variants": {
       "base": {
-        "luckMultiplier": 1
+        "luckMultiplier": 2
       },
       "plus": {
-        "luckMultiplier": 2
+        "luckMultiplier": 3
       }
     }
   },
