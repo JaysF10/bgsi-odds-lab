@@ -648,12 +648,13 @@ const PRESETS_STORAGE_KEY = "bgsi-loadout-presets-v1";
           worldShiny: debugWorldIndexState.worldShiny,
         };
 
-            debugStats = calculateDebugStats(
+                debugStats = calculateDebugStats(
       Array.isArray(sources)
-        ? sources.filter((s) => !s?.isDebugIgnored)
-        : Object.fromEntries(
-            Object.entries(sources || {}).filter(([, s]) => !s?.isDebugIgnored),
-          ),
+        ? sources.filter(
+            (s) =>
+              !s?.id?.endsWith("-special-event") && s?.id !== "super-palooza",
+          )
+        : sources,
       debugToggleValuesModified,
       numericValuesModified,
       selectedEgg,
