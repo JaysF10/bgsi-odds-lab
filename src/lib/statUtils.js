@@ -774,12 +774,9 @@ function calculateAdjustedLuck(
   interval = 100,
   applyBurst = true,
 ) {
-  const baseLuck = Number(totals.baseLuck) || 0;
-  const luck = Number(totals.luck) || 0;
-  const rawLuckMultiplier = Number(totals.rawLuckMultiplier || 1);
-  const luckMultiplier = Number(totals.luckMultiplier) || 1;
-
-  const normalLuck = (baseLuck + luck * luckMultiplier) * rawLuckMultiplier;
+const baseLuck = Number(totals.baseLuck) || 0;
+const total_luck_decimal = Number(totals.luck) || 0;
+const normalluck = baseLuck + total_luck_decimal;
 
   if (!applyBurst) {
     return normalLuck;
