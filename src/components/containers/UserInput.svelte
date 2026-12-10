@@ -36,6 +36,172 @@
   let dismissedInfinityWarning = false;
   let dismissedTrueLuckWarning = false;
   let isUserInputReady = false;
+  
+const PRESETS_STORAGE_KEY = "bgsi-loadout-presets-v1";
+  let loadoutPresets = [];
+  let newPresetName = "";
+  let selectedPresetId = "";
+  let presetStatusMsg = "";
+  let fileInputEl;
+  let confirmResetAll = false;
+  let resetConfirmTimer;
+
+  function loadStoredPresets() {
+    try {
+      const raw = localStorage.getItem(PRESETS_STORAGE_KEY);
+      loadoutPresets = raw ? JSON.parse(raw) : [];
+      if (loadoutPresets.length > 0 && !selectedPresetId) {
+        selectedPresetId = loadoutPresets[0].id;
+      }
+    } catch (e) {
+      loadoutPresets = [];
+    }
+  }
+
+  function persistStoredPresets() {
+    try {
+      localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(loadoutPresets));
+    } catch (e) {}
+  }
+
+  function showPresetStatus(msg) {
+    presetStatusMsg = msg;
+    setTimeout(() => {
+      presetStatusMsg = "";
+    }, 3000);
+  }
+
+  function handleSavePreset() {
+    const currentData = getCookie("hatching-helper-user-input");
+    if (!currentData) {
+      showPresetStatus("No active settings to save yet.");
+      return;
+    }
+    const label = newPresetName.trim() || `Preset ${loadoutPresets.length + 1}`;
+    const existingIndex = loadoutPresets.findIndex(
+      (p) => p.name.toLowerCase() === label.toLowerCase()
+    );
+    const id = existingIndex >= 0 ? loadoutPresets[existingIndex].id : String(Date.now());
+    const entry = { id, name: label, data: currentData, updatedAt: Date.now() };
+
+    if (existingIndex >= 0) {
+      loadoutPresets[existingIndex] = entry;
+      loadoutPresets = [...loadoutPresets];
+    } else {
+      loadoutPresets = [entry, ...loadoutPresets];
+    }
+    selectedPresetId = id;
+    newPresetName = "";
+    persistStoredPresets();
+    showPresetStatus(`Saved "${label}"`);
+  }
+
+  function handleLoadSelectedPreset() {
+    const preset = loadoutPresets.find((p) => p.id === selectedPresetId);
+    if (!preset || !preset.data) return;
+    setCookie("hatching-helper-user-input", preset.data);
+    window.location.reload();
+  }
+
+  function handleDeleteSelectedPreset() {
+    const preset = loadoutPresets.find((p) => p.id === selectedPresetId);
+    if (!preset) return;
+    loadoutPresets = loadoutPresets.filter((p) => p.id !== selectedPresetId);
+    selectedPresetId = loadoutPresets[0]?.id || "";
+    persistStoredPresets();
+    showPresetStatus(`Deleted "${preset.name}"`);
+  }
+
+  function handleExportPresetFile() {
+    const currentData = getCookie("hatching-helper-user-input") || {};
+    const payload = {
+      app: "bgsi-odds-lab",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      settings: currentData,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `bgsi-loadout-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showPresetStatus("Exported loadout file!");
+  }
+
+  function handleImportPresetFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        const importedSettings = parsed?.settings ?? parsed;
+        if (!importedSettings || typeof importedSettings !== "object") {
+          showPresetStatus("Invalid loadout file.");
+          return;
+        }
+        setCookie("hatching-helper-user-input", importedSettings);
+        window.location.reload();
+      } catch (e) {
+        showPresetStatus("Could not read JSON file.");
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+  let showPasteBox = false;
+  let pasteCodeText = "";
+
+  async function handleCopyShareCode() {
+    const currentData = getCookie("hatching-helper-user-input") || {};
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(currentData))));
+    try {
+      await navigator.clipboard.writeText(code);
+      showPresetStatus("Copied loadout code to clipboard!");
+    } catch (e) {
+      pasteCodeText = code;
+      showPasteBox = true;
+      showPresetStatus("Code ready below — tap & copy it!");
+    }
+  }
+
+  function handleApplyPasteCode() {
+    const trimmed = pasteCodeText.trim();
+    if (!trimmed) {
+      showPresetStatus("Paste a loadout code first.");
+      return;
+    }
+    try {
+      const jsonStr = trimmed.startsWith("{")
+        ? trimmed
+        : decodeURIComponent(escape(atob(trimmed)));
+      const parsed = JSON.parse(jsonStr);
+      const importedSettings = parsed?.settings ?? parsed;
+      if (!importedSettings || typeof importedSettings !== "object") {
+        showPresetStatus("Invalid loadout code.");
+        return;
+      }
+      setCookie("hatching-helper-user-input", importedSettings);
+      window.location.reload();
+    } catch (e) {
+      showPresetStatus("Could not read that loadout code.");
+    }
+  }
+
+  function handleResetDefaultsFromPanel() {
+    if (!confirmResetAll) {
+      confirmResetAll = true;
+      clearTimeout(resetConfirmTimer);
+      resetConfirmTimer = setTimeout(() => {
+        confirmResetAll = false;
+      }, 4000);
+      return;
+    }
+    deleteCookie("hatching-helper-user-input");
+    window.location.reload();
+  }
 
   let selectedOptions = {};
   let specialPotionToggles = {};
@@ -493,6 +659,7 @@
   }
 
   onMount(async () => {
+loadStoredPresets();
     if (!$isDataLoaded) {
       await loadData();
     }
@@ -857,6 +1024,114 @@
     </div>
 
     <div class="menu-container">
+  <button
+    class="section-separator"
+    type="button"
+    on:click={() => toggleSection("loadout-presets")}
+  >
+    <span>Loadout Presets &amp; Reset</span>
+    <strong>{(collapsedSections["loadout-presets"] ?? true) ? "-" : "+"}</strong>
+  </button>
+
+  {#if collapsedSections["loadout-presets"] ?? true}
+        <section class="menu-section preset-panel">
+      <div class="preset-row">
+        <input
+          type="text"
+          class="preset-input"
+          placeholder="Name this setup..."
+          bind:value={newPresetName}
+          maxlength="28"
+        />
+        <button type="button" class="preset-btn save" on:click={handleSavePreset}>
+          Save Preset
+        </button>
+      </div>
+
+      {#if loadoutPresets.length > 0}
+        <div class="preset-row">
+          <select class="preset-select" bind:value={selectedPresetId}>
+            {#each loadoutPresets as preset (preset.id)}
+              <option value={preset.id}>{preset.name}</option>
+            {/each}
+          </select>
+          <button type="button" class="preset-btn load" on:click={handleLoadSelectedPreset}>
+            Switch
+          </button>
+          <button
+            type="button"
+            class="preset-btn delete"
+            title="Delete selected preset"
+            on:click={handleDeleteSelectedPreset}
+          >
+            ✕
+          </button>
+        </div>
+      {/if}
+
+      <div class="preset-row file-row">
+        <button type="button" class="preset-btn file" on:click={handleCopyShareCode}>
+          📋 Copy Code
+        </button>
+        <button
+          type="button"
+          class="preset-btn file"
+          on:click={() => (showPasteBox = !showPasteBox)}
+        >
+          📥 Paste Code
+        </button>
+      </div>
+
+      {#if showPasteBox}
+        <div class="preset-row">
+          <input
+            type="text"
+            class="preset-input"
+            placeholder="Paste loadout code here..."
+            bind:value={pasteCodeText}
+          />
+          <button type="button" class="preset-btn load" on:click={handleApplyPasteCode}>
+            Apply
+          </button>
+        </div>
+      {/if}
+
+      <div class="preset-row file-row">
+        <button type="button" class="preset-btn file" on:click={handleExportPresetFile}>
+          ⬇ Download
+        </button>
+        <button
+          type="button"
+          class="preset-btn file"
+          on:click={() => fileInputEl?.click()}
+        >
+          ⬆ Upload
+        </button>
+        <input
+          bind:this={fileInputEl}
+          type="file"
+          accept=".json,application/json"
+          style="display: none;"
+          on:change={handleImportPresetFile}
+        />
+      </div>
+
+      {#if presetStatusMsg}
+        <div class="preset-status">{presetStatusMsg}</div>
+      {/if}
+
+      <div class="preset-reset-wrap">
+        <button
+          type="button"
+          class="preset-reset-btn"
+          class:confirming={confirmResetAll}
+          on:click={handleResetDefaultsFromPanel}
+        >
+          {confirmResetAll ? "⚠️ Tap Again to Confirm Reset" : "Reset All Settings to Default"}
+        </button>
+      </div>
+    </section>
+  {/if}
       <button
         class="section-separator"
         type="button"
@@ -2221,5 +2496,94 @@
     font-size: 1.05rem;
     font-weight: 500;
     white-space: nowrap;
+  }
+  .preset-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .preset-row {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .preset-input,
+  .preset-select {
+    flex: 1;
+    min-width: 0;
+    padding: 0.42rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(20, 8, 12, 0.75);
+    color: var(--primary-text);
+    font-size: 0.8rem;
+  }
+
+  .preset-btn {
+    padding: 0.42rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--primary-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .preset-btn.save {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: rgba(52, 211, 153, 0.55);
+    color: #a7f3d0;
+  }
+
+  .preset-btn.load {
+    background: rgba(59, 130, 246, 0.22);
+    border-color: rgba(96, 165, 250, 0.55);
+    color: #bfdbfe;
+  }
+
+  .preset-btn.delete {
+    background: rgba(220, 38, 38, 0.18);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+    padding: 0.42rem 0.5rem;
+  }
+
+  .preset-row.file-row .preset-btn.file {
+    flex: 1;
+    text-align: center;
+  }
+
+  .preset-status {
+    font-size: 0.74rem;
+    color: #fde68a;
+    text-align: center;
+  }
+
+  .preset-reset-wrap {
+    margin-top: 0.15rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .preset-reset-btn {
+    width: 100%;
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    background: rgba(220, 38, 38, 0.18);
+    color: #fecaca;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .preset-reset-btn.confirming {
+    background: rgba(220, 38, 38, 0.78);
+    border-color: #fca5a5;
+    color: #ffffff;
   }
 </style>
