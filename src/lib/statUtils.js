@@ -797,18 +797,19 @@ function calculateAdjustedLuck(
     burstVariantCounts.set(key, (burstVariantCounts.get(key) || 0) + count);
   }
 
-  const burstBonus = Array.from(burstVariantCounts.entries()).reduce(
-    (totalBonus, [key, count]) => {
+    const burstBonus = Array.from(burstVariantCounts.entries()).reduce(
+    (bestBonus, [key, count]) => {
       const [everyText, multiplierText] = key.split(":");
       const every = Math.max(1, Number(everyText) || interval);
       const multiplier = Number(multiplierText) || 0;
       const effectiveCount = Math.min(1, Number(count) || 0);
 
       if (!effectiveCount || !multiplier) {
-        return totalBonus;
+        return bestBonus;
       }
 
-      return totalBonus + effectiveCount * multiplier * (interval / every);
+      const candidateBonus = effectiveCount * multiplier * (interval / every);
+      return Math.max(bestBonus, candidateBonus);
     },
     0,
   );
