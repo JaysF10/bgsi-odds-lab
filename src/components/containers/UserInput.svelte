@@ -649,7 +649,9 @@ const PRESETS_STORAGE_KEY = "bgsi-loadout-presets-v1";
         };
 
         debugStats = calculateDebugStats(
-          sources.filter((s) => !s?.isDebugIgnored),
+        Object.fromEntries(
+          Object.entries(sources).filter(([, s]) => !s?.isDebugIgnored),
+),
           debugToggleValuesModified,
           numericValuesModified,
           selectedEgg,
