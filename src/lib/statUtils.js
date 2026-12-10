@@ -527,7 +527,9 @@ function applySource(totals, source) {
   if (typeof source.luck === "number") {
     totals.luck = add(totals.luck, mul(source.luck, times));
   }
-
+  if (source.id === "green-fragment" && typeof source.luckMultiplier === "number") {
+    totals.luck = add(totals.luck, mul(source.luckMultiplier, times));
+  }
   if (typeof source.hatchSpeed === "number") {
     totals.hatchSpeed = add(totals.hatchSpeed, mul(source.hatchSpeed, times));
   }
