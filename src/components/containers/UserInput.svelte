@@ -1419,6 +1419,45 @@ loadStoredPresets();
           </div>
         {/if}
       {/if}
+{#if hasShrineBuffs}
+          <button
+            class="section-separator"
+            type="button"
+            on:click={() => toggleSection("shrine-buff")}
+          >
+            <span>Shrine Buff</span>
+            <strong
+              >{(collapsedSections["shrine-buff"] ?? true) ? "−" : "+"}</strong
+            >
+          </button>
+          {#if collapsedSections["shrine-buff"] ?? true}
+            <section class="menu-section">
+              <div class="menu-row">
+                <span class="menu-label">
+                  <span class="menu-img">
+                    <SmartImage
+                      base={"assets/images/icons/lucky-egg"}
+                      alt="Shrine Buff"
+                      size="32px"
+                      decoding="async"
+                    />
+                  </span>
+                  Shrine Buff:
+                </span>
+                <div class="menu-control">
+                  <Dropdown
+                    id="shrine-buff"
+                    options={visibleShrineBuffs || []}
+                    selectedOption={(visibleShrineBuffs || []).find(
+                      (sb) => sb.id === selectedShrineBuffId,
+                    ) || (visibleShrineBuffs || [])[0]}
+                    onSelect={handleSelect}
+                  />
+                </div>
+              </div>
+            </section>
+          {/if}
+        {/if}
 
       <button
         class="section-separator"
@@ -2069,46 +2108,6 @@ loadStoredPresets();
                   </div>
                 </div>
               {/each}
-            </section>
-          {/if}
-        {/if}
-
-        {#if hasShrineBuffs}
-          <button
-            class="section-separator"
-            type="button"
-            on:click={() => toggleSection("shrine-buff")}
-          >
-            <span>Shrine Buff</span>
-            <strong
-              >{(collapsedSections["shrine-buff"] ?? true) ? "−" : "+"}</strong
-            >
-          </button>
-          {#if collapsedSections["shrine-buff"] ?? true}
-            <section class="menu-section">
-              <div class="menu-row">
-                <span class="menu-label">
-                  <span class="menu-img">
-                    <SmartImage
-                      base={"assets/images/icons/lucky-egg"}
-                      alt="Shrine Buff"
-                      size="32px"
-                      decoding="async"
-                    />
-                  </span>
-                  Shrine Buff:
-                </span>
-                <div class="menu-control">
-                  <Dropdown
-                    id="shrine-buff"
-                    options={visibleShrineBuffs || []}
-                    selectedOption={(visibleShrineBuffs || []).find(
-                      (sb) => sb.id === selectedShrineBuffId,
-                    ) || (visibleShrineBuffs || [])[0]}
-                    onSelect={handleSelect}
-                  />
-                </div>
-              </div>
             </section>
           {/if}
         {/if}
