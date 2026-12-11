@@ -133,6 +133,11 @@ export function calculateStats(sources, toggles, numbers, egg) {
       },
     });
   }
+    if (egg?.luckMultiplier > 1) {
+    applySource(totals, {
+      baseLuck: egg.luckMultiplier,
+    });
+    }
 
   if (numbers.trueLuckMultiplier > 0) {
     applySource(totals, { ...{ trueLuck: numbers.trueLuckMultiplier } });
@@ -292,6 +297,11 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
       },
     });
   }
+    if (egg?.luckMultiplier > 1) {
+    applySource(totals, {
+      baseLuck: egg.luckMultiplier,
+    });
+  }
 
   if (effectiveNumbers.trueLuckMultiplier > 0) {
     applySource(totals, {
@@ -382,6 +392,11 @@ export function calculateManualStats(manualStats, sources, numbers, egg) {
       ...{
         baseLuck: numbers.riftMultiplier === 1 ? 0 : numbers.riftMultiplier,
       },
+    });
+  }
+    if (egg?.luckMultiplier > 1) {
+    applySource(totals, {
+      baseLuck: egg.luckMultiplier,
     });
   }
 
