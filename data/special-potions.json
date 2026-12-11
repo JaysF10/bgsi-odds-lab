@@ -25,7 +25,7 @@
   {
     "id": "star-elixir",
     "name": "Star Elixir",
-    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"],
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "northern-egg-4x"],
     "luck": 1,
     "shinyChance": 1,
     "mythicChance": 1
@@ -41,7 +41,7 @@
   {
     "id": "ultra-infinity-elixir",
     "name": "Ultra Infinity Elixir",
-    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"],
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "northern-egg-4x"],
     "infinityLuckMultiplier": 1.5
   },
   {
@@ -70,7 +70,7 @@
   {
     "id": "aurora-elixir-iv",
     "name": "Aurora Elixir IV",
-    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"],
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "northern-egg-4x"],
     "luck": 2,
     "shinyChance": 0.5,
     "mythicChance": 0.5
@@ -78,7 +78,7 @@
   {
     "id": "aurora-infinity-elixir",
     "name": "Aurora Infinity Elixir",
-    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"],
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "northern-egg-4x"],
     "potionMultiplierTarget": "aurora-elixir-iv",
     "potionLuckMultiplier": 1.5,
     "potionShinyChanceMultiplier": 1.5,
