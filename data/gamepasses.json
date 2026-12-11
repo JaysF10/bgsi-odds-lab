@@ -10,5 +10,13 @@
     "name": "Fast Hatch Gamepass",
     "img": "assets/images/icons/fast-hatch-gamepass",
     "baseHatchSpeed": 0.5
+  },
+  {
+    "id": "xmas-super-season-pass",
+    "name": "Xmas Super Season Pass",
+    "img": "assets/images/icons/season-stars",
+    "rawCelestialLuckMultiplier": 4,
+    "rawInfinityLuckMultiplier": 4,
+    "rawXLChanceMultiplier": 2
   }
 ]
