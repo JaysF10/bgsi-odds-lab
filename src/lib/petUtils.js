@@ -225,7 +225,6 @@ export function insertAggregateRows(
   ) {
     return pets;
   }
-  }
 
   const sumChance = (items, key) =>
     items.reduce((sum, p) => {
