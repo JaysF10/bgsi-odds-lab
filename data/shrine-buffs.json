@@ -69,6 +69,42 @@
     "img": "assets/images/icons/infinity-luck",
     "infinityLuckMultiplier": 1.5
   },
+    {
+    "id": "christmas-2.5x-luck",
+    "name": "+2.5x Luck",
+    "event": "christmas",
+    "img": "assets/images/icons/lucky-egg",
+    "luckMultiplier": 2.5
+  },
+  {
+    "id": "christmas-1.5x-shiny-luck",
+    "name": "+1.5x Shiny",
+    "event": "christmas",
+    "img": "assets/images/icons/shiny",
+    "shinyChanceMultiplier": 1.5
+  },
+  {
+    "id": "christmas-1.5x-mythic-luck",
+    "name": "+1.5x Mythic",
+    "event": "christmas",
+    "img": "assets/images/icons/mythic",
+    "mythicChanceMultiplier": 1.5
+  },
+  {
+    "id": "christmas-1.5x-secret-luck",
+    "name": "+1.5x Secret",
+    "event": "christmas",
+    "img": "assets/images/icons/secret-pet-luck",
+    "secretLuckMultiplier": 1.5
+  },
+  {
+    "id": "christmas-1.5x-infinity-luck",
+    "name": "+1.5x Infinity",
+    "event": "christmas",
+    "img": "assets/images/icons/infinity-luck",
+    "infinityLuckMultiplier": 1.5
+  },
+
   {
     "id": "none",
     "name": "None"
