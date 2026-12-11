@@ -1482,7 +1482,6 @@
     "name": "The Northern Egg",
     "type": "special",
     "event": "christmas",
-    "hatchLuck": true,
     "pets": [
       {
         "id": "aurora-fox",
@@ -1560,7 +1559,6 @@
     "name": "The Northern Egg (4x Luck)",
     "type": "special",
     "event": "christmas",
-    "hatchLuck": true,
     "luckMultiplier": 4,
     "pets": [
       {
