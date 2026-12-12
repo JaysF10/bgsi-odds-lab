@@ -2049,6 +2049,30 @@ loadStoredPresets();
                 />
               </div>
             </div>
+    {#each ($dataStore.gamepasses || []).filter((g) => g.id === "xmas-super-season-pass") as gamepass (gamepass.id)}
+      <div class="menu-row">
+        <span class="menu-label">
+          {#if gamepass.img}
+            <span class="menu-img">
+              <SmartImage
+                base={gamepass.img}
+                alt={gamepass.name}
+                size="32px"
+                decoding="async"
+              />
+            </span>
+          {/if}
+          {gamepass.name}:
+        </span>
+        <div class="menu-control">
+          <Checkbox
+            id={gamepass.id}
+            checked={gamepassToggles[gamepass.id]}
+            onChange={() => updateToggle(gamepassToggles, gamepass.id)}
+          />
+        </div>
+      </div>
+    {/each}
           </section>
         {/if}
 
@@ -2298,7 +2322,7 @@ loadStoredPresets();
               </div>
             </div>
 
-            {#each $dataStore.gamepasses || [] as gamepass (gamepass.id)}
+            {#each ($dataStore.gamepasses || []).filter((g) => g.id !== "xmas-super-season-pass") as gamepass (gamepass.id)}
               <div class="menu-row">
                 <span class="menu-label">
                   {#if gamepass.img}
