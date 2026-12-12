@@ -28,13 +28,11 @@
 body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   letter-spacing: 0.01em;
-  background: repeating-linear-gradient(
-    135deg,
-    #0ea5e9 0px,
-    #0ea5e9 28px,
-    #e0f2fe 28px,
-    #e0f2fe 56px
- );
+    background:
+    radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 82% 20%, rgba(168, 85, 247, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(125, 211, 252, 0.35) 0%, transparent 55%),
+    linear-gradient(160deg, #071324 0%, #0c2748 45%, #164e78 80%, #1e6fa0 100%);
  background-attachment: fixed;
  min-height: 100vh;
 }
