@@ -147,14 +147,18 @@
       "7": { "infinityLuck": 0.3 }
     }
   },
-    {
+      {
     "id": "ice-luck",
     "name": "Ice Luck",
     "event": "christmas",
     "img": "assets/images/icons/lucky-egg",
-    "maxLevel": 6,
-    "perLevel": {
-      "luck": 0.05
+    "levels": {
+      "1": { "luck": 0.05 },
+      "2": { "luck": 0.1 },
+      "3": { "luck": 0.15 },
+      "4": { "luck": 0.2 },
+      "5": { "luck": 0.25 },
+      "6": { "luck": 0.3 }
     }
   },
   {
@@ -162,9 +166,12 @@
     "name": "Ice Secret Luck",
     "event": "christmas",
     "img": "assets/images/icons/secret-pet-luck",
-    "maxLevel": 5,
-    "perLevel": {
-      "secretLuck": 0.05
+    "levels": {
+      "1": { "secretLuck": 0.05 },
+      "2": { "secretLuck": 0.1 },
+      "3": { "secretLuck": 0.15 },
+      "4": { "secretLuck": 0.2 },
+      "5": { "secretLuck": 0.25 }
     }
   },
   {
@@ -172,9 +179,13 @@
     "name": "Ice Infinity Luck",
     "event": "christmas",
     "img": "assets/images/icons/infinity-luck",
-    "maxLevel": 5,
-    "perLevel": {
-      "infinityLuck": 0.025
+    "levels": {
+      "1": { "infinityLuck": 0.025 },
+      "2": { "infinityLuck": 0.05 },
+      "3": { "infinityLuck": 0.075 },
+      "4": { "infinityLuck": 0.1 },
+      "5": { "infinityLuck": 0.125 }
     }
   }
 ]
+
