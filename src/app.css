@@ -29,15 +29,20 @@ body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   letter-spacing: 0.01em;
       background-color: #091d36;
+    background-color: #7dd3fc;
   background-image:
-    linear-gradient(30deg, rgba(186, 230, 253, 0.14) 12%, transparent 12.5%, transparent 87%, rgba(186, 230, 253, 0.14) 87.5%, rgba(186, 230, 253, 0.14)),
-    linear-gradient(150deg, rgba(186, 230, 253, 0.14) 12%, transparent 12.5%, transparent 87%, rgba(186, 230, 253, 0.14) 87.5%, rgba(186, 230, 253, 0.14)),
-    linear-gradient(30deg, rgba(56, 189, 248, 0.18) 12%, transparent 12.5%, transparent 87%, rgba(56, 189, 248, 0.18) 87.5%, rgba(56, 189, 248, 0.18)),
-    linear-gradient(150deg, rgba(56, 189, 248, 0.18) 12%, transparent 12.5%, transparent 87%, rgba(56, 189, 248, 0.18) 87.5%, rgba(56, 189, 248, 0.18)),
-    linear-gradient(60deg, rgba(224, 242, 254, 0.12) 25%, transparent 25.5%, transparent 75%, rgba(224, 242, 254, 0.12) 75%, rgba(224, 242, 254, 0.12)),
-    linear-gradient(60deg, rgba(14, 165, 233, 0.22) 25%, transparent 25.5%, transparent 75%, rgba(14, 165, 233, 0.22) 75%, rgba(14, 165, 233, 0.22)),
-    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.35), transparent 55%),
-    linear-gradient(160deg, #071426 0%, #0d2b4e 50%, #154e7a 100%);
+    radial-gradient(2px 2px at 18px 24px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(3px 3px at 64px 52px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(2px 2px at 42px 96px, rgba(240, 249, 255, 0.85), transparent),
+    linear-gradient(30deg, rgba(255, 255, 255, 0.42) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.42) 87.5%, rgba(255, 255, 255, 0.42)),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.42) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.42) 87.5%, rgba(255, 255, 255, 0.42)),
+    linear-gradient(30deg, rgba(186, 230, 253, 0.55) 12%, transparent 12.5%, transparent 87%, rgba(186, 230, 253, 0.55) 87.5%, rgba(186, 230, 253, 0.55)),
+    linear-gradient(150deg, rgba(186, 230, 253, 0.55) 12%, transparent 12.5%, transparent 87%, rgba(186, 230, 253, 0.55) 87.5%, rgba(186, 230, 253, 0.55)),
+    linear-gradient(60deg, rgba(255, 255, 255, 0.35) 25%, transparent 25.5%, transparent 75%, rgba(255, 255, 255, 0.35) 75%, rgba(255, 255, 255, 0.35)),
+    linear-gradient(60deg, rgba(56, 189, 248, 0.45) 25%, transparent 25.5%, transparent 75%, rgba(56, 189, 248, 0.45) 75%, rgba(56, 189, 248, 0.45)),
+    linear-gradient(175deg, #e0f2fe 0%, #bae6fd 35%, #7dd3fc 70%, #38bdf8 100%);
+  background-size: 110px 110px, 140px 140px, 95px 95px, 96px 168px, 96px 168px, 96px 168px, 96px 168px, 96px 168px, 96px 168px, 100% 100%;
+  background-position: 0 0, 30px 45px, 65px 15px, 0 0, 0 0, 48px 84px, 48px 84px, 0 0, 48px 84px, 0 0;
   background-size: 96px 168px, 96px 168px, 96px 168px, 96px 168px, 96px 168px, 96px 168px, 100% 100%, 100% 100%;
   background-position: 0 0, 0 0, 48px 84px, 48px 84px, 0 0, 48px 84px, 0 0, 0 0;
  background-attachment: fixed;
